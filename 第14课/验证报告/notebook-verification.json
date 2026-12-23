@@ -1,0 +1,35 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "mcp": "1.28.0",
+  "tests": [
+    {
+      "notebook": "01_discovery_and_schema.ipynb",
+      "code_cells": 4,
+      "fresh_kernel": true,
+      "cwd": "独立复制的中文空格路径/notebooks",
+      "passed": true
+    },
+    {
+      "notebook": "02_tools_and_boundaries.ipynb",
+      "code_cells": 4,
+      "fresh_kernel": true,
+      "cwd": "独立复制的中文空格路径/notebooks",
+      "passed": true
+    },
+    {
+      "notebook": "03_resources_and_paths.ipynb",
+      "code_cells": 4,
+      "fresh_kernel": true,
+      "cwd": "独立复制的中文空格路径/notebooks",
+      "passed": true
+    },
+    {
+      "notebook": "04_http_transport.ipynb",
+      "code_cells": 4,
+      "fresh_kernel": true,
+      "cwd": "独立复制的中文空格路径/notebooks",
+      "passed": true
+    }
+  ],
+  "errors": 0
+}

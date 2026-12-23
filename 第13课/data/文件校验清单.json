@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3234,
+      "sha256": "9da63c0a301a367a2d36f26ebbc4a84979fafbba68c484172261b0b3226b84e9"
+    },
+    {
+      "path": "第13课_交互教材.html",
+      "bytes": 248011,
+      "sha256": "aa93f2812d94dcbd878a4902bba856920a86b5b27f7a44c6bcfa1bafac9e26f9"
+    },
+    {
+      "path": "第13课_学生教材.html",
+      "bytes": 211865,
+      "sha256": "cf4189a16e8fd112c0c87cb7df9165313bd56e41c836004df4ecdc7789f3a9e2"
+    },
+    {
+      "path": "第13课_常见问题与参考回答.md",
+      "bytes": 7512,
+      "sha256": "54f7935fd6c5f4d3290bb7691c4f49c8f1ba7a366328edf30fe80ccaba17637b"
+    },
+    {
+      "path": "第13课_讲师手册_90分钟.md",
+      "bytes": 54264,
+      "sha256": "2d620572d7fb318767905ecb4893519e4f88d67af9481b6aebb59db8fedb4e52"
+    },
+    {
+      "path": ".build/app-shell.js",
+      "bytes": 6510,
+      "sha256": "13cf230a6150be9034e10a8035d75fd405757023abf28bcf1831be50cf68c715"
+    },
+    {
+      "path": ".build/app.css",
+      "bytes": 24021,
+      "sha256": "4afa6ede0a17a20d6105316769e8f8f5bc801b9311c5dbb2f1cf56af4a037535"
+    },
+    {
+      "path": ".build/browser-verification.json",
+      "bytes": 995,
+      "sha256": "aa0ba9686cd690a79d898ad0356c7da4013afbb580dffe24e9780112a0badfe1"
+    },
+    {
+      "path": ".build/build.py",
+      "bytes": 13784,
+      "sha256": "6bebac64f4bb38a767a736324316922f74fa99c52e5882509f786fa1e9e26f6e"
+    },
+    {
+      "path": ".build/content.py",
+      "bytes": 62379,
+      "sha256": "7a8d4df2e4de865bc14ba87300bba1f1fda559cece655f4bdb09e49f30ebedf5"
+    },
+    {
+      "path": ".build/final-check.cjs",
+      "bytes": 1458,
+      "sha256": "3947914c04eba44392ff33b0671c278edb955f69c3a4563c867c457c3c0acd32"
+    },
+    {
+      "path": ".build/inspect-v2.cjs",
+      "bytes": 1527,
+      "sha256": "75f0ff9b69a3fbba0fb3e69f8a1114b837dc6a319de8d106aec32cb7d28005c0"
+    },
+    {
+      "path": ".build/materials.py",
+      "bytes": 11944,
+      "sha256": "7375f12828facb8d78a0be85e01ec5ceb26d15c06fb2d6ada1d5042dbb4272ef"
+    },
+    {
+      "path": ".build/motion-v2-verification.json",
+      "bytes": 746,
+      "sha256": "8200207a05cd3ada05b1d1b6f93be3f074ba96f3c8c3d8225a6962dae3812830"
+    },
+    {
+      "path": ".build/motion.py",
+      "bytes": 51466,
+      "sha256": "3edeeb3c45521cb2dc9da210e0189f6a746aeb9b661975257fc01c84b1d6ce40"
+    },
+    {
+      "path": ".build/notebook-verification.json",
+      "bytes": 808,
+      "sha256": "fc409b96b7fda31e0983af77deb2bdfda7093ad120a508605d28723ec141f5b5"
+    },
+    {
+      "path": ".build/package_v2.py",
+      "bytes": 4070,
+      "sha256": "0396ace555bde609195229c920822394b8868116a05b931204984b8259984be2"
+    },
+    {
+      "path": ".build/qa-v2.cjs",
+      "bytes": 5743,
+      "sha256": "2559c44e6007faa1b21f5991f128a0cde622930dcac272c6b4a43a797f363e56"
+    },
+    {
+      "path": ".build/qa.cjs",
+      "bytes": 5903,
+      "sha256": "c7bf13ae228f14397151013e974abf96dde7f37f763599a0031b289777ee7179"
+    },
+    {
+      "path": ".build/review.py",
+      "bytes": 13910,
+      "sha256": "1d6a47fafe402ddf76a4c93eeda80baf0449a4ceba96dd50b358f3b039eeb351"
+    },
+    {
+      "path": ".build/review_v2.py",
+      "bytes": 23044,
+      "sha256": "a640dc46be2f743a749677c5c0e983f00dcab526665713650ee74460bbb8a89d"
+    },
+    {
+      "path": ".build/storyboards.py",
+      "bytes": 7319,
+      "sha256": "c940a9dffbd43c3a4a561a97b0d0b3e42e50cb5aab4c1652869a2fae23d96671"
+    },
+    {
+      "path": ".build/verify_notebooks.py",
+      "bytes": 1457,
+      "sha256": "559e3eb1952ab724821567550cc759bf7739bf840aeb3642b77f435637fc89c3"
+    },
+    {
+      "path": "data/交互实验实际结果.json",
+      "bytes": 37858,
+      "sha256": "e8d35dd0c989cfe4cfac19e63e7dab65a4c583b41afeeca0cfaf6e09efde2987"
+    },
+    {
+      "path": "data/交付与检查记录.json",
+      "bytes": 4214,
+      "sha256": "cea68dc5b7173503db47b06bae46a0cf300feb7be7958736ea2340a04a1a8eff"
+    },
+    {
+      "path": "data/第13课_课件内容源.json",
+      "bytes": 81284,
+      "sha256": "eb2acdf7538737008a4c7bf98a83d75a161236e112c2c9b730a6bde75e40eedf"
+    },
+    {
+      "path": "data/课表衔接与覆盖.json",
+      "bytes": 1305,
+      "sha256": "2cd9e9b4dfbc0def24a52ccc87821c326360492976910d2f2d295960b799b32b"
+    },
+    {
+      "path": "examples/approval_runtime.py",
+      "bytes": 14427,
+      "sha256": "f464d39ebe78b9f984ea21f0341875182dcd1f89f41fb3ac27ef4305d1541afa"
+    },
+    {
+      "path": "examples/test_approval_runtime.py",
+      "bytes": 7677,
+      "sha256": "79c49e204e9f6d591024052c96f8d96590fda296375e1653cc835e7135f2fa47"
+    },
+    {
+      "path": "notebooks/01_policy_and_confirmation.ipynb",
+      "bytes": 22315,
+      "sha256": "2a0c3b2bdf2aaee65d1450122f3ca9b4e32cfcbff7dbb71a2f34f5ad367d2e5a"
+    },
+    {
+      "path": "notebooks/02_snapshot_and_expiry.ipynb",
+      "bytes": 22312,
+      "sha256": "c37ce207a5c9b89d839dc9c6827176f3f0d17073650cf5754627d78a4c785aee"
+    },
+    {
+      "path": "notebooks/03_idempotency_and_unknown.ipynb",
+      "bytes": 22419,
+      "sha256": "04dd741ae29ca5893958e05e36dcfca9cb70cbc92315c44e8c63dd4c40049495"
+    },
+    {
+      "path": "notebooks/04_audit_and_regression.ipynb",
+      "bytes": 31225,
+      "sha256": "a4741ea32b4218ae2815d4b1ac00ffaef2f5586e7d75784ba466199d91809f26"
+    },
+    {
+      "path": "视频脚本审核/v2更新说明.md",
+      "bytes": 1304,
+      "sha256": "fc96bb2bfebd96a9f14d36fe0fbaae30143886580e5138f9c4e2c49786cb7a0d"
+    },
+    {
+      "path": "视频脚本审核/刘飞2.0_后续制作参数.json",
+      "bytes": 639,
+      "sha256": "8c4eafa6076790d4f9d727ba5ed0f23fb12ad9e1911cad040c5194672242d402"
+    },
+    {
+      "path": "视频脚本审核/第13课_分镜与逐句动效_v2.json",
+      "bytes": 294358,
+      "sha256": "90b04db717c88542c72261959375d29484b68a2a23081df696faaaab9b895682"
+    },
+    {
+      "path": "视频脚本审核/第13课_分镜与逐句旁白_v1.json",
+      "bytes": 71474,
+      "sha256": "5d59adf86db1cc4f0f7a0a7ed3f49b50d3f7952c73097811cbea0d04323bfd11"
+    },
+    {
+      "path": "视频脚本审核/第13课_动效总设计与制作交接_v2.md",
+      "bytes": 4063,
+      "sha256": "9f70d1326a86e088350820fad7bb555d4953e838a3636dd0cc4f2a917f314bfd"
+    },
+    {
+      "path": "视频脚本审核/第13课_视频脚本与分镜_v1.md",
+      "bytes": 75709,
+      "sha256": "a5858474ff73210ce4f47a5c3a17ba7c5b66ddac90d347cd90842f2e66cdbf9e"
+    },
+    {
+      "path": "视频脚本审核/第13课_视频脚本与分镜_v2_逐句动效版.md",
+      "bytes": 112991,
+      "sha256": "555e1e3c2462b89ead67d15499824fbbd63e6c0a271cc4853fe9d73e3a03c085"
+    },
+    {
+      "path": "视频脚本审核/第13课_视频脚本与动效审核_v2.html",
+      "bytes": 293583,
+      "sha256": "964879987b1e242a92e47ed1bdc1d0e02b06e9326a08eb7d25e091fc48b7cdce"
+    },
+    {
+      "path": "视频脚本审核/第13课_视频脚本审核.html",
+      "bytes": 91184,
+      "sha256": "0c48845c52276e2e73f80dae453145122e9d282535b85f1ec6cce794df5bfb83"
+    }
+  ]
+}

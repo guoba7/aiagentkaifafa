@@ -1,0 +1,7 @@
+﻿order_id,tenant_id,date,status,qty,unit_cents
+S-101,t-a,2026-09-05,paid,2,19900
+S-102,t-a,2026-09-08,paid,1,9900
+S-103,t-a,2026-09-20,paid,3,5000
+S-104,t-a,2026-09-22,cancelled,1,99900
+S-105,t-a,2026-08-15,paid,1,99900
+S-201,t-b,2026-09-10,paid,1,99900

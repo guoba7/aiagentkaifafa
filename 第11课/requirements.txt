@@ -1,0 +1,5 @@
+# 核心Python示例与Notebook实验代码不需要第三方业务依赖。
+# 以下只用于在新环境运行Jupyter；现有Jupyter环境无需重复安装。
+notebook>=7,<8
+ipykernel>=6.29,<7
+# 可选文本分词演示另行安装tiktoken，不是核心依赖。

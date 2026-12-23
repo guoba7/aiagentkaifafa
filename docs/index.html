@@ -3,138 +3,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Agent 开发教材目录</title>
+<title>AI Agent 全栈开发实战营 · 学习资料库</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #1a2233; --ink-2: #5a6478; --ink-3: #9aa3b2;
+    --brand: #3b5bdb; --brand-soft: #edf0ff;
+    --line: #e6e9f0; --bg: #f6f7fb; --card: #fff;
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #f5f6fa;
-    color: #2d3436;
-    min-height: 100vh;
-    padding: 40px 24px;
+    background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.6;
   }
-  .container { max-width: 880px; margin: 0 auto; }
-  header { margin-bottom: 32px; }
-  h1 { font-size: 28px; font-weight: 700; color: #1e272e; margin-bottom: 8px; }
-  p.subtitle { font-size: 14px; color: #636e72; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  /* ---------- 顶部 ---------- */
+  .hero { margin-bottom: 40px; }
+  .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  .hero .sub { font-size: 14px; color: var(--ink-2); }
+  .hero .src {
+    display: inline-block; margin-top: 12px; font-size: 12px; color: var(--brand);
+    background: var(--brand-soft); border-radius: 999px; padding: 3px 12px;
   }
+
+  /* ---------- 模块 ---------- */
+  .module { margin-bottom: 38px; }
+  .m-head {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 18px;
+  }
+  .m-head .no {
+    font-size: 15px; font-weight: 700; color: #fff; background: var(--brand);
+    border-radius: 8px; padding: 4px 12px; white-space: nowrap;
+  }
+  .m-head .name { font-size: 19px; font-weight: 700; }
+  .m-head .note { font-size: 12px; color: var(--ink-3); margin-left: auto; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
   a.card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #fff;
-    border: 1px solid #e8eaf0;
-    border-radius: 12px;
-    padding: 20px;
-    text-decoration: none;
-    color: inherit;
-    transition: all .2s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    display: block; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; text-decoration: none; color: inherit;
+    transition: all .18s ease; box-shadow: 0 1px 2px rgba(20,30,60,.04);
   }
   a.card:hover {
-    border-color: #6c5ce7;
-    box-shadow: 0 6px 18px rgba(108,92,231,.15);
-    transform: translateY(-3px);
+    border-color: var(--brand); box-shadow: 0 8px 20px rgba(59,91,219,.13); transform: translateY(-3px);
   }
-  .card .num {
-    font-size: 13px;
-    font-weight: 600;
-    color: #6c5ce7;
-    background: #f1efff;
-    border-radius: 6px;
-    padding: 3px 10px;
-    display: inline-block;
-    width: fit-content;
-    margin-bottom: 14px;
+  .card .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .card .no {
+    font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft);
+    border-radius: 6px; padding: 2px 9px; white-space: nowrap;
   }
-  .card .title { font-size: 17px; font-weight: 600; color: #2d3436; margin-bottom: 6px; }
-  .card .file { font-size: 12px; color: #b2bec3; word-break: break-all; }
-  .card .arrow {
-    margin-top: 16px;
-    font-size: 13px;
-    color: #6c5ce7;
-    font-weight: 500;
+  .card .kind {
+    font-size: 11px; color: var(--ink-3); background: #f2f4f8; border-radius: 5px; padding: 2px 8px;
   }
-  footer { margin-top: 40px; text-align: center; font-size: 13px; color: #b2bec3; }
+  .card .kind.local { color: #137a43; background: #e7f6ee; }
+  .card .kind.cloud { color: #b75000; background: #fff1e2; }
+  .card .title { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+  .card .meta { margin-top: 10px; font-size: 12px; color: var(--ink-3); }
+  .card .go { margin-top: 12px; font-size: 12px; color: var(--brand); font-weight: 600; }
+
+  a.fcard { padding: 15px 18px; }
+  a.fcard .title { font-size: 14px; }
+
+  .ext { margin-top: 18px; }
+  .ext h4 { font-size: 13px; color: var(--ink-2); font-weight: 600; margin-bottom: 10px; }
+  .ext .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ext a {
+    font-size: 12px; color: var(--brand); background: #fff; border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 13px; text-decoration: none; transition: all .15s;
+  }
+  .ext a:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+  footer {
+    margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-3); text-align: center;
+  }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>AI Agent 开发教材</h1>
-    <p class="subtitle">共 8 个课程页面，点击即可打开查看。</p>
-  </header>
-  <div class="grid">
-    <a class="card" href="第8课_学生教材.html">
-      <div>
-        <span class="num">第 8 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第8课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第9课_学生教材.html">
-      <div>
-        <span class="num">第 9 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第9课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第10课_学生教材.html">
-      <div>
-        <span class="num">第 10 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第10课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第11课_学生教材.html">
-      <div>
-        <span class="num">第 11 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第11课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第12课_学生教材.html">
-      <div>
-        <span class="num">第 12 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第12课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第13课_学生教材.html">
-      <div>
-        <span class="num">第 13 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第13课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第13课_交互教材.html">
-      <div>
-        <span class="num">第 13 课</span>
-        <div class="title">交互教材</div>
-        <div class="file">第13课_交互教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
-    <a class="card" href="第14课_学生教材.html">
-      <div>
-        <span class="num">第 14 课</span>
-        <div class="title">学生教材</div>
-        <div class="file">第14课_学生教材.html</div>
-      </div>
-      <div class="arrow">打开 →</div>
-    </a>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>AI Agent 全栈开发实战营 · 学习资料库</h1>
+    <div class="sub">260927 期 · 第 8–14 课课程教材，按模块归档</div>
+    <span class="src">模块零 / 模块一名称取自飞书学习资料库</span>
   </div>
-  <footer>AI Agent 开发教材 · 课程目录索引</footer>
+
+  <!-- ================= 模块零 ================= -->
+  <section class="module">
+    <div class="m-head">
+      <span class="no">模块零</span>
+      <span class="name">零基础入营筑基（预习）</span>
+      <span class="note">课程视频与课件见飞书资料库</span>
+    </div>
+    <div class="grid">
+      <a class="card fcard" href="https://kj7tb.xetslk.com/s/3GkRyS" target="_blank" rel="noopener">
+        <div class="top"><span class="no">0-1 节</span><span class="kind cloud">飞书资料库</span></div>
+        <div class="title">大模型与 AI 岗位速览</div>
+        <div class="meta">课件：大模型与 AI 岗位速览</div>
+        <div class="go">打开课程链接 →</div>
+      </a>
+      <a class="card fcard" href="https://kj7tb.xetslk.com/s/3dCYVp" target="_blank" rel="noopener">
+        <div class="top"><span class="no">0-2 节</span><span class="kind cloud">飞书资料库</span></div>
+        <div class="title">Python 速通指南</div>
+        <div class="meta">课件：Python 速通实战指南 · 附源码包</div>
+        <div class="go">打开课程链接 →</div>
+      </a>
+      <a class="card fcard" href="https://kj7tb.xetslk.com/s/AFjJg" target="_blank" rel="noopener">
+        <div class="top"><span class="no">0-3 节</span><span class="kind cloud">飞书资料库</span></div>
+        <div class="title">低代码可演示助手</div>
+        <div class="meta">课件：低代码可演示助手 · 附源码包</div>
+        <div class="go">打开课程链接 →</div>
+      </a>
+    </div>
+    <div class="ext">
+      <h4>拓展资料（飞书 PDF）</h4>
+      <div class="links">
+        <a href="https://my.feishu.cn/file/NDY5bml90olwcpxf2W6c9u1onSe" target="_blank" rel="noopener">零基础速通 AI 大模型应用开发学习路线</a>
+        <a href="https://my.feishu.cn/file/Bcewbqd6soVbpoxO14Jcfjiunch" target="_blank" rel="noopener">从传统 RAG 到 Agentic RAG 的进阶优化</a>
+        <a href="https://my.feishu.cn/file/CRB3bpojRodzxPxRYPAchTsXnpg" target="_blank" rel="noopener">Agent Skill 原理和实践指南</a>
+        <a href="https://my.feishu.cn/file/HrRAbzmGJo1iIlx4b2LcsO1Vnic" target="_blank" rel="noopener">AI 大模型工作原理及三大核心能力</a>
+        <a href="https://my.feishu.cn/file/Ppxabx2fUoNSf3xII1tcDO0UnFd" target="_blank" rel="noopener">AI 大模型思维链原理</a>
+        <a href="https://my.feishu.cn/file/V2yvbSOvEoZRhyxyc1PcJ6Osn4S" target="_blank" rel="noopener">新手小白如何入门大语言模型？</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 模块一 ================= -->
+  <section class="module">
+    <div class="m-head">
+      <span class="no">模块一</span>
+      <span class="name">岗位与工程底座</span>
+    </div>
+    <div class="grid">
+      <a class="card fcard" href="https://kj7tb.xetslk.com/sl/3Qjcjw" target="_blank" rel="noopener">
+        <div class="top"><span class="no">1-1 节</span><span class="kind cloud">飞书资料库</span></div>
+        <div class="title">岗位拆解、唯一仓库与平台还是自研</div>
+        <div class="meta">课件：岗位拆解与唯一仓库课程</div>
+        <div class="go">打开课程链接 →</div>
+      </a>
+      <a class="card fcard" href="https://kj7tb.xetslk.com/sl/2xQG1r" target="_blank" rel="noopener">
+        <div class="top"><span class="no">1-2 节</span><span class="kind cloud">飞书资料库</span></div>
+        <div class="title">Python 工程底座与密钥分层</div>
+        <div class="meta">课件：Python 工程底座与密钥分层</div>
+        <div class="go">打开课程链接 →</div>
+      </a>
+      <a class="card" href="../第8课/第8课_学生教材.html">
+        <div class="top"><span class="no">第 8 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">工具描述、Schema 与运行时校验</div>
+        <div class="meta">Pydantic 严格模式 · 校验关口 · 身份与数据范围 · LangChain 工具适配</div>
+        <div class="go">打开教材 →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 模块二 ================= -->
+  <section class="module">
+    <div class="m-head">
+      <span class="no">模块二</span>
+      <span class="name">规划、记忆与上下文管理</span>
+      <span class="note">模块名按课程主题归纳</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="../第9课/第9课_学生教材.html">
+        <div class="top"><span class="no">第 9 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">规划、逐步决策与有限重规划</div>
+        <div class="meta">步骤与依赖 · 执行与事实验收 · 保留有效结果 · 回归矩阵</div>
+        <div class="go">打开教材 →</div>
+      </a>
+      <a class="card" href="../第10课/第10课_学生教材.html">
+        <div class="top"><span class="no">第 10 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">记忆分层与权威数据</div>
+        <div class="meta">分层与范围键 · 持久化 · 权威数据校验 · 偏好与上下文</div>
+        <div class="go">打开教材 →</div>
+      </a>
+      <a class="card" href="../第11课/第11课_学生教材.html">
+        <div class="top"><span class="no">第 11 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">上下文压缩与预算</div>
+        <div class="meta">预算与阈值 · 轻清理与摘要 · 保护字段 · 持久幂等与版本 TTL</div>
+        <div class="go">打开教材 →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 模块三 ================= -->
+  <section class="module">
+    <div class="m-head">
+      <span class="no">模块三</span>
+      <span class="name">安全、权限与审计</span>
+      <span class="note">模块名按课程主题归纳</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="../第12课/第12课_学生教材.html">
+        <div class="top"><span class="no">第 12 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">提示注入威胁模型</div>
+        <div class="meta">角色与检测 · 工具边界 · 审批与溯源 · 对抗性回归（38 项测试）</div>
+        <div class="go">打开教材 →</div>
+      </a>
+      <a class="card" href="../第13课/第13课_学生教材.html">
+        <div class="top"><span class="no">第 13 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">人机确认、最小权限与审计</div>
+        <div class="meta">策略与确认 · 快照与过期 · 幂等与未知状态 · 审计回归</div>
+        <div class="go">打开教材 →</div>
+      </a>
+      <a class="card" href="../第13课/第13课_交互教材.html">
+        <div class="top"><span class="no">第 13 课</span><span class="kind local">交互版 · 投屏用</span></div>
+        <div class="title">人机确认、最小权限与审计（交互教材）</div>
+        <div class="meta">44 页 · 上下各 45 分钟 · 支持深浅主题与实验回放</div>
+        <div class="go">打开交互教材 →</div>
+      </a>
+      <a class="card" href="../第13课/第13课_自学入口.html">
+        <div class="top"><span class="no">第 13 课</span><span class="kind local">视频自学</span></div>
+        <div class="title">第 13 课 自学入口</div>
+        <div class="meta">重制版视频上下两段 · 字幕与章节导航</div>
+        <div class="go">打开自学入口 →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 模块四 ================= -->
+  <section class="module">
+    <div class="m-head">
+      <span class="no">模块四</span>
+      <span class="name">MCP 服务端</span>
+      <span class="note">模块名按课程主题归纳</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="../第14课/打开学习.html">
+        <div class="top"><span class="no">第 14 课</span><span class="kind local">学习入口</span></div>
+        <div class="title">MCP 学生学习入口</div>
+        <div class="meta">学生课件入口 · 四份 Notebook 顺序指引</div>
+        <div class="go">打开入口 →</div>
+      </a>
+      <a class="card" href="../第14课/第14课_学生教材.html">
+        <div class="top"><span class="no">第 14 课</span><span class="kind local">本地教材</span></div>
+        <div class="title">MCP 服务端：工具、资源与排障</div>
+        <div class="meta">服务发现与 Schema · 工具与边界 · 资源与路径 · HTTP 传输</div>
+        <div class="go">打开教材 →</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    AI Agent 全栈开发实战营 260927 期 · 学习资料库索引<br>
+    模块零、模块一名称及拓展资料取自飞书学习资料库；模块二至模块四为按课程主题归纳。
+  </footer>
+
 </div>
 </body>
 </html>

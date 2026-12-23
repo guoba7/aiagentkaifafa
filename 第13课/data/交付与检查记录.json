@@ -1,0 +1,181 @@
+{
+  "lesson": 13,
+  "status": "COURSEWARE_AND_SCRIPT_REVIEW_ONLY",
+  "slides": 44,
+  "script_scenes": 44,
+  "spoken_beats": 162,
+  "class_minutes": 90,
+  "class_halves": [
+    45,
+    45
+  ],
+  "narration_chars": 7269,
+  "estimated_video_seconds": [
+    1478,
+    2121
+  ],
+  "audio_synthesized": false,
+  "video_rendered": false,
+  "runtime_tests_passed": 38,
+  "notebooks": [
+    {
+      "notebook": "01_policy_and_confirmation.ipynb",
+      "kernel_python": "3.11.9",
+      "code_cells": 5,
+      "errors": 0,
+      "cwd": "independent temporary directory",
+      "passed": true
+    },
+    {
+      "notebook": "02_snapshot_and_expiry.ipynb",
+      "kernel_python": "3.11.9",
+      "code_cells": 5,
+      "errors": 0,
+      "cwd": "independent temporary directory",
+      "passed": true
+    },
+    {
+      "notebook": "03_idempotency_and_unknown.ipynb",
+      "kernel_python": "3.11.9",
+      "code_cells": 5,
+      "errors": 0,
+      "cwd": "independent temporary directory",
+      "passed": true
+    },
+    {
+      "notebook": "04_audit_and_regression.ipynb",
+      "kernel_python": "3.11.9",
+      "code_cells": 5,
+      "errors": 0,
+      "cwd": "independent temporary directory",
+      "passed": true
+    }
+  ],
+  "browser": {
+    "pages": 88,
+    "responsive": [
+      {
+        "width": 1920,
+        "pages": 44
+      },
+      {
+        "width": 390,
+        "pages": 44
+      }
+    ],
+    "scenarios": [
+      {
+        "key": "normal",
+        "status": "SUCCEEDED",
+        "effects": 1
+      },
+      {
+        "key": "forged_yes",
+        "status": "WAITING",
+        "effects": 0
+      },
+      {
+        "key": "reject",
+        "status": "REJECTED",
+        "effects": 0
+      },
+      {
+        "key": "expired",
+        "status": "EXPIRED",
+        "effects": 0
+      },
+      {
+        "key": "changed",
+        "status": "INVALIDATED",
+        "effects": 0
+      },
+      {
+        "key": "revoked",
+        "status": "INVALIDATED",
+        "effects": 0
+      },
+      {
+        "key": "duplicate",
+        "status": "SUCCEEDED",
+        "effects": 1
+      },
+      {
+        "key": "unknown",
+        "status": "UNKNOWN",
+        "effects": 1
+      },
+      {
+        "key": "reconcile",
+        "status": "SUCCEEDED",
+        "effects": 1
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "checks": [],
+    "pass": true
+  },
+  "final_checks": [
+    "44 script-to-course links exist",
+    "course deep link correct",
+    "mobile audit page no horizontal overflow",
+    "review notes saved, reload restored and export verified"
+  ],
+  "voice_config": "视频脚本审核/刘飞2.0_后续制作参数.json",
+  "voice_resource": "seed-tts-2.0",
+  "version": 2,
+  "motion_beats": 162,
+  "key_storyboard_scenes": [
+    1,
+    13,
+    16,
+    29,
+    31,
+    35,
+    38
+  ],
+  "storyboard_states": 25,
+  "motion_review_browser": {
+    "version": 2,
+    "scenes": 44,
+    "motionBeats": 162,
+    "stateSketches": 25,
+    "errors": [],
+    "network": [],
+    "responsive": [
+      {
+        "width": 1920,
+        "scenes": 44
+      },
+      {
+        "width": 1440,
+        "scenes": 44
+      },
+      {
+        "width": 390,
+        "scenes": 44
+      }
+    ],
+    "checks": [
+      "all 162 speech cues match narration",
+      "all actions paired with end states and design duration",
+      "absolute voice timestamps pending",
+      "25 storyboard states selectable",
+      "all internal and course links resolve",
+      "v2 notes save/reload/export",
+      "v1 feedback import and merge",
+      "invalid import rejected",
+      "unique DOM and SVG IDs",
+      "mobile and desktop width",
+      "v1 files preserved"
+    ],
+    "pass": true
+  },
+  "voice_absolute_timing": "PENDING_REAL_AUDIO",
+  "entry": "视频脚本审核/第13课_视频脚本与动效审核_v2.html",
+  "v1_review_artifacts_verified_unchanged": [
+    "视频脚本审核/第13课_视频脚本审核.html",
+    "视频脚本审核/第13课_视频脚本与分镜_v1.md",
+    "视频脚本审核/第13课_分镜与逐句旁白_v1.json"
+  ]
+}

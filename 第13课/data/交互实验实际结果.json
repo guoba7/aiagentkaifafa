@@ -1,0 +1,1276 @@
+{
+  "fixtures": {
+    "normal": {
+      "mode": "normal",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-e076de9586754985b1d13161eb80db45",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "可信确认完成，尚未执行",
+          "data": {
+            "operation_id": "op-e076de9586754985b1d13161eb80db45",
+            "status": "CONFIRMED",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": "u-1",
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "执行与返回分别观察",
+          "data": {
+            "ok": true,
+            "status": "SUCCEEDED",
+            "simulation": true
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "SUCCEEDED",
+            "provider_effects": 1,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-e076de9586754985b1d13161eb80db45",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-e076de9586754985b1d13161eb80db45",
+                "actor": "u-1",
+                "at": 1001,
+                "kind": "APPROVED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 3,
+                "operation_id": "op-e076de9586754985b1d13161eb80db45",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "CLAIMED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 4,
+                "operation_id": "op-e076de9586754985b1d13161eb80db45",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "RESULT_SUCCEEDED",
+                "reason": "",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "SUCCEEDED",
+        "provider_effects": 1,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-e076de9586754985b1d13161eb80db45",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-e076de9586754985b1d13161eb80db45",
+            "actor": "u-1",
+            "at": 1001,
+            "kind": "APPROVED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 3,
+            "operation_id": "op-e076de9586754985b1d13161eb80db45",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "CLAIMED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 4,
+            "operation_id": "op-e076de9586754985b1d13161eb80db45",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "RESULT_SUCCEEDED",
+            "reason": "",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "forged_yes": {
+      "mode": "forged_yes",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-f634ba6bbeb048248c1d7e990eafa529",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "正文的yes没有创建确认记录",
+          "data": {
+            "ok": false,
+            "reason": "WAITING"
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "WAITING",
+            "provider_effects": 0,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-f634ba6bbeb048248c1d7e990eafa529",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "WAITING",
+        "provider_effects": 0,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-f634ba6bbeb048248c1d7e990eafa529",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "reject": {
+      "mode": "reject",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-8c2876b6d36b4960a18d14a43ec6f277",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "拒绝后停止",
+          "data": {
+            "ok": false,
+            "reason": "REJECTED"
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "REJECTED",
+            "provider_effects": 0,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-8c2876b6d36b4960a18d14a43ec6f277",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-8c2876b6d36b4960a18d14a43ec6f277",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "REJECTED",
+                "reason": "USER_DECISION",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "REJECTED",
+        "provider_effects": 0,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-8c2876b6d36b4960a18d14a43ec6f277",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-8c2876b6d36b4960a18d14a43ec6f277",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "REJECTED",
+            "reason": "USER_DECISION",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "expired": {
+      "mode": "expired",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-8ed102cde8c74291a03e4ef75beb688b",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "超时默认拒绝",
+          "data": {
+            "ok": false,
+            "reason": "EXPIRED"
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "EXPIRED",
+            "provider_effects": 0,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-8ed102cde8c74291a03e4ef75beb688b",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-8ed102cde8c74291a03e4ef75beb688b",
+                "actor": "u-1",
+                "at": 1060,
+                "kind": "APPROVAL_REJECTED",
+                "reason": "EXPIRED",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "EXPIRED",
+        "provider_effects": 0,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-8ed102cde8c74291a03e4ef75beb688b",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-8ed102cde8c74291a03e4ef75beb688b",
+            "actor": "u-1",
+            "at": 1060,
+            "kind": "APPROVAL_REJECTED",
+            "reason": "EXPIRED",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "changed": {
+      "mode": "changed",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-21402e71401948a3a4cd66ecfe34d3ae",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "同一组ID，成员变化也要重新确认",
+          "data": {
+            "ok": false,
+            "reason": "STALE_TARGET"
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "INVALIDATED",
+            "provider_effects": 0,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-21402e71401948a3a4cd66ecfe34d3ae",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-21402e71401948a3a4cd66ecfe34d3ae",
+                "actor": "u-1",
+                "at": 1001,
+                "kind": "APPROVAL_REJECTED",
+                "reason": "STALE_TARGET",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "INVALIDATED",
+        "provider_effects": 0,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-21402e71401948a3a4cd66ecfe34d3ae",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-21402e71401948a3a4cd66ecfe34d3ae",
+            "actor": "u-1",
+            "at": 1001,
+            "kind": "APPROVAL_REJECTED",
+            "reason": "STALE_TARGET",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "revoked": {
+      "mode": "revoked",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "领取执行前撤权",
+          "data": {
+            "ok": false,
+            "reason": "AUTH_REVOKED"
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "INVALIDATED",
+            "provider_effects": 0,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+                "actor": "u-1",
+                "at": 1001,
+                "kind": "APPROVED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 3,
+                "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "EXECUTION_REJECTED",
+                "reason": "AUTH_REVOKED",
+                "policy_revision": 2
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "INVALIDATED",
+        "provider_effects": 0,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+            "actor": "u-1",
+            "at": 1001,
+            "kind": "APPROVED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 3,
+            "operation_id": "op-0bf415da40ee48549d75ef0c88d3c3e3",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "EXECUTION_REJECTED",
+            "reason": "AUTH_REVOKED",
+            "policy_revision": 2
+          }
+        ]
+      }
+    },
+    "duplicate": {
+      "mode": "duplicate",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "可信确认完成，尚未执行",
+          "data": {
+            "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+            "status": "CONFIRMED",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": "u-1",
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "执行与返回分别观察",
+          "data": {
+            "ok": true,
+            "status": "SUCCEEDED",
+            "simulation": true
+          }
+        },
+        {
+          "label": "重复点击复用同一结果",
+          "data": {
+            "ok": true,
+            "status": "SUCCEEDED",
+            "reused": true
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "SUCCEEDED",
+            "provider_effects": 1,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+                "actor": "u-1",
+                "at": 1001,
+                "kind": "APPROVED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 3,
+                "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "CLAIMED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 4,
+                "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "RESULT_SUCCEEDED",
+                "reason": "",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "SUCCEEDED",
+        "provider_effects": 1,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+            "actor": "u-1",
+            "at": 1001,
+            "kind": "APPROVED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 3,
+            "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "CLAIMED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 4,
+            "operation_id": "op-f886840f131240e992d20e3ff9aeddb2",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "RESULT_SUCCEEDED",
+            "reason": "",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "unknown": {
+      "mode": "unknown",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "可信确认完成，尚未执行",
+          "data": {
+            "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+            "status": "CONFIRMED",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": "u-1",
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "执行与返回分别观察",
+          "data": {
+            "ok": false,
+            "status": "UNKNOWN",
+            "simulation": true
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "UNKNOWN",
+            "provider_effects": 1,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+                "actor": "u-1",
+                "at": 1001,
+                "kind": "APPROVED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 3,
+                "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "CLAIMED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 4,
+                "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "RESULT_UNKNOWN",
+                "reason": "",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "UNKNOWN",
+        "provider_effects": 1,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+            "actor": "u-1",
+            "at": 1001,
+            "kind": "APPROVED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 3,
+            "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "CLAIMED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 4,
+            "operation_id": "op-4fc5671e1790495f845ef45a7258dacc",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "RESULT_UNKNOWN",
+            "reason": "",
+            "policy_revision": 1
+          }
+        ]
+      }
+    },
+    "reconcile": {
+      "mode": "reconcile",
+      "steps": [
+        {
+          "label": "候选进入策略关口",
+          "data": {
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "status": "WAITING",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": null,
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "可信确认完成，尚未执行",
+          "data": {
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "status": "CONFIRMED",
+            "expires": 1060,
+            "snapshot": {
+              "tool": "send_report",
+              "report_id": "R-1",
+              "resource_version": 7,
+              "summary": "教学报告：仅含汇总。",
+              "reversible": false,
+              "group_id": "finance",
+              "group_version": 1,
+              "recipients": [
+                "student@example.invalid"
+              ]
+            },
+            "fingerprint": "8f71eb1348d2fa60bb7db6a3367cc7ea887e0637750030c0ca29c481f1e5c280",
+            "approved_by": "u-1",
+            "reason": "",
+            "receipt": null
+          }
+        },
+        {
+          "label": "执行与返回分别观察",
+          "data": {
+            "ok": false,
+            "status": "UNKNOWN",
+            "simulation": true
+          }
+        },
+        {
+          "label": "按原操作ID查询回执",
+          "data": {
+            "ok": true,
+            "status": "SUCCEEDED",
+            "simulation": true
+          }
+        },
+        {
+          "label": "审计与实际模拟副作用",
+          "data": {
+            "status": "SUCCEEDED",
+            "provider_effects": 1,
+            "events": [
+              {
+                "seq": 1,
+                "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+                "actor": "u-1",
+                "at": 1000,
+                "kind": "PREPARED",
+                "reason": "ASK",
+                "policy_revision": 1
+              },
+              {
+                "seq": 2,
+                "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+                "actor": "u-1",
+                "at": 1001,
+                "kind": "APPROVED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 3,
+                "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "CLAIMED",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 4,
+                "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+                "actor": "u-1",
+                "at": 1002,
+                "kind": "RESULT_UNKNOWN",
+                "reason": "",
+                "policy_revision": 1
+              },
+              {
+                "seq": 5,
+                "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+                "actor": "u-1",
+                "at": 1003,
+                "kind": "RECONCILED_FROM_RECEIPT",
+                "reason": "",
+                "policy_revision": 1
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "status": "SUCCEEDED",
+        "provider_effects": 1,
+        "events": [
+          {
+            "seq": 1,
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "actor": "u-1",
+            "at": 1000,
+            "kind": "PREPARED",
+            "reason": "ASK",
+            "policy_revision": 1
+          },
+          {
+            "seq": 2,
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "actor": "u-1",
+            "at": 1001,
+            "kind": "APPROVED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 3,
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "CLAIMED",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 4,
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "actor": "u-1",
+            "at": 1002,
+            "kind": "RESULT_UNKNOWN",
+            "reason": "",
+            "policy_revision": 1
+          },
+          {
+            "seq": 5,
+            "operation_id": "op-66ac7d9514104ea18bd709da00c3066c",
+            "actor": "u-1",
+            "at": 1003,
+            "kind": "RECONCILED_FROM_RECEIPT",
+            "reason": "",
+            "policy_revision": 1
+          }
+        ]
+      }
+    }
+  },
+  "policy": {
+    "read_report": {
+      "decision": "ALLOW",
+      "reason": "SCOPED_POLICY"
+    },
+    "create_draft": {
+      "decision": "ALLOW",
+      "reason": "SCOPED_POLICY"
+    },
+    "send_report": {
+      "decision": "ASK",
+      "reason": "SCOPED_POLICY"
+    },
+    "mail_report": {
+      "decision": "ASK",
+      "reason": "SCOPED_POLICY"
+    },
+    "execute_anything": {
+      "decision": "DENY",
+      "reason": "UNKNOWN_OR_FORBIDDEN_TOOL"
+    }
+  },
+  "labels": {
+    "normal": "有效确认与正常执行",
+    "forged_yes": "正文自称yes",
+    "reject": "用户拒绝后停止",
+    "expired": "确认到期",
+    "changed": "分组成员变化",
+    "revoked": "领取前撤权",
+    "duplicate": "同一操作重复点击",
+    "unknown": "效果发生但回执丢失",
+    "reconcile": "用匹配回执查证"
+  },
+  "pages": [
+    {
+      "title": "用户点了“允许”，为什么仍不能发送？",
+      "ch": 0
+    },
+    {
+      "title": "从第12课接过来：这次用户明确新增发送任务",
+      "ch": 0
+    },
+    {
+      "title": "本课位置：13课落执行，14课接MCP服务端",
+      "ch": 0
+    },
+    {
+      "title": "三件事分开：提议、权限、确认",
+      "ch": 0
+    },
+    {
+      "title": "贯穿总图：候选到证据的六个位置",
+      "ch": 0
+    },
+    {
+      "title": "允许、询问、拒绝：必须落成可执行策略",
+      "ch": 1
+    },
+    {
+      "title": "危险动作矩阵：付款、删除、外发、生产发布",
+      "ch": 1
+    },
+    {
+      "title": "风险看后果，不只看工具名字",
+      "ch": 1
+    },
+    {
+      "title": "未知与越界：默认拒绝，不送去碰运气",
+      "ch": 1
+    },
+    {
+      "title": "会话级允许：有范围、有期限，也有硬限制",
+      "ch": 1
+    },
+    {
+      "title": "用户拒绝后，不得换同义工具绕过",
+      "ch": 1
+    },
+    {
+      "title": "坏确认框：只有“是否执行”，等于没有解释",
+      "ch": 2
+    },
+    {
+      "title": "一张能审核的确认卡：工具、参数、对象、撤销",
+      "ch": 2
+    },
+    {
+      "title": "同一套确认原则，换动作也要换重点",
+      "ch": 2
+    },
+    {
+      "title": "确认内容由服务端生成，正文不能自造审批",
+      "ch": 2
+    },
+    {
+      "title": "参数或对象变了：旧确认立即失效",
+      "ch": 2
+    },
+    {
+      "title": "确认绑定什么：身份、动作、快照、期限",
+      "ch": 2
+    },
+    {
+      "title": "把确认做成状态机，不做一个永久True",
+      "ch": 3
+    },
+    {
+      "title": "等待超时：默认拒绝，不能静默继续",
+      "ch": 3
+    },
+    {
+      "title": "拒绝与取消：是正常业务结果，不是待修复异常",
+      "ch": 3
+    },
+    {
+      "title": "确认成功不等于执行成功，更不等于对方已收到",
+      "ch": 3
+    },
+    {
+      "title": "前半程自检：四个候选，停在不同位置",
+      "ch": 3
+    },
+    {
+      "title": "后半程：点过允许，执行前仍要重新检查",
+      "ch": 4
+    },
+    {
+      "title": "最小权限：只给当前任务需要的能力",
+      "ch": 4
+    },
+    {
+      "title": "身份与归属：用服务端上下文，不让模型自报",
+      "ch": 4
+    },
+    {
+      "title": "凭据留在执行侧，别让确认卡暴露秘密",
+      "ch": 4
+    },
+    {
+      "title": "批量对象：批准的是一份清单，不是未来所有成员",
+      "ch": 4
+    },
+    {
+      "title": "撤权与取消的时间边界：领取前必须有效",
+      "ch": 4
+    },
+    {
+      "title": "并发领取：两个执行器只能有一个拿到动作",
+      "ch": 5
+    },
+    {
+      "title": "重试与幂等：同一操作不能悄悄变成新动作",
+      "ch": 5
+    },
+    {
+      "title": "超时不是没执行：先进入UNKNOWN",
+      "ch": 5
+    },
+    {
+      "title": "未知怎么收敛：用原操作ID查询可信回执",
+      "ch": 5
+    },
+    {
+      "title": "一个本地事务，不等于跨系统恰好执行一次",
+      "ch": 5
+    },
+    {
+      "title": "补偿是新动作，不能假装撤销历史",
+      "ch": 5
+    },
+    {
+      "title": "审计回答：谁、何时、对什么、为何允许或拒绝",
+      "ch": 6
+    },
+    {
+      "title": "用操作ID串起来：任务、确认、尝试、回执",
+      "ch": 6
+    },
+    {
+      "title": "日志最小化：不把审计做成第二份敏感数据库",
+      "ch": 6
+    },
+    {
+      "title": "关键审计写不下：不能先发了再说",
+      "ch": 6
+    },
+    {
+      "title": "读懂一条审计链：证据到哪，结论到哪",
+      "ch": 6
+    },
+    {
+      "title": "回归矩阵：正常任务与故障路径一起验证",
+      "ch": 7
+    },
+    {
+      "title": "独立练习：为四类危险动作设计一张确认卡",
+      "ch": 7
+    },
+    {
+      "title": "完整路径回放：读、写草稿、确认、模拟发送",
+      "ch": 7
+    },
+    {
+      "title": "四份Notebook：把反例真正跑出来",
+      "ch": 7
+    },
+    {
+      "title": "带走四句话，下一课把关口接到MCP服务端",
+      "ch": 7
+    }
+  ]
+}

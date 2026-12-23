@@ -1,0 +1,3 @@
+# 业务与边界测试本身无第三方依赖。
+# 仅在需要为现有 Jupyter / VS Code 注册 Python 3.11 内核时安装：
+ipykernel>=6.29,<7
