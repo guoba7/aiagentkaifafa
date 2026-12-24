@@ -86,4 +86,13 @@ $$('[data-impact]').forEach(b=>b.addEventListener('click',()=>{const id=b.datase
 if($('#matrix-play'))$('#matrix-play').addEventListener('click',()=>{const body=$('#matrix-body');body.replaceChildren(...fixtures.matrix.map(r=>{const tr=document.createElement('tr');for(const text of [r.name,r.expected,r.actual,r.expected===r.actual?'通过':'失败']){const td=document.createElement('td');td.textContent=text;tr.append(td);}tr.lastChild.className=r.expected===r.actual?'pass':'fail';return tr;}));$('#matrix-status').textContent=`${fixtures.matrix.filter(r=>r.expected===r.actual).length} / ${fixtures.matrix.length} 项符合预期（本地 Python 已验证结果回放）`;});
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)go(Number(m[1])-1,false);});
 const initial=location.hash.match(/^#slide-(\d+)$/);go(initial?Number(initial[1])-1:0,false);
-</script></body></html>
+</script><!-- markdown-preview-modal -->
+
+<script>
+(function(){function go(src,cb){var s=document.createElement('script');s.src=src;if(cb)s.onerror=cb;document.head.appendChild(s)}
+go('../assets/preview-init.js',function(){go('./assets/preview-init.js')})})();
+</script>
+<!-- md-preview-sw -->
+
+
+</body></html>

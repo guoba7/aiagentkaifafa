@@ -1,0 +1,88 @@
+/* 公共预览入口：Markdown / Jupyter Notebook 弹窗预览 + Service Worker 注册
+ * 所有 HTML 只需引入本文件一次；依赖与样式均从本文件所在的 assets 目录按需加载。
+ */
+(function () {
+  var script = document.currentScript;
+  var assetsBase = script && script.src
+    ? new URL('.', script.src)
+    : new URL('./assets/', location.href);
+  var rootBase = new URL('../', assetsBase);
+
+  // 整页预览：拦截直接打开 .md / .ipynb 的导航请求
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register(new URL('sw.js', rootBase).href, {
+      scope: rootBase.href
+    }).catch(function () {});
+  }
+
+  function load(name, done) {
+    var el = document.createElement('script');
+    el.src = new URL(name, assetsBase).href;
+    el.onload = done;
+    document.head.appendChild(el);
+  }
+
+  function initPreview() {
+    var css = (window.NOTEBOOK_CSS || '') + (window.PREVIEW_DIALOG_CSS || '');
+    if (css && !document.getElementById('nb-preview-style')) {
+      var st = document.createElement('style');
+      st.id = 'nb-preview-style';
+      st.textContent = css;
+      document.head.appendChild(st);
+    }
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'md-dialog';
+    dialog.innerHTML = '<div class="md-dialog__bar"><span class="md-dialog__title"></span>'
+      + '<button class="md-dialog__close" type="button">关闭</button></div>'
+      + '<div class="md-dialog__body"></div>';
+    document.body.appendChild(dialog);
+    try { if (window.initNotebookTheme) window.initNotebookTheme(dialog); } catch (e) {}
+    dialog.querySelector('.md-dialog__close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+    document.addEventListener('click', async function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var url = new URL(a.href, location.href);
+      var lower = url.pathname.toLowerCase();
+      var isMd = lower.endsWith('.md');
+      var isNb = lower.endsWith('.ipynb');
+      if (!isMd && !isNb) return;
+      e.preventDefault();
+      try {
+        if (!window.marked) throw new Error('marked 未加载');
+        var res = await fetch(url.href);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var raw = await res.text();
+        var baseDir = url.href.slice(0, url.href.lastIndexOf('/') + 1);
+        var body = dialog.querySelector('.md-dialog__body');
+        if (isNb) {
+          if (!window.renderNotebook) throw new Error('Notebook 渲染器未加载');
+          body.innerHTML = window.renderNotebook(raw, baseDir);
+        } else {
+          body.innerHTML = window.marked.parse(raw);
+        }
+        body.querySelectorAll('a[href], img[src]').forEach(function (el) {
+          var attr = el.tagName === 'A' ? 'href' : 'src';
+          var v = el.getAttribute(attr);
+          if (v && !/^(https?:|mailto:|#|data:)/i.test(v)) {
+            el.setAttribute(attr, new URL(v, baseDir).href);
+          }
+        });
+        body.querySelectorAll('a[href]').forEach(function (el) {
+          el.target = '_blank';
+          el.rel = 'noopener';
+        });
+        dialog.querySelector('.md-dialog__title').textContent = decodeURIComponent(url.pathname.split('/').pop());
+        dialog.showModal();
+      } catch (err) {
+        location.href = url.href;
+      }
+    });
+  }
+
+  load('marked.min.js', function () {
+    load('notebook-render.js', initPreview);
+  });
+})();
