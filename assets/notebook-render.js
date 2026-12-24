@@ -284,7 +284,7 @@
 
   /* 弹窗预览公共样式（所有 HTML 与 preview-init.js 共用） */
   var DIALOG_CSS = [
-    '.md-dialog{width:min(960px,94vw);max-height:86vh;border:none;border-radius:14px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}',
+    '.md-dialog{position:fixed;inset:0;margin:auto;width:min(960px,94vw);max-height:86vh;border:none;border-radius:14px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}',
     '.md-dialog::backdrop{background:rgba(15,23,42,.55)}',
     '.md-dialog__bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid #e6e9f0}',
     '.md-dialog__title{font-size:14px;font-weight:600;color:#1a2233;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
