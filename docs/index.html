@@ -3,82 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Agent 全栈开发实战营 · 学习资料库</title>
+<title>AI Agent 全栈开发实战营 260927 期 · 学习资料库</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --ink: #1a2233; --ink-2: #5a6478; --ink-3: #9aa3b2;
-    --brand: #3b5bdb; --brand-soft: #edf0ff;
+    --brand: #3370ff; --brand-soft: #eef3ff;
     --line: #e6e9f0; --bg: #f6f7fb; --card: #fff;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.6;
   }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 64px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 44px 24px 64px; }
 
-  /* ---------- 顶部 ---------- */
-  .hero { margin-bottom: 40px; }
-  .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  /* 顶部 */
+  .hero { margin-bottom: 36px; }
+  .hero h1 { font-size: 29px; font-weight: 700; letter-spacing: .3px; margin-bottom: 6px; }
   .hero .sub { font-size: 14px; color: var(--ink-2); }
-  .hero .src {
-    display: inline-block; margin-top: 12px; font-size: 12px; color: var(--brand);
-    background: var(--brand-soft); border-radius: 999px; padding: 3px 12px;
-  }
+  .hero .src { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 3px 12px; }
 
-  /* ---------- 模块 ---------- */
-  .module { margin-bottom: 38px; }
-  .m-head {
-    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
-    border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 18px;
-  }
-  .m-head .no {
-    font-size: 15px; font-weight: 700; color: #fff; background: var(--brand);
-    border-radius: 8px; padding: 4px 12px; white-space: nowrap;
-  }
+  /* 模块 */
+  .module { margin-bottom: 42px; }
+  .m-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 16px; }
+  .m-head .no { font-size: 14px; font-weight: 700; color: #fff; background: var(--brand); border-radius: 8px; padding: 4px 12px; white-space: nowrap; }
   .m-head .name { font-size: 19px; font-weight: 700; }
   .m-head .note { font-size: 12px; color: var(--ink-3); margin-left: auto; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 
-  a.card {
-    display: block; background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 18px 20px; text-decoration: none; color: inherit;
-    transition: all .18s ease; box-shadow: 0 1px 2px rgba(20,30,60,.04);
-  }
-  a.card:hover {
-    border-color: var(--brand); box-shadow: 0 8px 20px rgba(59,91,219,.13); transform: translateY(-3px);
-  }
-  .card .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-  .card .no {
-    font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft);
-    border-radius: 6px; padding: 2px 9px; white-space: nowrap;
-  }
-  .card .kind {
-    font-size: 11px; color: var(--ink-3); background: #f2f4f8; border-radius: 5px; padding: 2px 8px;
-  }
+  /* 卡片 */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; transition: all .18s ease; box-shadow: 0 1px 2px rgba(20,30,60,.04); display: flex; flex-direction: column; }
+  .card:hover { border-color: var(--brand); box-shadow: 0 8px 20px rgba(51,112,255,.13); transform: translateY(-3px); }
+  .card .top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .card .no { font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: 2px 9px; white-space: nowrap; }
+  .card .kind { font-size: 11px; color: var(--ink-3); background: #f2f4f8; border-radius: 5px; padding: 2px 8px; }
   .card .kind.local { color: #137a43; background: #e7f6ee; }
   .card .kind.cloud { color: #b75000; background: #fff1e2; }
   .card .title { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.45; }
   .card .meta { margin-top: 10px; font-size: 12px; color: var(--ink-3); }
-  .card .go { margin-top: 12px; font-size: 12px; color: var(--brand); font-weight: 600; }
+  .card .btns { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 6px 14px; text-decoration: none; transition: all .15s; display: inline-block; }
+  .btn.video { color: #fff; background: var(--brand); }
+  .btn.video:hover { background: #2563eb; }
+  .btn.local { color: #137a43; background: #e7f6ee; }
+  .btn.local:hover { background: #d3efe0; }
+  .btn.pdf { color: #8a3d00; background: #fff1e2; }
+  .btn.pdf:hover { background: #ffe4c4; }
+  .btn.feishu { color: var(--brand); background: var(--brand-soft); }
+  .btn.feishu:hover { background: #dbe6ff; }
+  .btn.info { color: #6b21a8; background: #f3e8ff; }
+  .btn.info:hover { background: #e9d5ff; }
 
-  a.fcard { padding: 15px 18px; }
-  a.fcard .title { font-size: 14px; }
-
-  .ext { margin-top: 18px; }
-  .ext h4 { font-size: 13px; color: var(--ink-2); font-weight: 600; margin-bottom: 10px; }
-  .ext .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ext a {
-    font-size: 12px; color: var(--brand); background: #fff; border: 1px solid var(--line);
-    border-radius: 999px; padding: 5px 13px; text-decoration: none; transition: all .15s;
-  }
-  .ext a:hover { border-color: var(--brand); background: var(--brand-soft); }
-
-  footer {
-    margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
-    font-size: 12px; color: var(--ink-3); text-align: center;
-  }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); text-align: center; }
 </style>
 </head>
 <body>
@@ -86,168 +63,333 @@
 
   <div class="hero">
     <h1>AI Agent 全栈开发实战营 · 学习资料库</h1>
-    <div class="sub">260927 期 · 第 8–14 课课程教材，按模块归档</div>
-    <span class="src">模块零 / 模块一名称取自飞书学习资料库</span>
+    <div class="sub">260927 期 · 模块零—模块五 · 每课提供课程视频链接，本地教材同步</div>
+    <span class="src">模块结构与视频链接取自飞书学习资料库</span>
   </div>
 
-  <!-- ================= 模块零 ================= -->
+  <!-- ============ 拓展资料（飞书 PDF） ============ -->
   <section class="module">
-    <div class="m-head">
-      <span class="no">模块零</span>
-      <span class="name">零基础入营筑基（预习）</span>
-      <span class="note">课程视频与课件见飞书资料库</span>
-    </div>
+    <div class="m-head"><span class="no">拓展</span><span class="name">拓展资料（飞书 PDF）</span></div>
     <div class="grid">
-      <a class="card fcard" href="https://kj7tb.xetslk.com/s/3GkRyS" target="_blank" rel="noopener">
-        <div class="top"><span class="no">0-1 节</span><span class="kind cloud">飞书资料库</span></div>
-        <div class="title">大模型与 AI 岗位速览</div>
-        <div class="meta">课件：大模型与 AI 岗位速览</div>
-        <div class="go">打开课程链接 →</div>
-      </a>
-      <a class="card fcard" href="https://kj7tb.xetslk.com/s/3dCYVp" target="_blank" rel="noopener">
-        <div class="top"><span class="no">0-2 节</span><span class="kind cloud">飞书资料库</span></div>
-        <div class="title">Python 速通指南</div>
-        <div class="meta">课件：Python 速通实战指南 · 附源码包</div>
-        <div class="go">打开课程链接 →</div>
-      </a>
-      <a class="card fcard" href="https://kj7tb.xetslk.com/s/AFjJg" target="_blank" rel="noopener">
-        <div class="top"><span class="no">0-3 节</span><span class="kind cloud">飞书资料库</span></div>
-        <div class="title">低代码可演示助手</div>
-        <div class="meta">课件：低代码可演示助手 · 附源码包</div>
-        <div class="go">打开课程链接 →</div>
-      </a>
-    </div>
-    <div class="ext">
-      <h4>拓展资料（飞书 PDF）</h4>
-      <div class="links">
-        <a href="https://my.feishu.cn/file/NDY5bml90olwcpxf2W6c9u1onSe" target="_blank" rel="noopener">零基础速通 AI 大模型应用开发学习路线</a>
-        <a href="https://my.feishu.cn/file/Bcewbqd6soVbpoxO14Jcfjiunch" target="_blank" rel="noopener">从传统 RAG 到 Agentic RAG 的进阶优化</a>
-        <a href="https://my.feishu.cn/file/CRB3bpojRodzxPxRYPAchTsXnpg" target="_blank" rel="noopener">Agent Skill 原理和实践指南</a>
-        <a href="https://my.feishu.cn/file/HrRAbzmGJo1iIlx4b2LcsO1Vnic" target="_blank" rel="noopener">AI 大模型工作原理及三大核心能力</a>
-        <a href="https://my.feishu.cn/file/Ppxabx2fUoNSf3xII1tcDO0UnFd" target="_blank" rel="noopener">AI 大模型思维链原理</a>
-        <a href="https://my.feishu.cn/file/V2yvbSOvEoZRhyxyc1PcJ6Osn4S" target="_blank" rel="noopener">新手小白如何入门大语言模型？</a>
+      <div class="card">
+        <div class="top"><span class="no">PDF</span><span class="kind local">本地</span></div>
+        <div class="title">零基础速通 AI 大模型应用开发学习路线</div>
+        <div class="btns"><a class="btn pdf" href="271.%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9AAI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF.pdf" target="_blank" rel="noopener">打开本地 PDF</a><a class="btn feishu" href="https://my.feishu.cn/file/NDY5bml90olwcpxf2W6c9u1onSe" target="_blank" rel="noopener">飞书在线</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">PDF</span><span class="kind local">本地</span></div>
+        <div class="title">从传统 RAG 到 Agentic RAG 的进阶优化</div>
+        <div class="btns"><a class="btn pdf" href="281.%E4%BB%8E%E4%BC%A0%E7%BB%9FRAG%E5%88%B0Agentic%20RAG%E7%9A%84%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96.pdf" target="_blank" rel="noopener">打开本地 PDF</a><a class="btn feishu" href="https://my.feishu.cn/file/Bcewbqd6soVbpoxO14Jcfjiunch" target="_blank" rel="noopener">飞书在线</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">PDF</span><span class="kind local">本地</span></div>
+        <div class="title">Agent Skill 原理和实践指南</div>
+        <div class="btns"><a class="btn pdf" href="284.Agent%20Skill%20%E5%8E%9F%E7%90%86%E5%92%8C%E5%AE%9E%E8%B7%B5%E6%8C%87%E5%8D%97.pdf" target="_blank" rel="noopener">打开本地 PDF</a><a class="btn feishu" href="https://my.feishu.cn/file/CRB3bpojRodzxPxRYPAchTsXnpg" target="_blank" rel="noopener">飞书在线</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">PDF</span><span class="kind local">本地</span></div>
+        <div class="title">AI 大模型工作原理及三大核心能力</div>
+        <div class="btns"><a class="btn pdf" href="251.AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86%E5%8F%8A%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B.pdf" target="_blank" rel="noopener">打开本地 PDF</a><a class="btn feishu" href="https://my.feishu.cn/file/HrRAbzmGJo1iIlx4b2LcsO1Vnic" target="_blank" rel="noopener">飞书在线</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">PDF</span><span class="kind local">本地</span></div>
+        <div class="title">AI 大模型思维链原理</div>
+        <div class="btns"><a class="btn pdf" href="252.AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%80%9D%E7%BB%B4%E9%93%BE%E5%8E%9F%E7%90%86.pdf" target="_blank" rel="noopener">打开本地 PDF</a><a class="btn feishu" href="https://my.feishu.cn/file/Ppxabx2fUoNSf3xII1tcDO0UnFd" target="_blank" rel="noopener">飞书在线</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">PDF</span><span class="kind local">本地</span></div>
+        <div class="title">新手小白如何入门大语言模型？</div>
+        <div class="btns"><a class="btn pdf" href="256.%E6%96%B0%E6%89%8B%E5%B0%8F%E7%99%BD%E5%A6%82%E4%BD%95%E5%85%A5%E9%97%A8%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%EF%BC%9F.pdf" target="_blank" rel="noopener">打开本地 PDF</a><a class="btn feishu" href="https://my.feishu.cn/file/V2yvbSOvEoZRhyxyc1PcJ6Osn4S" target="_blank" rel="noopener">飞书在线</a></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 模块一 ================= -->
+  <!-- ============ 模块零 ============ -->
   <section class="module">
-    <div class="m-head">
-      <span class="no">模块一</span>
-      <span class="name">岗位与工程底座</span>
-    </div>
+    <div class="m-head"><span class="no">模块零</span><span class="name">零基础入营筑基（预习）</span></div>
     <div class="grid">
-      <a class="card fcard" href="https://kj7tb.xetslk.com/sl/3Qjcjw" target="_blank" rel="noopener">
-        <div class="top"><span class="no">1-1 节</span><span class="kind cloud">飞书资料库</span></div>
+      <div class="card">
+        <div class="top"><span class="no">0-1 节</span><span class="kind cloud">飞书</span></div>
+        <div class="title">大模型与 AI 岗位速览</div>
+        <div class="meta">课件：大模型与 AI 岗位速览</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/s/3GkRyS" target="_blank" rel="noopener">观看课程</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">0-2 节</span><span class="kind cloud">飞书</span></div>
+        <div class="title">Python 速通指南</div>
+        <div class="meta">课件：Python 速通实战指南 · 附源码包</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/s/3dCYVp" target="_blank" rel="noopener">观看课程</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">0-3 节</span><span class="kind cloud">飞书</span></div>
+        <div class="title">低代码可演示助手</div>
+        <div class="meta">课件：低代码可演示助手 · 附源码包</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/s/AFjJg" target="_blank" rel="noopener">观看课程</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 模块一 ============ -->
+  <section class="module">
+    <div class="m-head"><span class="no">模块一</span><span class="name">岗位与工程底座</span></div>
+    <div class="grid">
+      <div class="card">
+        <div class="top"><span class="no">1-1 节</span><span class="kind local">第 1 课 · 本地</span></div>
         <div class="title">岗位拆解、唯一仓库与平台还是自研</div>
         <div class="meta">课件：岗位拆解与唯一仓库课程</div>
-        <div class="go">打开课程链接 →</div>
-      </a>
-      <a class="card fcard" href="https://kj7tb.xetslk.com/sl/2xQG1r" target="_blank" rel="noopener">
-        <div class="top"><span class="no">1-2 节</span><span class="kind cloud">飞书资料库</span></div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/3Qjcjw" target="_blank" rel="noopener">观看课程</a><a class="btn local" href="../第1课：岗位拆解、唯一仓库与平台还是自研/岗位拆解与唯一仓库课程.pdf">课件浏览</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">1-2 节</span><span class="kind local">第 2 课 · 本地</span></div>
         <div class="title">Python 工程底座与密钥分层</div>
         <div class="meta">课件：Python 工程底座与密钥分层</div>
-        <div class="go">打开课程链接 →</div>
-      </a>
-      <a class="card" href="../第8课/第8课_学生教材.html">
-        <div class="top"><span class="no">第 8 课</span><span class="kind local">本地教材</span></div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/2xQG1r" target="_blank" rel="noopener">观看课程</a><a class="btn local" href="../第2课：Python工程底座与密钥分层/Python工程底座与密钥分层.pdf">课件浏览</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">1-3 节</span><span class="kind local">第 3 课 · 本地</span></div>
+        <div class="title">模型能力边界、鉴权、计费与何时接工具</div>
+        <div class="meta">课件：大模型能力边界、鉴权、计费与工具接入</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/2t9Y1w" target="_blank" rel="noopener">观看课程</a><a class="btn local" href="../第3课：模型能力边界、鉴权、计费与何时接工具/大模型能力边界、鉴权、计费与工具接入.pdf">课件浏览</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">1-4 节</span><span class="kind local">第 4 课 · 本地</span></div>
+        <div class="title">多模态如何进入循环：图、语音、文档</div>
+        <div class="meta">课件：多模态如何进入循环</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/3OmQZ5" target="_blank" rel="noopener">观看课程</a><a class="btn local" href="../第4课：多模态如何进入循环：图、语音、文档/多模态如何进入循环.pdf">课件浏览</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 模块二 ============ -->
+  <section class="module">
+    <div class="m-head"><span class="no">模块二</span><span class="name">Agent 运行时</span></div>
+    <div class="grid">
+      <div class="card">
+        <div class="top"><span class="no">2-1 节</span><span class="kind local">第 5 课 · 本地</span></div>
+        <div class="title">Agent 框架概览与提示词基础</div>
+        <div class="meta">课件 + agent-demo-05 源码（LangGraph 学习项目）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/AnpNZ" target="_blank" rel="noopener">观看课程</a><a class="btn local" href="../第5课：Agent框架概览与提示词基础/Agent框架概览与提示词基础.pdf">课件浏览</a><a class="btn local" href="../第5课：Agent框架概览与提示词基础/agent-demo-05/README.md">源码</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">2-2 节</span><span class="kind local">第 6 课 · 本地</span></div>
+        <div class="title">Agent 从零实现主循环（上）：消息、工具与假模型单测</div>
+        <div class="meta">课件 + agent-06 源码（核心闭环、时间墙钟）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/3EI4wd" target="_blank" rel="noopener">观看课程</a><a class="btn local" href="../第6课：Agent从零实现主循环（上）：消息、工具与假模型单测/从零实现主循环-消息工具与假模型单测.pdf">课件浏览</a><a class="btn local" href="../第6课：Agent从零实现主循环（上）：消息、工具与假模型单测/agent-06/README.md">源码</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">2-3 节</span><span class="kind local">第 7 课 · 本地</span></div>
+        <div class="title">Agent 从零实现主循环（下）：取消、预算与硬停机</div>
+        <div class="meta">agent-06 源码（cancel / record / 审计与回滚）· 课件待补</div>
+        <div class="btns"><a class="btn video" href="https://my.feishu.cn/slides/W318svlK3lq1FTd4t1wcggBinHg" target="_blank" rel="noopener">课件在线浏览</a><a class="btn local" href="../第7课：Agent从零实现主循环（下）：取消、预算与硬停机/agent-06/README.md">源码</a></div>
+      </div>
+
+      <!-- 第 8 课 = 2-4 节 -->
+      <div class="card">
+        <div class="top"><span class="no">2-4 节</span><span class="kind local">第 8 课 · 本地</span></div>
         <div class="title">工具描述、Schema 与运行时校验</div>
-        <div class="meta">Pydantic 严格模式 · 校验关口 · 身份与数据范围 · LangChain 工具适配</div>
-        <div class="go">打开教材 →</div>
-      </a>
-    </div>
-  </section>
+        <div class="meta">第8课：工具描述、Schema与运行时校验（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/sl/4zmVCa" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第8课：工具描述、Schema与运行时校验/第8课_学生教材.html">本地教材</a>
+        </div>
+      </div>
 
-  <!-- ================= 模块二 ================= -->
-  <section class="module">
-    <div class="m-head">
-      <span class="no">模块二</span>
-      <span class="name">规划、记忆与上下文管理</span>
-      <span class="note">模块名按课程主题归纳</span>
-    </div>
-    <div class="grid">
-      <a class="card" href="../第9课/第9课_学生教材.html">
-        <div class="top"><span class="no">第 9 课</span><span class="kind local">本地教材</span></div>
-        <div class="title">规划、逐步决策与有限重规划</div>
-        <div class="meta">步骤与依赖 · 执行与事实验收 · 保留有效结果 · 回归矩阵</div>
-        <div class="go">打开教材 →</div>
-      </a>
-      <a class="card" href="../第10课/第10课_学生教材.html">
-        <div class="top"><span class="no">第 10 课</span><span class="kind local">本地教材</span></div>
+      <!-- 第 9 课 = 2-5 节上/下 -->
+      <div class="card">
+        <div class="top"><span class="no">2-5 节（上）</span><span class="kind local">第 9 课 · 本地</span></div>
+        <div class="title">规划、逐步决策与有限重规划（上）</div>
+        <div class="meta">第9课：规划、逐步决策与有限重规划（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/s/2ha4n7" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第9课：规划、逐步决策与有限重规划/第9课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">2-5 节（下）</span><span class="kind local">第 9 课 · 本地</span></div>
+        <div class="title">规划、逐步决策与有限重规划（下）</div>
+        <div class="meta">第9课：规划、逐步决策与有限重规划（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/s/3nHTFm" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第9课：规划、逐步决策与有限重规划/第9课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+
+      <!-- 第 10 课 = 2-6 节 -->
+      <div class="card">
+        <div class="top"><span class="no">2-6 节</span><span class="kind local">第 10 课 · 本地</span></div>
         <div class="title">记忆分层与权威数据</div>
-        <div class="meta">分层与范围键 · 持久化 · 权威数据校验 · 偏好与上下文</div>
-        <div class="go">打开教材 →</div>
-      </a>
-      <a class="card" href="../第11课/第11课_学生教材.html">
-        <div class="top"><span class="no">第 11 课</span><span class="kind local">本地教材</span></div>
+        <div class="meta">第10课：记忆分层与权威数据（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/sl/2ObksX" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第10课：记忆分层与权威数据/第10课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+
+      <!-- 第 11 课 = 2-7 节（截图折叠，视频链接指向飞书文档） -->
+      <div class="card">
+        <div class="top"><span class="no">2-7 节</span><span class="kind local">第 11 课 · 本地</span></div>
         <div class="title">上下文压缩与预算</div>
-        <div class="meta">预算与阈值 · 轻清理与摘要 · 保护字段 · 持久幂等与版本 TTL</div>
-        <div class="go">打开教材 →</div>
-      </a>
+        <div class="meta">第11课：上下文压缩与预算（本地教材）· 视频见飞书文档 2-7 节</div>
+        <div class="btns">
+          <a class="btn video" href="https://my.feishu.cn/docx/Q26rdFQ9Jo7SXRxgvAdcUCg7nJd" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第11课：上下文压缩与预算/第11课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+
+      <!-- 第 12 课 = 2-8 / 2-9 节 -->
+      <div class="card">
+        <div class="top"><span class="no">2-8 节</span><span class="kind local">第 12 课 · 本地</span></div>
+        <div class="title">提示注入威胁模型（上）</div>
+        <div class="meta">第12课：提示注入威胁模型（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/s/2yaZHz" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第12课：提示注入威胁模型/第12课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">2-9 节</span><span class="kind local">第 12 课 · 本地</span></div>
+        <div class="title">提示注入威胁模型（下）</div>
+        <div class="meta">第12课：提示注入威胁模型（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/s/2lcmtk" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第12课：提示注入威胁模型/第12课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+
+      <!-- 第 13 课 = 2-10 / 2-11 节 -->
+      <div class="card">
+        <div class="top"><span class="no">2-10 节</span><span class="kind local">第 13 课 · 本地</span></div>
+        <div class="title">人机确认、最小权限与审计（上）</div>
+        <div class="meta">第13课：人机确认、最小权限与审计（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/s/Y2AsS" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第13课：人机确认、最小权限与审计/第13课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">2-11 节</span><span class="kind local">第 13 课 · 本地</span></div>
+        <div class="title">人机确认、最小权限与审计（下）</div>
+        <div class="meta">第13课：人机确认、最小权限与审计（本地教材 / 交互版 / 自学入口）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/s/4ol4yN" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第13课：人机确认、最小权限与审计/第13课_学生教材.html">本地教材</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ================= 模块三 ================= -->
+  <!-- ============ 模块三 ============ -->
   <section class="module">
-    <div class="m-head">
-      <span class="no">模块三</span>
-      <span class="name">安全、权限与审计</span>
-      <span class="note">模块名按课程主题归纳</span>
-    </div>
+    <div class="m-head"><span class="no">模块三</span><span class="name">MCP、Skills 与沙箱</span></div>
     <div class="grid">
-      <a class="card" href="../第12课/第12课_学生教材.html">
-        <div class="top"><span class="no">第 12 课</span><span class="kind local">本地教材</span></div>
-        <div class="title">提示注入威胁模型</div>
-        <div class="meta">角色与检测 · 工具边界 · 审批与溯源 · 对抗性回归（38 项测试）</div>
-        <div class="go">打开教材 →</div>
-      </a>
-      <a class="card" href="../第13课/第13课_学生教材.html">
-        <div class="top"><span class="no">第 13 课</span><span class="kind local">本地教材</span></div>
-        <div class="title">人机确认、最小权限与审计</div>
-        <div class="meta">策略与确认 · 快照与过期 · 幂等与未知状态 · 审计回归</div>
-        <div class="go">打开教材 →</div>
-      </a>
-      <a class="card" href="../第13课/第13课_交互教材.html">
-        <div class="top"><span class="no">第 13 课</span><span class="kind local">交互版 · 投屏用</span></div>
-        <div class="title">人机确认、最小权限与审计（交互教材）</div>
-        <div class="meta">44 页 · 上下各 45 分钟 · 支持深浅主题与实验回放</div>
-        <div class="go">打开交互教材 →</div>
-      </a>
-      <a class="card" href="../第13课/第13课_自学入口.html">
-        <div class="top"><span class="no">第 13 课</span><span class="kind local">视频自学</span></div>
-        <div class="title">第 13 课 自学入口</div>
-        <div class="meta">重制版视频上下两段 · 字幕与章节导航</div>
-        <div class="go">打开自学入口 →</div>
-      </a>
+      <!-- 第 14 课 = 3-1 节 -->
+      <div class="card">
+        <div class="top"><span class="no">3-1 节</span><span class="kind local">第 14 课 · 本地</span></div>
+        <div class="title">MCP、Skills 与沙箱</div>
+        <div class="meta">第14课：MCP服务端：工具、资源与排障（本地教材）</div>
+        <div class="btns">
+          <a class="btn video" href="https://kj7tb.xetslk.com/sl/3dU3Mw" target="_blank" rel="noopener">观看课程</a>
+          <a class="btn local" href="../第14课：MCP服务端：工具、资源与排障/第14课_学生教材.html">本地教材</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">3-2 节</span><span class="kind local">第 15 课 · 待补全</span></div>
+        <div class="title">MCP 客户端聚合、办公接入与降级</div>
+        <div class="meta">第15课：MCP客户端聚合、办公接入与降级（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/1zRFNt" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC15%E8%AF%BE%EF%BC%9AMCP%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%81%9A%E5%90%88%E3%80%81%E5%8A%9E%E5%85%AC%E6%8E%A5%E5%85%A5%E4%B8%8E%E9%99%8D%E7%BA%A7/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">3-3 节</span><span class="kind local">第 16 课 · 待补全</span></div>
+        <div class="title">Skills：定义、注册、调度与版本</div>
+        <div class="meta">第16课：Skills定义、注册、调度与版本（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/4lysGZ" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC16%E8%AF%BE%EF%BC%9ASkills%E5%AE%9A%E4%B9%89%E3%80%81%E6%B3%A8%E5%86%8C%E3%80%81%E8%B0%83%E5%BA%A6%E4%B8%8E%E7%89%88%E6%9C%AC/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">3-4 节</span><span class="kind local">第 17 课 · 待补全</span></div>
+        <div class="title">沙箱、路径穿越与命令执行限制</div>
+        <div class="meta">第17课：沙箱、路径穿越与命令执行限制（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/3W1vHK" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC17%E8%AF%BE%EF%BC%9A%E6%B2%99%E7%AE%B1%E3%80%81%E8%B7%AF%E5%BE%84%E7%A9%BF%E8%B6%8A%E4%B8%8E%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E9%99%90%E5%88%B6/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
     </div>
   </section>
 
-  <!-- ================= 模块四 ================= -->
+  <!-- ============ 模块四 ============ -->
   <section class="module">
-    <div class="m-head">
-      <span class="no">模块四</span>
-      <span class="name">MCP 服务端</span>
-      <span class="note">模块名按课程主题归纳</span>
-    </div>
+    <div class="m-head"><span class="no">模块四</span><span class="name">RAG 与检索工具</span></div>
     <div class="grid">
-      <a class="card" href="../第14课/打开学习.html">
-        <div class="top"><span class="no">第 14 课</span><span class="kind local">学习入口</span></div>
-        <div class="title">MCP 学生学习入口</div>
-        <div class="meta">学生课件入口 · 四份 Notebook 顺序指引</div>
-        <div class="go">打开入口 →</div>
-      </a>
-      <a class="card" href="../第14课/第14课_学生教材.html">
-        <div class="top"><span class="no">第 14 课</span><span class="kind local">本地教材</span></div>
-        <div class="title">MCP 服务端：工具、资源与排障</div>
-        <div class="meta">服务发现与 Schema · 工具与边界 · 资源与路径 · HTTP 传输</div>
-        <div class="go">打开教材 →</div>
-      </a>
+      <div class="card">
+        <div class="top"><span class="no">4-1 节</span><span class="kind local">第 18 课 · 待补全</span></div>
+        <div class="title">检索架构、指标与何时不要微调</div>
+        <div class="meta">第18课：检索架构、指标与何时不要微调（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/4u36pi" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC18%E8%AF%BE%EF%BC%9A%E6%A3%80%E7%B4%A2%E6%9E%B6%E6%9E%84%E3%80%81%E6%8C%87%E6%A0%87%E4%B8%8E%E4%BD%95%E6%97%B6%E4%B8%8D%E8%A6%81%E5%BE%AE%E8%B0%83/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">4-2 节</span><span class="kind local">第 19 课 · 待补全</span></div>
+        <div class="title">pgvector、过滤与租户隔离</div>
+        <div class="meta">第19课：pgvector、过滤与租户隔离（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/4luE1e" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC19%E8%AF%BE%EF%BC%9Apgvector%E3%80%81%E8%BF%87%E6%BB%A4%E4%B8%8E%E7%A7%9F%E6%88%B7%E9%9A%94%E7%A6%BB/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">4-3 节</span><span class="kind local">第 20 课 · 待补全</span></div>
+        <div class="title">混合检索、重排、改写与引用</div>
+        <div class="meta">第20课：混合检索、重排、改写与引用（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/2tF4yk" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC20%E8%AF%BE%EF%BC%9A%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E3%80%81%E9%87%8D%E6%8E%92%E3%80%81%E6%94%B9%E5%86%99%E4%B8%8E%E5%BC%95%E7%94%A8/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">4-4 节</span><span class="kind local">第 21 课 · 待补全</span></div>
+        <div class="title">评测集口径与回归方法</div>
+        <div class="meta">第21课：评测集口径与回归方法（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/3m8hnj" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC21%E8%AF%BE%EF%BC%9A%E8%AF%84%E6%B5%8B%E9%9B%86%E5%8F%A3%E5%BE%84%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%96%B9%E6%B3%95/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">4-5 节</span><span class="kind local">第 22 课 · 待补全</span></div>
+        <div class="title">检查点、人机节点与恢复</div>
+        <div class="meta">第22课：检查点、人机节点与恢复（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/4pOU9W" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC22%E8%AF%BE%EF%BC%9A%E6%A3%80%E6%9F%A5%E7%82%B9%E3%80%81%E4%BA%BA%E6%9C%BA%E8%8A%82%E7%82%B9%E4%B8%8E%E6%81%A2%E5%A4%8D/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 模块五 ============ -->
+  <section class="module">
+    <div class="m-head"><span class="no">模块五</span><span class="name">状态图与多 Agent</span></div>
+    <div class="grid">
+      <div class="card">
+        <div class="top"><span class="no">5-1 节</span><span class="kind local">第 23 课 · 待补全</span></div>
+        <div class="title">状态图：状态、节点、条件边</div>
+        <div class="meta">第23课：状态图：状态、节点、条件边（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/1tEk9U" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC23%E8%AF%BE%EF%BC%9A%E7%8A%B6%E6%80%81%E5%9B%BE%EF%BC%9A%E7%8A%B6%E6%80%81%E3%80%81%E8%8A%82%E7%82%B9%E3%80%81%E6%9D%A1%E4%BB%B6%E8%BE%B9/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">5-2 节</span><span class="kind local">第 24 课 · 待补全</span></div>
+        <div class="title">检索作为工具接入循环并跑回归</div>
+        <div class="meta">第24课：检索作为工具接入循环并跑回归（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/2qNsJd" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC24%E8%AF%BE%EF%BC%9A%E6%A3%80%E7%B4%A2%E4%BD%9C%E4%B8%BA%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E5%BE%AA%E7%8E%AF%E5%B9%B6%E8%B7%91%E5%9B%9E%E5%BD%92/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">5-3 节</span><span class="kind local">第 25 课 · 待补全</span></div>
+        <div class="title">主管工人、子代理最小权限</div>
+        <div class="meta">第25课：主管工人、子代理最小权限（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/1jTJsa" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC25%E8%AF%BE%EF%BC%9A%E4%B8%BB%E7%AE%A1%E5%B7%A5%E4%BA%BA%E3%80%81%E5%AD%90%E4%BB%A3%E7%90%86%E6%9C%80%E5%B0%8F%E6%9D%83%E9%99%90/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">5-4 节</span><span class="kind local">第 26 课 · 待补全</span></div>
+        <div class="title">Agent 之间如何通信：任务契约</div>
+        <div class="meta">第26课：Agent之间如何通信：任务契约（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/3czY3F" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC26%E8%AF%BE%EF%BC%9AAgent%E4%B9%8B%E9%97%B4%E5%A6%82%E4%BD%95%E9%80%9A%E4%BF%A1%EF%BC%9A%E4%BB%BB%E5%8A%A1%E5%A5%91%E7%BA%A6/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="no">5-5 节</span><span class="kind local">第 27 课 · 待补全</span></div>
+        <div class="title">分析、执行、审核流水线与补偿</div>
+        <div class="meta">第27课：分析、执行、审核流水线与补偿（本地目录暂空，待补充内容）</div>
+        <div class="btns"><a class="btn video" href="https://kj7tb.xetslk.com/sl/4i5JDd" target="_blank" rel="noopener">观看课程</a><a class="btn info" href="../%E7%AC%AC27%E8%AF%BE%EF%BC%9A%E5%88%86%E6%9E%90%E3%80%81%E6%89%A7%E8%A1%8C%E3%80%81%E5%AE%A1%E6%A0%B8%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%8E%E8%A1%A5%E5%81%BF/README.md" target="_blank" rel="noopener">课程信息</a></div>
+      </div>
     </div>
   </section>
 
   <footer>
     AI Agent 全栈开发实战营 260927 期 · 学习资料库索引<br>
-    模块零、模块一名称及拓展资料取自飞书学习资料库；模块二至模块四为按课程主题归纳。
+    模块零—模块五结构与课程视频链接取自飞书学习资料库；第 8–14 课本地教材与课程文件夹同步；第 1–7 课含本地课件，第 16–27 课为待补全目录（仅视频链接）。
   </footer>
 
 </div>
