@@ -48,10 +48,11 @@
       var lower = url.pathname.toLowerCase();
       var isMd = lower.endsWith('.md');
       var isNb = lower.endsWith('.ipynb');
-      if (!isMd && !isNb) return;
+      var isSrt = lower.endsWith('.srt');
+      if (!isMd && !isNb && !isSrt) return;
       e.preventDefault();
       try {
-        if (!window.marked) throw new Error('marked 未加载');
+        if (!isSrt && !window.marked) throw new Error('marked 未加载');
         var res = await fetch(url.href);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var raw = await res.text();
@@ -60,6 +61,9 @@
         if (isNb) {
           if (!window.renderNotebook) throw new Error('Notebook 渲染器未加载');
           body.innerHTML = window.renderNotebook(raw, baseDir);
+        } else if (isSrt) {
+          if (!window.renderSubtitle) throw new Error('字幕渲染器未加载');
+          body.innerHTML = window.renderSubtitle(raw, baseDir);
         } else {
           body.innerHTML = window.marked.parse(raw);
         }

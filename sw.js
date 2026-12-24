@@ -23,14 +23,20 @@ self.addEventListener('fetch', function (event) {
   var lower = url.pathname.toLowerCase();
   var isMd = lower.endsWith('.md');
   var isNb = lower.endsWith('.ipynb');
-  if ((!isMd && !isNb) || url.searchParams.has('raw')) return;
+  var isSrt = lower.endsWith('.srt');
+  if (!isMd && !isNb && !isSrt) return;
 
   event.respondWith((async function () {
     var res = await fetch(url.href, { credentials: 'same-origin' });
     if (!res.ok) return res;
     var raw = await res.text();
+    if (url.searchParams.has('raw')) {
+      return new Response(raw, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    }
     var baseDir = url.href.slice(0, url.href.lastIndexOf('/') + 1);
-    var body = isNb ? self.renderNotebook(raw, baseDir) : self.marked.parse(raw);
+    var body = isNb ? self.renderNotebook(raw, baseDir)
+      : isSrt ? self.renderSubtitle(raw, baseDir)
+      : self.marked.parse(raw);
     body = body.replace(/(<a\s[^>]*?href=|<img\s[^>]*?src=)"([^"]*)"/gi, function (m, prefix, val) {
       if (/^(https?:|mailto:|#|data:)/i.test(val)) return m;
       return prefix + '"' + new URL(val, baseDir).href + '"';
@@ -40,7 +46,7 @@ self.addEventListener('fetch', function (event) {
     var rawUrl = url.href + (url.search ? '&' : '?') + 'raw=1';
     var html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-      + '<title>' + esc(name) + '</title><style>' + (self.PREVIEW_PAGE_CSS || '') + (isNb ? (self.NOTEBOOK_CSS || '') : '') + '</style></head><body>'
+      + '<title>' + esc(name) + '</title><style>' + (self.PREVIEW_PAGE_CSS || '') + ((isNb || isSrt) ? (self.NOTEBOOK_CSS || '') : '') + '</style></head><body>'
       + '<div class="bar"><a href="' + esc(scope) + '">返回首页</a>'
       + '<span class="name">' + esc(name) + '</span>'
       + '<a class="raw" href="' + esc(rawUrl) + '">查看源码</a></div>'

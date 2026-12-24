@@ -118,6 +118,45 @@
     return out + '</div>';
   }
 
+  function renderSubtitle(raw) {
+    var text = String(raw == null ? '' : raw).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+    var blocks = text ? text.split(/\n{2,}/) : [];
+    var items = [];
+    blocks.forEach(function (block) {
+      var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      var timeIdx = -1;
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i].indexOf('-->') !== -1) { timeIdx = i; break; }
+      }
+      var idx = '', time = '', contentLines = [];
+      if (timeIdx === -1) {
+        contentLines = lines;
+      } else {
+        time = lines[timeIdx].replace(/\s+/g, ' ');
+        if (timeIdx > 0 && /^\d+$/.test(lines[0])) idx = lines[0];
+        contentLines = lines.slice(timeIdx + 1);
+      }
+      items.push({ idx: idx, time: time, text: contentLines.join('\n') });
+    });
+    var out = '<div class="nb-root srt-root">'
+      + '<div class="nb-header"><div class="nb-header-info">'
+      + '<span class="nb-icon">◈</span> 字幕预览 · ' + items.length + ' 条'
+      + ' <span class="nb-hint">（SRT 静态预览，不播放音视频）</span></div>'
+      + '<button class="nb-theme-btn" type="button">VS Code 深色</button></div>'
+      + '<div class="srt-toolbar"><input class="srt-search" type="search" placeholder="搜索字幕内容或时间轴…">'
+      + '<span class="srt-count"></span></div>'
+      + '<ol class="srt-list">';
+    items.forEach(function (it, i) {
+      out += '<li class="srt-item"' + (it.idx ? ' data-index="' + esc(it.idx) + '"' : '') + '>'
+        + '<div class="srt-meta">'
+        + '<span class="srt-idx">#' + esc(it.idx || String(i + 1)) + '</span>'
+        + (it.time ? '<time class="srt-time">' + esc(it.time) + '</time>' : '')
+        + '</div><div class="srt-text">' + esc(it.text) + '</div></li>';
+    });
+    return out + '</ol></div>';
+  }
+
   var CSS = [
     '.nb-root{--nb-bg:#fff;--nb-surface:#f8f9fb;--nb-editor:#f6f8fa;--nb-border:#e1e4e8;--nb-text:#24292f;--nb-muted:#6e7781;--nb-accent:#57606a;--nb-kw:#cf222e;--nb-str:#0a3069;--nb-num:#0550ae;--nb-com:#6e7781;--nb-fn:#8250df;--nb-bi:#953800;--nb-dec:#8250df;--nb-bar:#f3f5f8;--nb-out:#f6f8fa;--nb-inline:#f4f6fa;--nb-quote:#f8faff;--nb-link:#0969da;--nb-err-bg:#fff1f0;--nb-err-border:#ffccc7;--nb-err-text:#a8071a;--nb-stderr:#b75000;',
     'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--nb-text);background:var(--nb-bg)}',
@@ -183,7 +222,19 @@
     'body.nb-dark pre code{background:none;padding:0}',
     'body.nb-dark table,body.nb-dark th,body.nb-dark td{border-color:#3c3c3c}',
     'body.nb-dark th{background:#2d2d2d}',
-    'body.nb-dark blockquote{background:#252526;border-left-color:#4fc1ff;color:#9d9d9d}'
+    'body.nb-dark blockquote{background:#252526;border-left-color:#4fc1ff;color:#9d9d9d}',
+    '.srt-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 14px}',
+    '.srt-search{flex:1;max-width:380px;padding:7px 12px;border:1px solid var(--nb-border);border-radius:6px;background:var(--nb-editor);color:var(--nb-text);font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}',
+    '.srt-search::placeholder{color:var(--nb-muted)}',
+    '.srt-count{font-size:12px;color:var(--nb-muted)}',
+    '.srt-list{list-style:none;margin:0;padding:0}',
+    '.srt-item{display:grid;grid-template-columns:245px 1fr;gap:14px;padding:10px 14px;margin:0 0 8px;background:var(--nb-surface);border:1px solid var(--nb-border);border-radius:8px}',
+    '.srt-item.is-hidden{display:none}',
+    '.srt-meta{display:flex;flex-direction:column;gap:4px;min-width:0}',
+    '.srt-idx{font-size:12px;font-weight:600;color:var(--nb-accent)}',
+    '.srt-time{font:12px/1.5 "SF Mono",Menlo,Consolas,monospace;color:var(--nb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.srt-text{color:var(--nb-text);line-height:1.7;white-space:pre-wrap;word-break:break-word}',
+    '@media(max-width:640px){.srt-item{grid-template-columns:1fr;gap:4px}}'
   ].join('');
 
   function savedTheme() {
@@ -204,6 +255,22 @@
     applyTheme(savedTheme() === 'dark', dialog && dialog.classList ? dialog : null);
     if (document.__nbThemeBound) return;
     document.__nbThemeBound = true;
+    document.addEventListener('input', function (e) {
+      var input = e.target && e.target.closest && e.target.closest('.srt-search');
+      if (!input) return;
+      var host = input.closest('.srt-root');
+      if (!host) return;
+      var q = input.value.trim().toLowerCase();
+      var items = host.querySelectorAll('.srt-item');
+      var shown = 0;
+      for (var i = 0; i < items.length; i++) {
+        var hit = !q || items[i].textContent.toLowerCase().indexOf(q) !== -1;
+        items[i].classList.toggle('is-hidden', !hit);
+        if (hit) shown++;
+      }
+      var count = host.querySelector('.srt-count');
+      if (count) count.textContent = q ? '匹配 ' + shown + ' / ' + items.length + ' 条' : '';
+    });
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest && e.target.closest('.nb-theme-btn');
       if (!btn) return;
@@ -256,6 +323,7 @@
   ].join('');
 
   root.renderNotebook = renderNotebook;
+  root.renderSubtitle = renderSubtitle;
   root.highlightPython = highlightPython;
   root.NOTEBOOK_CSS = CSS;
   root.PREVIEW_DIALOG_CSS = DIALOG_CSS;
