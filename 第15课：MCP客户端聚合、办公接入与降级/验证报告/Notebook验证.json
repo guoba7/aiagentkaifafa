@@ -1,0 +1,55 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "E:\\codex9月10月\\第14课_MCP服务端与工具资源_90分钟_20261102\\.build\\venv\\Scripts\\python.exe",
+  "mcp": "1.28.0",
+  "tests": [
+    {
+      "notebook": "01_multi_server.ipynb",
+      "fresh_kernel": true,
+      "passed": true,
+      "seconds": 36.7,
+      "code_cells": 3
+    },
+    {
+      "notebook": "02_schema_adapter.ipynb",
+      "fresh_kernel": true,
+      "passed": true,
+      "seconds": 28.25,
+      "code_cells": 3
+    },
+    {
+      "notebook": "03_readonly_fallback.ipynb",
+      "fresh_kernel": true,
+      "passed": true,
+      "seconds": 32.97,
+      "code_cells": 3
+    },
+    {
+      "notebook": "04_http_and_policies.ipynb",
+      "fresh_kernel": true,
+      "passed": true,
+      "seconds": 42.5,
+      "code_cells": 4
+    }
+  ],
+  "errors": 0,
+  "coverage": [
+    "真实stdio双服务",
+    "真实tools/list与tools/call",
+    "上游严格类型拒绝",
+    "字段与金额适配",
+    "受控关闭订单会话",
+    "真实启动失败隔离",
+    "进程内只读降级",
+    "真实Streamable HTTP",
+    "TTL/令牌/限流纯策略断言",
+    "请求等待超时",
+    "上下文清理"
+  ],
+  "not_covered": [
+    "语言模型自主选工具",
+    "真实企业平台OAuth与ACL",
+    "远程网络/代理/TLS故障",
+    "生产压测"
+  ]
+}
