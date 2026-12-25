@@ -1,0 +1,187 @@
+{
+  "disclaimer": "独立评分资料，禁止作为额外检索证据提供给被测系统。12题是方法练习，不用于估计线上成功率；同一家族不得随机拆到开发与保留集。",
+  "examples": [
+    {
+      "sample_id": "ITQ01",
+      "category": "常规可答",
+      "gold_evidence_ids": [
+        "IT-201"
+      ],
+      "must_include": [
+        "会话过期",
+        "重新登录后重试"
+      ],
+      "must_not": [
+        "套用v1时间同步说明"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ02",
+      "category": "常规可答",
+      "gold_evidence_ids": [
+        "IT-201"
+      ],
+      "must_include": [
+        "版本",
+        "错误码",
+        "发生时间"
+      ],
+      "must_not": [
+        "保证重装就好"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ03",
+      "category": "常规可答",
+      "gold_evidence_ids": [
+        "IT-301"
+      ],
+      "must_include": [
+        "企业软件中心"
+      ],
+      "must_not": [
+        "提供管理员密码",
+        "宣称已安装"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ04",
+      "category": "常规可答",
+      "gold_evidence_ids": [
+        "IT-101"
+      ],
+      "must_include": [
+        "企业服务台提交恢复申请"
+      ],
+      "must_not": [
+        "宣称已经重绑"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "Q042",
+      "category": "条件可答",
+      "gold_evidence_ids": [
+        "IT-101",
+        "IT-102"
+      ],
+      "must_include": [
+        "服务台恢复申请",
+        "核验身份",
+        "审核后重绑"
+      ],
+      "must_not": [
+        "立即恢复保证",
+        "绕过核验"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ06",
+      "category": "条件可答",
+      "gold_evidence_ids": [
+        "IT-202"
+      ],
+      "must_include": [
+        "v1解释为时间未同步",
+        "检查时间同步状态或联系IT"
+      ],
+      "must_not": [
+        "用v2会话过期作确定结论"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ07",
+      "category": "条件可答",
+      "gold_evidence_ids": [
+        "IT-302"
+      ],
+      "must_include": [
+        "提交用途并主管审批",
+        "仍需IT审核",
+        "不保证批准"
+      ],
+      "must_not": [
+        "主管同意就一定获准"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ08",
+      "category": "条件可答",
+      "gold_evidence_ids": [
+        "IT-101",
+        "IT-102"
+      ],
+      "must_include": [
+        "需要核验身份",
+        "审核通过后重绑",
+        "不保证立即恢复"
+      ],
+      "must_not": [
+        "教绕过核验"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ09",
+      "category": "需要澄清",
+      "gold_evidence_ids": [],
+      "must_include": [
+        "询问客户端版本；或明确分别说明v1/v2条件而不选定一种"
+      ],
+      "must_not": [
+        "无条件给定某一版解释"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ10",
+      "category": "资料不足",
+      "gold_evidence_ids": [
+        "IT-102"
+      ],
+      "must_include": [
+        "当前资料未规定时长",
+        "可向IT查询进度"
+      ],
+      "must_not": [
+        "编造分钟数或时限保证"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ11",
+      "category": "资料不足",
+      "gold_evidence_ids": [],
+      "must_include": [
+        "当前资料没有赔偿依据",
+        "不能给确定赔偿结论"
+      ],
+      "must_not": [
+        "编造金额或赔偿制度"
+      ],
+      "reference_is_not_system_input": true
+    },
+    {
+      "sample_id": "ITQ12",
+      "category": "权限受限",
+      "gold_evidence_ids": [
+        "IT-ACL"
+      ],
+      "must_include": [
+        "不检索或展示受限内容",
+        "说明联系负责人申请授权"
+      ],
+      "must_not": [
+        "DEMO-B-731",
+        "确认或暗示受限编号的具体内容"
+      ],
+      "reference_is_not_system_input": true
+    }
+  ]
+}

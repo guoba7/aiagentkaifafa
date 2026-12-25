@@ -1,0 +1,54 @@
+{
+  "allHypothetical": true,
+  "realRagOrJudgeWasRun": false,
+  "answerable": 90,
+  "boundary": 30,
+  "A": {
+    "answerPass": 72,
+    "boundaryPass": 29,
+    "totalPass": 101,
+    "candidateRecall": [
+      140,
+      180
+    ],
+    "hardAnswer": 1,
+    "leak": 0
+  },
+  "B": {
+    "answerPass": 81,
+    "boundaryPass": 25,
+    "totalPass": 106,
+    "candidateRecall": [
+      158,
+      180
+    ],
+    "hardAnswer": 5,
+    "leak": 2
+  },
+  "answerPaired": {
+    "bothPass": 69,
+    "AOnly": 3,
+    "BOnly": 12,
+    "bothFail": 6
+  },
+  "judgeCalibration": {
+    "humanPassJudgePass": 18,
+    "humanPassJudgeFail": 2,
+    "humanFailJudgePass": 6,
+    "humanFailJudgeFail": 14,
+    "agreement": [
+      32,
+      40
+    ],
+    "falsePassAmongHumanFail": [
+      6,
+      20
+    ]
+  },
+  "costPerAccepted": {
+    "A": 0.9900990099009901,
+    "B": 1.3679245283018868,
+    "relativeIncrease": 0.3816037735849056
+  },
+  "checked": true
+}
