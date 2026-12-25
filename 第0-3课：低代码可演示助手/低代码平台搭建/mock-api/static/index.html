@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工单管理控制台 · 自研演示</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4f46e5;
+      --danger: #dc2626;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      padding: 28px 32px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; opacity: .9; font-size: 14px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px; margin-bottom: 20px;
+    }
+    .toolbar label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 4px; }
+    .toolbar select, .toolbar input {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; }
+    .card h2 .tag {
+      font-size: 11px; font-weight: normal; color: #fff; background: var(--primary);
+      padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; font-size: 12px; }
+    .status { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+    .status.open { background: #fef3c7; color: #b45309; }
+    .status.in_progress { background: #dbeafe; color: #1d4ed8; }
+    .status.resolved { background: #d1fae5; color: #047857; }
+    .status.closed { background: #e5e7eb; color: #4b5563; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .row input, .row select { flex: 1; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    button {
+      background: var(--primary); color: #fff; border: none; border-radius: 6px;
+      padding: 8px 16px; font-size: 14px; cursor: pointer;
+    }
+    button:hover { opacity: .9; }
+    button.secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    pre {
+      background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 12px;
+      font-size: 12px; overflow-x: auto; min-height: 40px; white-space: pre-wrap;
+    }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .badge { display: inline-block; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>工单管理控制台</h1>
+    <p>这是「自研」才能给你的东西——审计 / 配额 / 多租户，都在这一页里。Dify 给不了。</p>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <label>租户（API Key）
+        <select id="apiKey">
+          <option value="demo-key-eng">engineering · 研发部</option>
+          <option value="demo-key-hr">hr · 人力资源部</option>
+          <option value="demo-key-fin">finance · 财务部</option>
+        </select>
+      </label>
+      <label>当前用户
+        <input id="user" value="zhangsan" placeholder="工号">
+      </label>
+      <button onclick="loadTickets()">刷新列表</button>
+      <span class="badge" id="tenantBadge"></span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>工单列表 <span class="tag">多租户隔离</span></h2>
+        <p class="hint">切换左上角的租户，列表会跟着变——engineering 看不到 hr 的工单。</p>
+        <table>
+          <thead><tr><th>工单号</th><th>标题</th><th>状态</th><th>负责人</th></tr></thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>创建工单</h2>
+        <div class="row">
+          <input id="newId" placeholder="工单号，如 TCK-1009">
+          <select id="newStatus">
+            <option value="open">open</option>
+            <option value="in_progress">in_progress</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="newTitle" placeholder="标题，如 打印机故障">
+        </div>
+        <button onclick="createTicket()">创建</button>
+        <pre id="createResult"></pre>
+      </div>
+
+      <div class="card">
+        <h2>查询工单 <span class="tag">审计留痕</span></h2>
+        <div class="row">
+          <input id="queryId" placeholder="工单号，如 TCK-1001">
+          <button onclick="queryTicket()">查询</button>
+        </div>
+        <pre id="queryResult"></pre>
+        <p class="hint">每次查询都会写入 audit_log（下面能看到）。</p>
+      </div>
+
+      <div class="card">
+        <h2>审计日志 <span class="tag">admin 可见</span></h2>
+        <button onclick="loadAudit()">加载审计日志</button>
+        <p class="hint">谁、在什么时候、查了哪个工单——不可篡改的留痕。</p>
+        <table>
+          <thead><tr><th>时间</th><th>用户</th><th>租户</th><th>工单</th></tr></thead>
+          <tbody id="auditRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEYS = {
+      "demo-key-eng": "engineering",
+      "demo-key-hr": "hr",
+      "demo-key-fin": "finance",
+    };
+
+    function headers() {
+      return {
+        "X-API-Key": document.getElementById("apiKey").value,
+        "X-User": document.getElementById("user").value,
+        "X-Department": KEYS[document.getElementById("apiKey").value],
+      };
+    }
+
+    function updateBadge() {
+      const k = document.getElementById("apiKey").value;
+      document.getElementById("tenantBadge").textContent = "当前租户: " + KEYS[k];
+    }
+    document.getElementById("apiKey").addEventListener("change", () => {
+      updateBadge();
+      loadTickets();
+    });
+    updateBadge();
+
+    async function loadTickets() {
+      const res = await fetch("/tickets", { headers: headers() });
+      const rows = document.getElementById("ticketRows");
+      if (!res.ok) {
+        rows.innerHTML = `<tr><td colspan="4">${res.status}: 无权限或限流</td></tr>`;
+        return;
+      }
+      const data = await res.json();
+      rows.innerHTML = data.map(t => `
+        <tr>
+          <td>${t.id}</td>
+          <td>${t.title}</td>
+          <td><span class="status ${t.status}">${t.status}</span></td>
+          <td>${t.assignee || "-"}</td>
+        </tr>`).join("");
+    }
+
+    async function createTicket() {
+      const body = {
+        id: document.getElementById("newId").value,
+        title: document.getElementById("newTitle").value,
+        status: document.getElementById("newStatus").value,
+        department: KEYS[document.getElementById("apiKey").value],
+        assignee: "",
+      };
+      const res = await fetch("/tickets", {
+        method: "POST",
+        headers: { ...headers(), "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const out = document.getElementById("createResult");
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+      loadTickets();
+    }
+
+    async function queryTicket() {
+      const id = document.getElementById("queryId").value;
+      const res = await fetch("/tickets/" + id, { headers: headers() });
+      const out = document.getElementById("queryResult");
+      const text = await res.text();
+      out.textContent = `${res.status} ${res.statusText}\n${text}`;
+      loadAudit();
+    }
+
+    async function loadAudit() {
+      const res = await fetch("/audit", { headers: { "X-API-Key": "admin-key" } });
+      const rows = document.getElementById("auditRows");
+      if (!res.ok) {
+        rows.innerHTML = `<tr><td colspan="4">需要 admin-key</td></tr>`;
+        return;
+      }
+      const data = await res.json();
+      rows.innerHTML = data.map(a => `
+        <tr><td>${a.ts}</td><td>${a.user}</td><td>${a.department}</td><td>${a.ticket_id}</td></tr>`).join("");
+    }
+
+    loadTickets();
+  </script>
+</body>
+</html>

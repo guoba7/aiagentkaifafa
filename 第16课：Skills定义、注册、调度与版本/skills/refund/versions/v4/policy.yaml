@@ -1,0 +1,7 @@
+version: v4
+policy:
+  return_window_days: 7
+  min_amount: 500
+  max_amount: 6000
+  goods_intact_required: true
+notes: 金额上限6000

@@ -1,0 +1,7 @@
+version: v3
+policy:
+  return_window_days: 7
+  min_amount: 500
+  max_amount: 5000
+  goods_intact_required: true
+notes: 退款上限调整到5000

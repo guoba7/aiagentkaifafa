@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import ast; ast.parse\\(open\\('main.py'\\).read\\(\\)\\); print\\('syntax OK'\\)\")",
+      "Bash(python3 -c \"import fastapi, uvicorn; print\\('fastapi', fastapi.__version__\\)\")",
+      "Bash(pip3 install *)",
+      "Bash(python3 -c \"import fastapi; print\\('fastapi', fastapi.__version__\\)\")",
+      "Bash(echo \"--- 配额测试\\(连发6次,第6次应429\\) ---\")",
+      "Bash(curl -s -o /dev/null -w 'req__TRACKED_VAR__:%{http_code} ' -H 'X-API-Key: demo-key-eng' -H 'X-User: zhangsan' -H 'X-Department: engineering' http://localhost:8000/tickets/TCK-1002)",
+      "Bash(echo)",
+      "Bash(pkill -f \"uvicorn main:app\")",
+      "Bash(echo \"--- server stopped, db reset ---\")"
+    ]
+  }
+}

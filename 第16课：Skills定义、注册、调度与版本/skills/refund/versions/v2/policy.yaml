@@ -1,0 +1,7 @@
+version: v2
+policy:
+  return_window_days: 7
+  min_amount: 500
+  max_amount: 1500
+  goods_intact_required: true
+notes: 上调上限

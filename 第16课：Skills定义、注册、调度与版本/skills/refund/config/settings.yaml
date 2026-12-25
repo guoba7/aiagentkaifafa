@@ -1,0 +1,9 @@
+# 后端选择：mock（内置模拟数据，演练/测试用）或 real（对接真实订单/退款 API）
+backend:
+  type: mock          # mock | real
+
+# 真实后端配置（type=real 时生效）
+real:
+  order_api: "https://example.com/api/orders/{order_id}"   # 订单查询接口，{order_id} 会被替换
+  refund_api: "https://example.com/api/refunds"            # 退款接口
+  auth_token_env: "REFUND_API_TOKEN"                        # 鉴权 token 所在环境变量

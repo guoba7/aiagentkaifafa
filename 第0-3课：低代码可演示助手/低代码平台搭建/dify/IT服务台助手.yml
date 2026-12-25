@@ -1,0 +1,509 @@
+# Dify DSL 导出模板 —— IT 服务台助手「小易」
+# 用法：Dify 工作室 → 导入 DSL 文件。
+#
+# ⚠️ 三点须知（重要，先读）：
+# 1. Dify 的 DSL 格式随版本演进（0.6.x / 1.x 字段略有差异）。这份是基于通用结构的
+#    参考模板，导入后请对照 dify/搭建指南.md 逐节点核对一遍。
+# 2. 模型（model.provider/name）是占位符，导入后需重选你环境里已配置的模型。
+# 3. 知识检索节点的 dataset_ids 为空，导入后需绑定你第 1 步建好的知识库。
+#
+# 最可靠的路径：照着搭建指南点一遍 → 在 Dify 里「导出 DSL」得到你版本的正确格式。
+# 这份模板的价值：让你看到「工作流」本质上就是一个可读、可版本管理的 YAML 配置。
+app:
+  description: IT 服务台助手「小易」——低代码验证想法演示
+  icon: "\U0001F916"
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: IT服务台助手
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods:
+        - remote_url
+        - local_file
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+          - remote_url
+          - local_file
+      number_limits: 3
+    opening_statement: 你好，我是 IT 服务台助手「小易」。可以问我内网知识、帮你查工单，或为你转人工。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+      - WiFi 怎么连？
+      - 帮我查工单 TCK-1001
+      - 公司年假有几天？
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    nodes:
+      - data:
+          desc: ''
+          selected: false
+          title: 开始
+          type: start
+          variables:
+            - label: 用户输入
+              max_length: 256
+              options: []
+              required: true
+              type: paragraph
+              variable: query
+        height: 90
+        id: '1'
+        position:
+          x: 30
+          y: 300
+        positionAbsolute:
+          x: 30
+          y: 300
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          classes:
+            - id: '1'
+              name: faq
+            - id: '2'
+              name: 工单查询
+            - id: '3'
+              name: 转人工
+          desc: ''
+          instruction: ''
+          memory: null
+          model:
+            completion_params: {}
+            mode: chat
+            name: gpt-4o-mini
+            provider: openai
+          query_variable_selector:
+            - '1'
+            - query
+          selected: false
+          title: 问题分类
+          type: question-classifier
+          vision:
+            enabled: false
+        height: 100
+        id: '2'
+        position:
+          x: 330
+          y: 300
+        positionAbsolute:
+          x: 330
+          y: 300
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          cases:
+            - case_id: 'true'
+              conditions:
+                - comparison_operator: is
+                  id: cond-faq
+                  value: faq
+                  varType: string
+                  variable_selector:
+                    - '2'
+                    - class_name
+              logical_operator: and
+            - case_id: elif-ticket
+              conditions:
+                - comparison_operator: is
+                  id: cond-ticket
+                  value: 工单查询
+                  varType: string
+                  variable_selector:
+                    - '2'
+                    - class_name
+              logical_operator: and
+            - case_id: 'false'
+              conditions: []
+              logical_operator: and
+          desc: ''
+          selected: false
+          title: 条件分支
+          type: if-else
+        height: 126
+        id: '3'
+        position:
+          x: 640
+          y: 300
+        positionAbsolute:
+          x: 640
+          y: 300
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          dataset_ids: []
+          desc: ''
+          multiple_retrieval_config:
+            reranking_enable: false
+            top_k: 4
+            score_threshold: null
+          query_variable_selector:
+            - '1'
+            - query
+          retrieval_mode: multiple
+          selected: false
+          title: 知识检索
+          type: knowledge-retrieval
+        height: 100
+        id: '4'
+        position:
+          x: 960
+          y: 160
+        positionAbsolute:
+          x: 960
+          y: 160
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          context:
+            enabled: true
+            variable_selector:
+              - '4'
+              - result
+          desc: ''
+          memory: null
+          model:
+            completion_params:
+              temperature: 0.7
+            mode: chat
+            name: gpt-4o-mini
+            provider: openai
+          prompt_template:
+            - id: p-faq
+              role: system
+              text: '你是公司 IT 服务台助手「小易」。请只依据下方「知识库上下文」回答用户问题。如果知识库里找不到答案，请如实说明「这个问题我需要帮你转人工」，不要编造。\n\n知识库上下文：\n{{#4.result#}}\n\n用户问题：{{#1.query#}}'
+          selected: false
+          title: FAQ 回答
+          type: llm
+          vision:
+            enabled: false
+        height: 100
+        id: '5'
+        position:
+          x: 1270
+          y: 160
+        positionAbsolute:
+          x: 1270
+          y: 160
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          answer: '{{#5.text#}}'
+          desc: ''
+          selected: false
+          title: 直接回复
+          type: answer
+          variables: []
+        height: 100
+        id: '6'
+        position:
+          x: 1580
+          y: 160
+        positionAbsolute:
+          x: 1580
+          y: 160
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          context:
+            enabled: false
+            variable_selector: []
+          desc: ''
+          memory: null
+          model:
+            completion_params:
+              temperature: 0
+            mode: chat
+            name: gpt-4o-mini
+            provider: openai
+          prompt_template:
+            - id: p-extract
+              role: system
+              text: '从用户输入中提取工单号（格式通常是 TCK-xxxx）。只输出工单号本身，例如：TCK-1001。如果没有工单号，输出 NONE。\n\n用户输入：{{#1.query#}}'
+          selected: false
+          title: 抽取工单号
+          type: llm
+          vision:
+            enabled: false
+        height: 100
+        id: '7'
+        position:
+          x: 960
+          y: 420
+        positionAbsolute:
+          x: 960
+          y: 420
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          authorization:
+            config: null
+            type: no-auth
+          body:
+            data: ''
+            type: none
+          desc: ''
+          headers: 'X-API-Key: demo-key-eng
+X-User: demo
+X-Department: engineering'
+          method: get
+          params: ''
+          selected: false
+          timeout:
+            max_connect_timeout: 0
+            max_read_timeout: 0
+            max_write_timeout: 0
+          title: 查询工单
+          type: http-request
+          url: 'http://localhost:8000/tickets/{{#7.text#}}'
+        height: 120
+        id: '8'
+        position:
+          x: 1270
+          y: 420
+        positionAbsolute:
+          x: 1270
+          y: 420
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          context:
+            enabled: false
+            variable_selector: []
+          desc: ''
+          memory: null
+          model:
+            completion_params:
+              temperature: 0.5
+            mode: chat
+            name: gpt-4o-mini
+            provider: openai
+          prompt_template:
+            - id: p-format
+              role: system
+              text: '把下面的工单信息用自然语言告诉用户，友好、简洁：\n\n{{#8.body#}}'
+          selected: false
+          title: 整理工单信息
+          type: llm
+          vision:
+            enabled: false
+        height: 100
+        id: '9'
+        position:
+          x: 1580
+          y: 420
+        positionAbsolute:
+          x: 1580
+          y: 420
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          answer: '{{#9.text#}}'
+          desc: ''
+          selected: false
+          title: 直接回复 2
+          type: answer
+          variables: []
+        height: 100
+        id: '10'
+        position:
+          x: 1890
+          y: 420
+        positionAbsolute:
+          x: 1890
+          y: 420
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          answer: '好的，我已经帮你记录。IT 值班同事会尽快联系你（分机 8000，工作时间 9:00-18:00）。'
+          desc: ''
+          selected: false
+          title: 转人工回复
+          type: answer
+          variables: []
+        height: 100
+        id: '11'
+        position:
+          x: 960
+          y: 640
+        positionAbsolute:
+          x: 960
+          y: 640
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+    edges:
+      - data:
+          isInIteration: false
+          sourceType: start
+          targetType: question-classifier
+        id: start-question-classifier
+        source: '1'
+        sourceHandle: source
+        target: '2'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: question-classifier
+          targetType: if-else
+        id: question-classifier-if-else
+        source: '2'
+        sourceHandle: source
+        target: '3'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: if-else
+          targetType: knowledge-retrieval
+        id: if-else-faq
+        source: '3'
+        sourceHandle: 'true'
+        target: '4'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: knowledge-retrieval
+          targetType: llm
+        id: kr-llm-faq
+        source: '4'
+        sourceHandle: source
+        target: '5'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: llm
+          targetType: answer
+        id: llm-answer-faq
+        source: '5'
+        sourceHandle: source
+        target: '6'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: if-else
+          targetType: llm
+        id: if-else-extract
+        source: '3'
+        sourceHandle: elif-ticket
+        target: '7'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: llm
+          targetType: http-request
+        id: extract-http
+        source: '7'
+        sourceHandle: source
+        target: '8'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: http-request
+          targetType: llm
+        id: http-format
+        source: '8'
+        sourceHandle: source
+        target: '9'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: llm
+          targetType: answer
+        id: format-answer
+        source: '9'
+        sourceHandle: source
+        target: '10'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: if-else
+          targetType: answer
+        id: if-else-escalate
+        source: '3'
+        sourceHandle: 'false'
+        target: '11'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

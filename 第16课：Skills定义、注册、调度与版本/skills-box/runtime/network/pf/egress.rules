@@ -1,0 +1,18 @@
+# PF 出站过滤规则 —— deny-by-default，只放行回环与明确允许的出口
+#
+# 用法（需 root，语法校验不修改系统防火墙）：
+#   pfctl -n -f egress.rules      # 仅校验语法
+#   pfctl -e                       # 启用 PF（谨慎）
+#   pfctl -f egress.rules          # 加载规则（谨慎，会改变系统防火墙）
+
+# 默认策略：阻断所有入站/出站
+block all
+
+# 放行回环（本地进程间通信）
+pass quick on lo0 all
+
+# 放行已建立的连接回包
+pass out proto tcp from any to any port 443 keep state
+
+# 演示：仅允许访问指定端口（如 80/443 公网），其余出口全部阻断
+block out proto tcp from any to any port { 22, 25, 3306, 6379, 27017 }

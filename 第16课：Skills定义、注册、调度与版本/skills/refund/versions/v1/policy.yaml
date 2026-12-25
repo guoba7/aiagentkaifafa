@@ -1,0 +1,7 @@
+version: v1
+policy:
+  return_window_days: 7       # 7天无理由
+  min_amount: 500             # 金额下限
+  max_amount: 2500            # 金额上限
+  goods_intact_required: true # 商品完好要求
+notes: "初始版本"
