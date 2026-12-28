@@ -1,0 +1,16 @@
+按第16课实操步骤3的版本回滚演练，结合刚生成的 after-sales-rule Skill 完成语义化版本管理与回归验证。
+
+约束：只在当前目录内操作，不要改动上一级目录的 skills/ 与 实操练习/。
+
+具体要求：
+1. 创建 registry/version_manager.py，支持 status（查看 stable/current 指针）、switch --version <v>（切换 current，不动 stable）、rollback [--version <v>]（一键切回 stable）、promote（提升 stable）。
+2. 创建 tests/run_drill.py，跑课程 6 个标准用例并逐条打印预期/实际与错误率。
+3. 依次执行并把真实输出贴出来：
+   - python3 registry/version_manager.py status
+   - python3 tests/run_drill.py                         # 1.0.0 稳定版基线
+   - python3 registry/version_manager.py switch --version 1.0.1   # 发布故障版本
+   - python3 tests/run_drill.py                         # 监控错误率突增
+   - python3 registry/version_manager.py rollback       # 一键回滚
+   - python3 tests/run_drill.py                         # 复测恢复
+   - python3 registry/version_manager.py status
+4. 总结本次回归与回滚演练结论。

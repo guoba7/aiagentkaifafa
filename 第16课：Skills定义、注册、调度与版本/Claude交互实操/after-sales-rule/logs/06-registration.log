@@ -1,0 +1,2 @@
+2026-12-28T07:20:38.404Z [DEBUG] Loading skills from: managed=/Library/Application Support/ClaudeCode/.claude/skills, user=/Users/mac/.claude/skills, project=[/Users/mac/Documents/Code/aiagentkaifafa/第16课：Skills定义、注册、调度与版本/Claude交互实操/.claude/skills]
+2026-12-28T07:20:38.410Z [DEBUG] Loaded 5 unique skills (5 unconditional, 0 conditional, managed: 0, user: 3, project: 2, additional: 0, legacy commands: 0)

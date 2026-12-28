@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "policy": {
+    "return_window_days": 7,
+    "max_amount": 2000,
+    "goods_intact_required": true
+  },
+  "notes": "稳定版本：按课程规范实现 7 天 / 商品完好 / 2000 元上限"
+}

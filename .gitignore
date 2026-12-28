@@ -16,3 +16,11 @@ bin-release/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
+
+# Python caches and OS metadata
+__pycache__/
+*.pyc
+.DS_Store
+
+# 本地 Claude Code 项目级技能软链（skill-scaffold 指向本机绝对路径，不可移植）
+第16课：Skills定义、注册、调度与版本/Claude交互实操/*/.claude/skills/skill-scaffold

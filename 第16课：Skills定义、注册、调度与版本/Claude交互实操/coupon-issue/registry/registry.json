@@ -1,0 +1,32 @@
+{
+  "registry_version": "1.0.0",
+  "system_tool_whitelist": ["user_query", "coupon_query", "coupon_issue_tool"],
+  "skills": [
+    {
+      "name": "coupon-issue",
+      "version": "1.0.0",
+      "stable_version": "1.0.0",
+      "path": ".",
+      "entry": "./SKILL.md",
+      "description": "优惠券发放：按用户新客资格、消费门槛、优惠券库存与重复领取状态做前置合规判定，全部通过后调用发券工具执行。",
+      "apply_when": "用户在本平台主动领取优惠券、下单达到门槛时自动发券，或运营活动向符合条件的新用户发券时",
+      "forbid_when": "非新用户（已有历史订单）、消费金额低于最低消费门槛、优惠券库存为 0、该用户已领取过同券（重复领取）、非本平台/非本人用户、代他人领券或拆单绕过门槛",
+      "tools": ["user_query", "coupon_query", "coupon_issue_tool"],
+      "intent_keywords": ["领券", "优惠券", "发券", "新用户", "满减"],
+      "forbid_keywords": ["老用户", "非新用户", "退货", "退款", "拆单", "代他人领券"]
+    },
+    {
+      "name": "after-sales-rule",
+      "version": "1.0.0",
+      "stable_version": "1.0.0",
+      "path": ".",
+      "entry": "./registry/after-sales-rule.SKILL.md",
+      "description": "售后 7 天无理由退货审核（对照技能，仅用于演示 Top-N 按意图加载与 token 节省）",
+      "apply_when": "用户申请 7 天无理由退货退款时",
+      "forbid_when": "下单超过 7 天、商品已损坏、退款金额超过 2000 元、查询非本平台/非本人订单",
+      "tools": [],
+      "intent_keywords": ["退货", "退款", "7天无理由", "售后", "订单号"],
+      "forbid_keywords": ["优惠券", "领券", "发券", "新用户", "满减"]
+    }
+  ]
+}

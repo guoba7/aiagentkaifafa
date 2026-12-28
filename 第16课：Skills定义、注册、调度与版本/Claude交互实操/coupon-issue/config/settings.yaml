@@ -1,0 +1,14 @@
+# 后端选择：mock（内置模拟用户/优惠券，演练/测试用）或 real（对接真实用户/优惠券/发券 API）
+backend:
+  type: mock          # mock | real
+
+# Mock 后端账本文件（相对技能根目录；发放记录与库存扣减持久化于此）
+mock:
+  ledger_file: data/claims.json
+
+# 真实后端配置（type=real 时生效）
+real:
+  user_api: "https://example.com/api/users/{user_id}"       # 用户查询接口，{user_id} 会被替换
+  coupon_api: "https://example.com/api/coupons/{coupon_id}" # 优惠券查询接口，{coupon_id} 会被替换
+  issue_api: "https://example.com/api/coupons/issue"        # 发券接口
+  auth_token_env: "COUPON_API_TOKEN"                        # 鉴权 token 所在环境变量

@@ -1,0 +1,15 @@
+请按第16课《Skills：定义、注册、调度与版本》实操步骤1，用已注册的 skill-scaffold 脚手架生成售后退货审核 Skill，并补全课程要求的五大标准字段。
+
+约束：只在当前目录（Claude交互实操）内操作；不要修改上一级目录中的 skills/ 和 实操练习/。
+
+具体要求：
+1. 先执行脚手架脚本生成骨架：
+   python3 ~/.claude/skills/skill-scaffold/scripts/scaffold_skill.py after-sales-rule --target .claude/skills
+   （脚手架要求名称用小写字母与连字符，故用 after-sales-rule）
+2. 补全 .claude/skills/after-sales-rule/SKILL.md 的 description（必须写清触发条件与禁用边界）与执行步骤；同时创建 skill.json，用 JSON Schema 明确定义五大标准字段：
+   - 输入：order_id（string 必填，格式 ^OK-[0-9]{4}$）、reason（string 必填）、amount（number >=0）
+   - 输出：approve（boolean）、refuse_reason（string）必填，可选 refund_amount、refund_id、policy_version
+   - 适用场景：用户申请 7 天无理由退货退款时
+   - 禁用场景：下单超过 7 天、商品已损坏、退款金额超过 2000 元、查询非本平台/非本人订单
+   - 所需工具：仅 order_query、refund_tool（最小权限）
+3. 完成后列出生成与修改的文件路径，并简述各字段含义。

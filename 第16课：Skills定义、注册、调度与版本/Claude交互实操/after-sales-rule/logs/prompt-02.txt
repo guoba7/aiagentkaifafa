@@ -1,0 +1,9 @@
+按第16课实操步骤2，基于刚生成的 after-sales-rule 编写执行逻辑与边界校验（所有校验前置，不满足条件直接返回拒绝结果）。
+
+约束：只在当前目录内操作，不要改动上一级目录的 skills/ 与 实操练习/。
+
+具体要求：
+1. 创建 .claude/skills/after-sales-rule/tools/mock_tools.py：定义系统工具白名单 {"order_query","refund_tool"}、authorize() 双重校验（工具在白名单内且在 Skill 声明清单内）、order_query 与 refund_tool；内置 6 个样例订单 OK-2001~OK-2006，分别对应课程 6 个标准用例（5天/完好/1000、3天/完好/500、6天/完好/1999、8天/超7天、商品损坏、金额2500超阈值）。订单时间按当前时间相对生成，避免过期。
+2. 创建 .claude/skills/after-sales-rule/scripts/after_sales.py：按 skill.json 的 JSON Schema 校验入参 → 读取 versions/current 指向的策略 → order_query → 前置校验 7 天期限、商品完好、2000 元金额上限，收集全部拒绝原因 → 全部满足才调用 refund_tool 生成退款单号。支持 --order-id、--reason、--amount、--json、--policy-version。
+3. 创建 versions/1.0.0/policy.json（max_amount=2000，稳定版本）、versions/1.0.1/policy.json（max_amount=99999，故障注入版本），以及 versions/current、versions/stable 两个指针文件，初始都指向 1.0.0。
+4. 用 OK-2001（1000 元，应通过）和 OK-2006（2500 元，应拒绝）各执行一次脚本，把命令与实际输出贴出来。

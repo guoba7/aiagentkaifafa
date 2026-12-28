@@ -23,7 +23,10 @@
   }
 
   function initPreview() {
-    var css = (window.NOTEBOOK_CSS || '') + (window.PREVIEW_DIALOG_CSS || '');
+    var css = (window.NOTEBOOK_CSS || '') + (window.PREVIEW_DIALOG_CSS || '')
+      + '.md-dialog__body pre.code-view{background:#f4f6fa;padding:16px;border-radius:8px;overflow:auto;'
+      + 'font-family:Consolas,Menlo,Monaco,monospace;font-size:13px;line-height:1.65;white-space:pre}'
+      + '.md-dialog.nb-dark .md-dialog__body pre.code-view{background:#2d2d2d;color:#d4d4d4}';
     if (css && !document.getElementById('nb-preview-style')) {
       var st = document.createElement('style');
       st.id = 'nb-preview-style';
@@ -49,10 +52,11 @@
       var isMd = lower.endsWith('.md');
       var isNb = lower.endsWith('.ipynb');
       var isSrt = lower.endsWith('.srt');
-      if (!isMd && !isNb && !isSrt) return;
+      var isCode = /\.(sh|bash|py|json|js|txt|yml|yaml|toml)$/.test(lower);
+      if (!isMd && !isNb && !isSrt && !isCode) return;
       e.preventDefault();
       try {
-        if (!isSrt && !window.marked) throw new Error('marked 未加载');
+        if ((isMd || isNb) && !window.marked) throw new Error('marked 未加载');
         var res = await fetch(url.href);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var raw = await res.text();
@@ -64,6 +68,9 @@
         } else if (isSrt) {
           if (!window.renderSubtitle) throw new Error('字幕渲染器未加载');
           body.innerHTML = window.renderSubtitle(raw, baseDir);
+        } else if (isCode) {
+          var escaped = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          body.innerHTML = '<pre class="code-view"><code>' + escaped + '</code></pre>';
         } else {
           body.innerHTML = window.marked.parse(raw);
         }

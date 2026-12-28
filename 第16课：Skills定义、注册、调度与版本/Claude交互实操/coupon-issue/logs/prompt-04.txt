@@ -1,0 +1,16 @@
+请按第16课课件 P13-P15「按意图检索加载、工具权限边界、版本管理与回滚」与 P20「注册、测试与版本回滚演练」，完成课后实践作业第 4 步：注册「优惠券发放」Skill，实现按意图调度、工具白名单校验与语义化版本回滚演练。
+
+约束：只在当前目录内操作；不改课件 PDF、上一级的 skills/ 与 Claude交互实操/；零第三方依赖；系统工具白名单必须与 tools/backend.py 中 SYSTEM_TOOL_WHITELIST 一致，调度器从工具层读取权威白名单。
+
+具体要求：
+1. registry/registry.json：注册 coupon-issue（version 1.0.0、stable_version 1.0.0、entry ./SKILL.md、apply_when/forbid_when/tools 与 skill.json 一致、intent_keywords 含「领券」「优惠券」「发券」「新用户」「满减」、forbid_keywords 含「老用户」「非新用户」「退货」「退款」「拆单」「代他人领券」）；另外注册一个对照技能 after-sales-rule 用于演示 Top-N 按意图加载与 token 节省（其 entry 可写为 ../skills/refund/SKILL.md 或在本目录内放一个精简占位说明，不要改动上一级目录内容，且不要让它影响 coupon-issue 的判定）。
+2. registry/dispatcher.py：与第16课同构，包含注册表校验（工具不得超白名单、必须有适用/禁用场景）、关键词打分、禁用场景拦截、Top-N 注入、工具白名单校验、全量加载与按意图加载的 token 开销对比；支持 --intent、--top-n、--json。
+3. registry/version_manager.py：status / switch --version / rollback [--version] / promote 四个子命令，管理 versions/current 与 versions/stable。
+4. scripts/drill_rollback.py：回滚演练（dry-run，不改状态）+ 6 个用例回归（正常与异常各 3 个）的错误率统计，对比 1.0.0、1.0.1 故障版与回滚后 1.0.0，确保演练结束 current=stable=1.0.0 且 data/claims.json 保持干净初始状态。
+5. 实际依次运行并贴出真实输出：
+   - python3 scripts/reset_ledger.py
+   - python3 registry/dispatcher.py --intent "我是新用户，想领取满100减20优惠券"
+   - python3 registry/dispatcher.py --intent "我是老用户，帮我退货退款"
+   - python3 registry/version_manager.py status
+   - python3 scripts/drill_rollback.py
+   - python3 registry/version_manager.py status

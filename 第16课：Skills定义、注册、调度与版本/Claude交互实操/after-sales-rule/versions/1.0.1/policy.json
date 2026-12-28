@@ -1,0 +1,9 @@
+{
+  "version": "1.0.1",
+  "policy": {
+    "return_window_days": 7,
+    "max_amount": 99999,
+    "goods_intact_required": true
+  },
+  "notes": "故障注入版本：误将金额上限写成 99999，用于演练错误率突增后的快速回滚"
+}

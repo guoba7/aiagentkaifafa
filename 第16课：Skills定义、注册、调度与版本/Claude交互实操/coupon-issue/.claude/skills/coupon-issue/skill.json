@@ -1,0 +1,70 @@
+{
+  "name": "coupon-issue",
+  "version": "1.0.0",
+  "description": "优惠券发放：按用户新客资格、消费门槛、优惠券库存与重复领取状态做前置合规判定，全部通过后调用发券工具执行。",
+  "input": {
+    "type": "object",
+    "required": ["user_id", "coupon_id", "order_amount"],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "pattern": "^U-[0-9]{4}$",
+        "description": "本平台用户 ID，形如 U-1001"
+      },
+      "coupon_id": {
+        "type": "string",
+        "pattern": "^CP-[0-9]{4}$",
+        "description": "本平台优惠券 ID，形如 CP-2001"
+      },
+      "order_amount": {
+        "type": "number",
+        "minimum": 0,
+        "description": "当前消费金额（元）"
+      },
+      "channel": {
+        "type": "string",
+        "enum": ["app", "web", "mini_program"],
+        "description": "领券渠道（可选）"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "required": ["approve", "refuse_reason"],
+    "properties": {
+      "approve": {
+        "type": "boolean",
+        "description": "发放是否通过"
+      },
+      "refuse_reason": {
+        "type": "string",
+        "description": "拒绝原因；发放通过时为空字符串"
+      },
+      "coupon_code": {
+        "type": "string",
+        "description": "发放成功的优惠券码（可选）"
+      },
+      "discount_amount": {
+        "type": "number",
+        "minimum": 0,
+        "description": "优惠金额（元，可选）"
+      },
+      "policy_version": {
+        "type": "string",
+        "description": "判定所用策略版本（可选）"
+      }
+    },
+    "additionalProperties": false
+  },
+  "apply_when": "用户在本平台主动领取优惠券、下单达到门槛时自动发券，或运营活动向符合条件的新用户发券时",
+  "forbid_when": "非新用户（已有历史订单）、消费金额低于最低消费门槛、优惠券库存为 0、该用户已领取过同券（重复领取）、非本平台/非本人用户、代他人领券或拆单绕过门槛",
+  "tools": ["user_query", "coupon_query", "coupon_issue_tool"],
+  "policy": {
+    "new_user_only": true,
+    "max_historical_orders": 0,
+    "min_spend_required": true,
+    "stock_check_required": true,
+    "duplicate_claim_block": true
+  }
+}

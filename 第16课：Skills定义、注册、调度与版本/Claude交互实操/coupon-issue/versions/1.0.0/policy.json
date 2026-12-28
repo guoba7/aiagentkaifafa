@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "policy": {
+    "new_user_only": true,
+    "max_historical_orders": 0,
+    "min_spend_required": true,
+    "stock_check_required": true,
+    "duplicate_claim_block": true
+  },
+  "notes": "稳定版本：新用户限定 + 最低消费门槛 + 库存检查 + 重复领取拦截"
+}

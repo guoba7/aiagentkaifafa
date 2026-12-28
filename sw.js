@@ -24,7 +24,8 @@ self.addEventListener('fetch', function (event) {
   var isMd = lower.endsWith('.md');
   var isNb = lower.endsWith('.ipynb');
   var isSrt = lower.endsWith('.srt');
-  if (!isMd && !isNb && !isSrt) return;
+  var isCode = /\.(sh|bash|py|json|js|txt|yml|yaml|toml)$/.test(lower);
+  if (!isMd && !isNb && !isSrt && !isCode) return;
 
   event.respondWith((async function () {
     var res = await fetch(url.href, { credentials: 'same-origin' });
@@ -36,6 +37,7 @@ self.addEventListener('fetch', function (event) {
     var baseDir = url.href.slice(0, url.href.lastIndexOf('/') + 1);
     var body = isNb ? self.renderNotebook(raw, baseDir)
       : isSrt ? self.renderSubtitle(raw, baseDir)
+      : isCode ? '<pre class="code-view">' + esc(raw) + '</pre>'
       : self.marked.parse(raw);
     body = body.replace(/(<a\s[^>]*?href=|<img\s[^>]*?src=)"([^"]*)"/gi, function (m, prefix, val) {
       if (/^(https?:|mailto:|#|data:)/i.test(val)) return m;
@@ -46,7 +48,10 @@ self.addEventListener('fetch', function (event) {
     var rawUrl = url.href + (url.search ? '&' : '?') + 'raw=1';
     var html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-      + '<title>' + esc(name) + '</title><style>' + (self.PREVIEW_PAGE_CSS || '') + ((isNb || isSrt) ? (self.NOTEBOOK_CSS || '') : '') + '</style></head><body>'
+      + '<title>' + esc(name) + '</title><style>' + (self.PREVIEW_PAGE_CSS || '')
+      + ((isNb || isSrt) ? (self.NOTEBOOK_CSS || '') : '')
+      + 'article pre.code-view{background:#f4f6fa;padding:16px;border-radius:8px;overflow:auto;font-family:Consolas,Menlo,Monaco,monospace;font-size:13px;line-height:1.65;white-space:pre}'
+      + '</style></head><body>'
       + '<div class="bar"><a href="' + esc(scope) + '">返回首页</a>'
       + '<span class="name">' + esc(name) + '</span>'
       + '<a class="raw" href="' + esc(rawUrl) + '">查看源码</a></div>'

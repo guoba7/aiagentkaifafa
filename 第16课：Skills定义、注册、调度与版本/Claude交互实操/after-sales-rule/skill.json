@@ -1,0 +1,63 @@
+{
+  "name": "after-sales-rule",
+  "version": "1.0.0",
+  "description": "售后 7 天无理由退货审核：按订单天数、商品状态、退款金额阈值做前置合规判定，全部通过后调用退款工具执行。",
+  "input": {
+    "type": "object",
+    "required": ["order_id", "reason", "amount"],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "pattern": "^OK-[0-9]{4}$",
+        "description": "本平台订单号，形如 OK-2001"
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "description": "退货/退款原因"
+      },
+      "amount": {
+        "type": "number",
+        "minimum": 0,
+        "description": "申请退款金额（元）"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "required": ["approve", "refuse_reason"],
+    "properties": {
+      "approve": {
+        "type": "boolean",
+        "description": "审核是否通过"
+      },
+      "refuse_reason": {
+        "type": "string",
+        "description": "拒绝原因；审核通过时为空字符串"
+      },
+      "refund_amount": {
+        "type": "number",
+        "minimum": 0,
+        "description": "实际退款金额（可选）"
+      },
+      "refund_id": {
+        "type": "string",
+        "description": "退款单号（可选）"
+      },
+      "policy_version": {
+        "type": "string",
+        "description": "判定所用策略版本（可选）"
+      }
+    },
+    "additionalProperties": false
+  },
+  "apply_when": "用户申请 7 天无理由退货退款时",
+  "forbid_when": "下单超过 7 天、商品已损坏、退款金额超过 2000 元、查询非本平台/非本人订单",
+  "tools": ["order_query", "refund_tool"],
+  "policy": {
+    "return_window_days": 7,
+    "max_amount": 2000,
+    "goods_intact_required": true
+  }
+}

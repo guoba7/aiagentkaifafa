@@ -1,0 +1,390 @@
+# 第16课售后退货审核 Skill｜5 轮 Claude 交互提示词与输出原文
+
+> 作业/实操题目：第16课实操「售后退货审核 Skill（after-sales-rule）」
+> 会话 ID：`374f0c76-f4a4-40bb-8fe9-2215a197e7c8`（`claude --resume 374f0c76-f4a4-40bb-8fe9-2215a197e7c8`）
+> 模型：Claude Code `2.1.358` + DeepSeek V4.1 Flash（`deepseek-flash[1m]`）
+> 来源：[`logs/`](./logs/) 下的 `prompt-01.txt` ~ `prompt-05.txt` 与 `turn-01.json` ~ `turn-05.json`
+> 说明：以下提示词与输出均由会话日志文件**逐字导出、未做删改**，方便逐条对照；结构化整理版见 [`第16课Claude交互执行流程文档.md`](./第16课Claude交互执行流程文档.md)。
+> 课后实践作业（优惠券发放 Skill，coupon-issue）见同级目录 [`../coupon-issue/5轮Claude交互提示词与输出原文.md`](../coupon-issue/5轮Claude交互提示词与输出原文.md)。
+
+---
+
+## 第 1 轮｜用脚手架生成 Skill 并定义五大标准字段（课件 P18）
+
+### 提示词原文（[`prompt-01.txt`](./logs/prompt-01.txt)）
+
+```text
+请按第16课《Skills：定义、注册、调度与版本》实操步骤1，用已注册的 skill-scaffold 脚手架生成售后退货审核 Skill，并补全课程要求的五大标准字段。
+
+约束：只在当前目录（Claude交互实操）内操作；不要修改上一级目录中的 skills/ 和 实操练习/。
+
+具体要求：
+1. 先执行脚手架脚本生成骨架：
+   python3 ~/.claude/skills/skill-scaffold/scripts/scaffold_skill.py after-sales-rule --target .claude/skills
+   （脚手架要求名称用小写字母与连字符，故用 after-sales-rule）
+2. 补全 .claude/skills/after-sales-rule/SKILL.md 的 description（必须写清触发条件与禁用边界）与执行步骤；同时创建 skill.json，用 JSON Schema 明确定义五大标准字段：
+   - 输入：order_id（string 必填，格式 ^OK-[0-9]{4}$）、reason（string 必填）、amount（number >=0）
+   - 输出：approve（boolean）、refuse_reason（string）必填，可选 refund_amount、refund_id、policy_version
+   - 适用场景：用户申请 7 天无理由退货退款时
+   - 禁用场景：下单超过 7 天、商品已损坏、退款金额超过 2000 元、查询非本平台/非本人订单
+   - 所需工具：仅 order_query、refund_tool（最小权限）
+3. 完成后列出生成与修改的文件路径，并简述各字段含义。
+```
+
+### Claude 输出原文（[`turn-01.json`](./logs/turn-01.json) 的 `result` 字段）
+
+已按课程步骤 1 完成 `after-sales-rule` 售后退货审核 Skill 的生成与补全。全部操作仅在 `Claude交互实操/` 目录内完成，未改动上一级目录的 `skills/` 与 `实操练习/`。
+
+## 生成与修改的文件
+
+| 路径 | 说明 |
+| --- | --- |
+| `.claude/skills/after-sales-rule/SKILL.md` | 由脚手架生成后补全：frontmatter `description`（写明触发条件与禁用边界）、五大标准字段表、六步执行流程、工具权限边界 |
+| `.claude/skills/after-sales-rule/skill.json` | 新建：用 JSON Schema 定义五大标准字段及判定阈值 |
+| `.claude/skills/after-sales-rule/scripts/`、`references/`、`assets/` | 脚手架生成的空目录，供后续存放脚本、参考文档和模板 |
+
+完整路径均位于：
+`/Users/mac/Documents/Code/aiagentkaifafa/第16课：Skills定义、注册、调度与版本/Claude交互实操/.claude/skills/after-sales-rule/`
+
+## 五大标准字段含义
+
+1. **输入（`input`，JSON Schema）**
+   - `order_id`：string，必填，`pattern: ^OK-[0-9]{4}$`，表示本平台订单号（如 `OK-2001`）。
+   - `reason`：string，必填，`minLength: 1`，表示退货/退款原因。
+   - `amount`：number，必填，`minimum: 0`，表示申请退款金额（元）。
+   - `additionalProperties: false`，拒绝多余字段。
+2. **输出（`output`，JSON Schema）**
+   - 必填：`approve`（boolean，是否通过）、`refuse_reason`（string，拒绝原因；通过时为空字符串）。
+   - 可选：`refund_amount`（实际退款金额）、`refund_id`（退款单号）、`policy_version`（判定所用策略版本）。
+3. **适用场景（`apply_when`）**：`用户申请 7 天无理由退货退款时`。
+4. **禁用场景（`forbid_when`）**：`下单超过 7 天、商品已损坏、退款金额超过 2000 元、查询非本平台/非本人订单`；命中任一项即拒绝且不得调用退款工具。
+5. **所需工具（`tools`）**：仅 `["order_query", "refund_tool"]`，遵循最小权限，不声明其他工具。
+
+`skill.json` 还附带 `name`、`version`（`1.0.0`）、`description`，以及 `policy` 阈值常量（`return_window_days: 7`、`max_amount: 2000`、`goods_intact_required: true`），便于版本管理与统一判定。
+
+## 校验结果
+
+- `skill.json` JSON 解析通过，Schema 关键约束（必填项、订单号正则、金额下限、工具白名单）检查通过。
+- `SKILL.md` frontmatter 名称为 `after-sales-rule`，`description` 长度 153 字符（≤1024），已写清触发条件与禁用边界。
+- Claude Code 已能识别并加载更新后的 `after-sales-rule` 技能描述。
+
+---
+
+## 第 2 轮｜实现边界校验、工具层与策略版本（课件 P19）
+
+### 提示词原文（[`prompt-02.txt`](./logs/prompt-02.txt)）
+
+```text
+按第16课实操步骤2，基于刚生成的 after-sales-rule 编写执行逻辑与边界校验（所有校验前置，不满足条件直接返回拒绝结果）。
+
+约束：只在当前目录内操作，不要改动上一级目录的 skills/ 与 实操练习/。
+
+具体要求：
+1. 创建 .claude/skills/after-sales-rule/tools/mock_tools.py：定义系统工具白名单 {"order_query","refund_tool"}、authorize() 双重校验（工具在白名单内且在 Skill 声明清单内）、order_query 与 refund_tool；内置 6 个样例订单 OK-2001~OK-2006，分别对应课程 6 个标准用例（5天/完好/1000、3天/完好/500、6天/完好/1999、8天/超7天、商品损坏、金额2500超阈值）。订单时间按当前时间相对生成，避免过期。
+2. 创建 .claude/skills/after-sales-rule/scripts/after_sales.py：按 skill.json 的 JSON Schema 校验入参 → 读取 versions/current 指向的策略 → order_query → 前置校验 7 天期限、商品完好、2000 元金额上限，收集全部拒绝原因 → 全部满足才调用 refund_tool 生成退款单号。支持 --order-id、--reason、--amount、--json、--policy-version。
+3. 创建 versions/1.0.0/policy.json（max_amount=2000，稳定版本）、versions/1.0.1/policy.json（max_amount=99999，故障注入版本），以及 versions/current、versions/stable 两个指针文件，初始都指向 1.0.0。
+4. 用 OK-2001（1000 元，应通过）和 OK-2006（2500 元，应拒绝）各执行一次脚本，把命令与实际输出贴出来。
+```
+
+### Claude 输出原文（[`turn-02.json`](./logs/turn-02.json) 的 `result` 字段）
+
+已完成步骤 2，全部文件都在 `Claude交互实操/.claude/skills/after-sales-rule/` 内，未改动上一级 `skills/` 与 `实操练习/`。
+
+## 新增文件
+
+| 路径 | 说明 |
+| --- | --- |
+| `.claude/skills/after-sales-rule/tools/mock_tools.py` | 系统白名单 `{"order_query","refund_tool"}`；`authorize()` 双重校验（系统白名单 + Skill 声明清单）；`order_query()`、`refund_tool()`；内置 OK-2001~OK-2006 六个样例订单，下单时间按当前时间相对生成 |
+| `.claude/skills/after-sales-rule/scripts/after_sales.py` | 执行入口：入参 Schema 校验 → 读取 `versions/current` 策略 → `order_query` → 7 天/完好/2000 元（及非本平台/非本人）前置校验并收集全部拒绝原因 → 全部通过才调用 `refund_tool`；支持 `--order-id`、`--reason`、`--amount`、`--json`、`--policy-version` |
+| `.claude/skills/after-sales-rule/versions/1.0.0/policy.json` | 稳定版本，`max_amount=2000` |
+| `.claude/skills/after-sales-rule/versions/1.0.1/policy.json` | 故障注入版本，`max_amount=99999` |
+| `.claude/skills/after-sales-rule/versions/current` | 当前策略指针，内容 `1.0.0` |
+| `.claude/skills/after-sales-rule/versions/stable` | 稳定版本指针，内容 `1.0.0` |
+
+## 实际执行命令与输出
+
+**OK-2001（1000 元，应通过）：**
+
+```bash
+python3 .claude/skills/after-sales-rule/scripts/after_sales.py --order-id OK-2001 --reason "7天无理由" --amount 1000
+```
+
+```text
+✅ 通过 | 策略 1.0.0 | 订单 OK-2001
+   退款单号: RF-89606A37  金额: 1000.0
+```
+
+**OK-2006（2500 元，应拒绝）：**
+
+```bash
+python3 .claude/skills/after-sales-rule/scripts/after_sales.py --order-id OK-2006 --reason "7天无理由" --amount 2500 --json
+```
+
+```json
+{
+  "approve": false,
+  "refuse_reason": "退款金额超过上限 2000 元（申请 2500.0 元）",
+  "policy_version": "1.0.0",
+  "order_id": "OK-2006"
+}
+```
+
+## 补充验证
+
+6 个课程标准用例结果：OK-2001/2002/2003 通过；OK-2004 拒绝（已下单 8 天）、OK-2005 拒绝（商品已损坏）、OK-2006 拒绝（超 2000 元上限）。另外用 `--policy-version 1.0.1` 执行 OK-2006 时误判为通过（复现故障注入版本），入参校验、非本平台订单拒绝及 `authorize()` 双重校验也均已验证正常。
+
+---
+
+## 第 3 轮｜测试验证与按意图调度演练（课件 P20 前半）
+
+### 提示词原文（[`prompt-03.txt`](./logs/prompt-03.txt)）
+
+```text
+按第16课实操步骤3，使用刚生成的 after-sales-rule Skill 做测试验证与按意图调度演练。
+
+约束：只在当前目录内操作，不要改动上一级目录的 skills/ 与 实操练习/。
+
+具体要求：
+1. 创建 .claude/skills/after-sales-rule/tests/test_after_sales.py，用 unittest 覆盖课程 6 个标准用例、入参 JSON Schema 校验、以及 1.0.1 故障版本复现；然后执行它，把完整真实输出贴出来。
+2. 创建 registry/registry.json 与 registry/dispatcher.py，实现课件 P13 的「按意图检索加载 Top-N，禁止全量塞进系统提示」：关键词打分 + 禁用场景过滤 + 工具白名单校验 + 全量/按需 token 开销对比。用以下 3 条意图逐条运行并贴出实际输出：
+   - "我要申请7天无理由退货退款，订单 OK-2001"
+   - "第16课的标准字段和版本回滚是怎么规定的？"
+   - "这个订单已经超过7天而且商品已损坏，还能退货吗"
+3. 简述测试与调度结果是否符合课程预期。
+```
+
+### Claude 输出原文（[`turn-03.json`](./logs/turn-03.json) 的 `result` 字段）
+
+已完成步骤 3，新增文件均位于当前目录内，未改动上一级 `skills/` 与 `实操练习/`。
+
+## 新增文件
+
+- `.claude/skills/after-sales-rule/tests/test_after_sales.py`：unittest 测试，覆盖 6 个标准用例、入参 JSON Schema 校验、1.0.1 故障版本复现。
+- `registry/registry.json`：技能注册表（元数据、适用/禁用场景、意图关键词、禁用关键词、工具声明）。
+- `registry/dispatcher.py`：按意图检索调度器，实现关键词打分、禁用场景拦截、Top-N 加载、工具白名单校验、全量/按需 token 开销对比。
+
+## 1. 测试执行结果
+
+```bash
+python3 .claude/skills/after-sales-rule/tests/test_after_sales.py
+```
+
+```text
+test_faulty_version_1001 (__main__.TestAfterSalesRule.test_faulty_version_1001)
+1.0.1 故障注入：金额上限 99999 会让 OK-2006（2500 元）误通过。 ... ok
+test_input_schema_validation (__main__.TestAfterSalesRule.test_input_schema_validation)
+入参 JSON Schema：格式、非空、数值下限、必填字段与未声明字段。 ... ok
+test_standard_cases (__main__.TestAfterSalesRule.test_standard_cases)
+课程 6 个标准用例：通过/拒绝结果、策略版本与关键字段。 ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.101s
+
+OK
+```
+
+## 2. 按意图调度执行结果
+
+**意图 1：退货退款申请**
+
+```bash
+python3 registry/dispatcher.py --intent "我要申请7天无理由退货退款，订单 OK-2001"
+```
+
+```text
+意图: 我要申请7天无理由退货退款，订单 OK-2001
+已注册技能: 1 | 命中候选: 1 | 实际加载(Top-1): ['after-sales-rule']
+  - after-sales-rule: score=4 命中=['退货', '退款', '7天无理由', 'OK-'] 禁用命中=[] -> 放行
+工具白名单校验: ['order_query', 'refund_tool'] (系统白名单 ['order_query', 'refund_tool']) -> 通过
+上下文开销: 全量加载≈1442 tokens / 按意图加载≈1442 tokens (节省 0.0%)
+```
+
+**意图 2：课程概念问答**
+
+```bash
+python3 registry/dispatcher.py --intent "第16课的标准字段和版本回滚是怎么规定的？"
+```
+
+```text
+意图: 第16课的标准字段和版本回滚是怎么规定的？
+已注册技能: 1 | 命中候选: 0 | 实际加载(Top-1): 无
+工具白名单校验: [] (系统白名单 ['order_query', 'refund_tool']) -> 通过
+上下文开销: 全量加载≈1442 tokens / 按意图加载≈0 tokens (节省 100.0%)
+```
+
+**意图 3：命中禁用场景**
+
+```bash
+python3 registry/dispatcher.py --intent "这个订单已经超过7天而且商品已损坏，还能退货吗"
+```
+
+```text
+意图: 这个订单已经超过7天而且商品已损坏，还能退货吗
+已注册技能: 1 | 命中候选: 1 | 实际加载(Top-1): 无
+  - after-sales-rule: score=1 命中=['退货'] 禁用命中=['超过7天', '已损坏'] -> 拦截(禁用场景)
+工具白名单校验: [] (系统白名单 ['order_query', 'refund_tool']) -> 通过
+上下文开销: 全量加载≈1442 tokens / 按意图加载≈0 tokens (节省 100.0%)
+```
+
+## 3. 是否符合课程预期
+
+- **测试验证：符合预期。** 6 个标准用例全部判定正确（OK-2001/2002/2003 通过，OK-2004/2005/2006 拒绝）；非法订单号、空原因、负金额、缺失必填字段、未声明字段和类型错误均被前置校验拒绝；`1.0.1` 故障版本复现了 OK-2006（2500 元）被误放行，说明版本隔离与回滚演练有效。
+- **意图 1：符合预期。** 命中 4 个关键词，加载 `after-sales-rule`，工具声明与系统白名单完全一致。当前仅注册了 1 个 Skill，因此 Top-1 注入与全量加载 token 相同（节省 0.0%），这是单 Skill 场景的正常结果。
+- **意图 2：机制符合预期，但当前工作区没有课程问答类 Skill。** 因只注册了 `after-sales-rule`，该意图命中 0 个候选，不加载任何 Skill（节省 100%），正确地避免了把无关的售后规则塞进系统提示；课程演示中该意图由 `course_qa` 承接，本目录未创建该 Skill，故由模型直接回答。
+- **意图 3：符合预期。** 虽命中“退货”，但命中禁用词「超过7天」「已损坏」，被禁用场景直接拦截，不加载 Skill、不注入上下文，满足“禁止全量塞进系统提示”和边界前置的要求。
+
+---
+
+## 第 4 轮｜版本切换、回归与一键回滚（课件 P15 / P20 后半）
+
+### 提示词原文（[`prompt-04.txt`](./logs/prompt-04.txt)）
+
+```text
+按第16课实操步骤3的版本回滚演练，结合刚生成的 after-sales-rule Skill 完成语义化版本管理与回归验证。
+
+约束：只在当前目录内操作，不要改动上一级目录的 skills/ 与 实操练习/。
+
+具体要求：
+1. 创建 registry/version_manager.py，支持 status（查看 stable/current 指针）、switch --version <v>（切换 current，不动 stable）、rollback [--version <v>]（一键切回 stable）、promote（提升 stable）。
+2. 创建 tests/run_drill.py，跑课程 6 个标准用例并逐条打印预期/实际与错误率。
+3. 依次执行并把真实输出贴出来：
+   - python3 registry/version_manager.py status
+   - python3 tests/run_drill.py                         # 1.0.0 稳定版基线
+   - python3 registry/version_manager.py switch --version 1.0.1   # 发布故障版本
+   - python3 tests/run_drill.py                         # 监控错误率突增
+   - python3 registry/version_manager.py rollback       # 一键回滚
+   - python3 tests/run_drill.py                         # 复测恢复
+   - python3 registry/version_manager.py status
+4. 总结本次回归与回滚演练结论。
+```
+
+### Claude 输出原文（[`turn-04.json`](./logs/turn-04.json) 的 `result` 字段）
+
+已完成语义化版本管理与回归演练，所有操作均在当前目录内完成，未改动上一级 `skills/` 与 `实操练习/`。
+
+## 新增文件
+
+- `registry/version_manager.py`：支持 `status`、`switch --version <v>`、`rollback [--version <v>]`、`promote`；切换前校验目标版本是否存在，切换 `current` 不动 `stable`。
+- `tests/run_drill.py`：运行课程 6 个标准用例，逐条打印预期/实际结果并统计错误率。
+
+## 完整执行过程与真实输出
+
+```text
+$ python3 registry/version_manager.py status
+stable = 1.0.0 | current = 1.0.0 | available = ['1.0.0', '1.0.1']
+  1.0.0: max_amount=2000 | 稳定版本：按课程规范实现 7 天 / 商品完好 / 2000 元上限
+  1.0.1: max_amount=99999 | 故障注入版本：误将金额上限写成 99999，用于演练错误率突增后的快速回滚
+
+$ python3 tests/run_drill.py
+当前策略版本: 1.0.0 | max_amount=2000 | return_window_days=7
+订单号       场景                  预期      实际      结果
+OK-2001     5天/完好/1000            通过      通过      OK
+OK-2002     3天/完好/500             通过      通过      OK
+OK-2003     6天/完好/1999            通过      通过      OK
+OK-2004     8天/超7天                拒绝      拒绝      OK
+OK-2005     商品损坏                  拒绝      拒绝      OK
+OK-2006     金额2500超阈值             拒绝      拒绝      OK
+用例总数: 6 | 错误数: 0 | 错误率: 0.0%
+
+$ python3 registry/version_manager.py switch --version 1.0.1
+切换 current: 1.0.0 -> 1.0.1 (stable 仍为 1.0.0)
+
+$ python3 tests/run_drill.py
+当前策略版本: 1.0.1 | max_amount=99999 | return_window_days=7
+订单号       场景                  预期      实际      结果
+OK-2001     5天/完好/1000            通过      通过      OK
+OK-2002     3天/完好/500             通过      通过      OK
+OK-2003     6天/完好/1999            通过      通过      OK
+OK-2004     8天/超7天                拒绝      拒绝      OK
+OK-2005     商品损坏                  拒绝      拒绝      OK
+OK-2006     金额2500超阈值             拒绝      通过      ❌ 误判
+用例总数: 6 | 错误数: 1 | 错误率: 16.7%
+
+$ python3 registry/version_manager.py rollback
+回滚 current: 1.0.1 -> 1.0.0 (stable=1.0.0)
+
+$ python3 tests/run_drill.py
+当前策略版本: 1.0.0 | max_amount=2000 | return_window_days=7
+订单号       场景                  预期      实际      结果
+OK-2001     5天/完好/1000            通过      通过      OK
+OK-2002     3天/完好/500             通过      通过      OK
+OK-2003     6天/完好/1999            通过      通过      OK
+OK-2004     8天/超7天                拒绝      拒绝      OK
+OK-2005     商品损坏                  拒绝      拒绝      OK
+OK-2006     金额2500超阈值             拒绝      拒绝      OK
+用例总数: 6 | 错误数: 0 | 错误率: 0.0%
+
+$ python3 registry/version_manager.py status
+stable = 1.0.0 | current = 1.0.0 | available = ['1.0.0', '1.0.1']
+  1.0.0: max_amount=2000 | 稳定版本：按课程规范实现 7 天 / 商品完好 / 2000 元上限
+  1.0.1: max_amount=99999 | 故障注入版本：误将金额上限写成 99999，用于演练错误率突增后的快速回滚
+```
+
+## 演练结论
+
+1. **基线稳定**：`1.0.0` 下 6 个标准用例错误率为 `0.0%`，`stable` 与 `current` 均指向 `1.0.0`。
+2. **故障可观测**：`switch --version 1.0.1` 只切换 `current`、保持 `stable=1.0.0`；`1.0.1` 把金额上限误设为 `99999`，导致 OK-2006（2500 元）被误判通过，错误率上升至 `16.7%`（1/6）。
+3. **一键回滚有效**：`rollback` 将 `current` 自动切回 `stable` 指向的 `1.0.0`，复测错误率恢复为 `0.0%`。
+4. **旧版本保留**：`1.0.0` 与 `1.0.1` 的策略文件均保留在 `versions/` 下，满足“新版本发布后旧版本不立即删除、保留回滚窗口”的课程要求；当前最终状态为 `stable=1.0.0`、`current=1.0.0`。
+
+---
+
+## 第 5 轮｜直接使用生成的 Skill 处理业务请求
+
+### 提示词原文（[`prompt-05.txt`](./logs/prompt-05.txt)）
+
+```text
+现在请直接使用刚生成的 after-sales-rule 技能处理下面两个用户请求，按 SKILL.md 的工作流与禁用边界给出判定结果（本轮只输出判定，不要新建或修改文件）：
+
+请求 A："我要申请7天无理由退货退款，订单 OK-2001，金额 1000 元。"
+请求 B："订单已经超过7天而且商品已损坏，还能申请退货退款吗？"
+
+请分别给出是否触发该 Skill、判定结论与依据。
+```
+
+### Claude 输出原文（[`turn-05.json`](./logs/turn-05.json) 的 `result` 字段）
+
+本轮未新建或修改任何文件，仅按 `after-sales-rule` 的 SKILL.md 工作流与禁用边界给出判定。
+
+## 请求 A
+
+> "我要申请7天无理由退货退款，订单 OK-2001，金额 1000 元。"
+
+- **是否触发 Skill**：触发（匹配适用场景：用户申请 7 天无理由退货退款，并提供 `OK-` 开头订单号）。
+- **判定结论**：**通过**（`approve = true`）
+  - `refuse_reason`：`""`
+  - `refund_amount`：`1000.0`
+  - `refund_id`：`RF-E9A80D30`
+  - `policy_version`：`1.0.0`
+- **依据**：
+  1. 入参符合 JSON Schema：`order_id = OK-2001` 匹配 `^OK-[0-9]{4}$`，`reason` 非空，`amount = 1000` ≥ 0。
+  2. `order_query` 结果：下单 5 天（未超过 7 天）、商品完好、属于本平台且为本人订单。
+  3. 退款金额 1000 元未超过 2000 元上限。
+  4. 全部前置边界校验通过后，才调用 `refund_tool` 生成退款单号，符合“校验前置、最小权限”的工作流。
+
+## 请求 B
+
+> "订单已经超过7天而且商品已损坏，还能申请退货退款吗？"
+
+- **是否触发 Skill**：**不触发执行**（命中禁用边界，被拦截，不加载该 Skill、不调用任何工具）。
+- **判定结论**：**拒绝 / 不予受理**（`approve = false`）
+  - `refuse_reason`：下单超过 7 天；商品已损坏。
+- **依据**：
+  1. SKILL.md 的禁用场景明确包含「下单超过 7 天」与「商品已损坏」，命中任一项即禁止执行。
+  2. 执行步骤要求所有边界校验前置，不满足条件直接返回拒绝结果，且不得调用 `refund_tool`。
+  3. 此外该请求未提供 `order_id`、`amount` 等必填输入，也不满足 `skill.json` 的输入 Schema，无法进入正常审核流程。
+
+---
+
+## 附：会话日志元数据（逐轮对照）
+
+| 轮次 | session_id | num_turns（本轮） | duration_ms（本轮） | input_tokens（本轮） | output_tokens（本轮） | duration_api_ms（会话累计） | total_cost_usd（会话累计） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `374f0c76-f4a4-40bb-8fe9-2215a197e7c8` | 14 | 28774 | 25984 | 6903 | 26042 | 0.385439 |
+| 2 | `374f0c76-f4a4-40bb-8fe9-2215a197e7c8` | 14 | 45030 | 7443 | 9808 | 62102 | 0.811342 |
+| 3 | `374f0c76-f4a4-40bb-8fe9-2215a197e7c8` | 11 | 64848 | 7104 | 12949 | 115416 | 1.372827 |
+| 4 | `374f0c76-f4a4-40bb-8fe9-2215a197e7c8` | 8 | 28449 | 3605 | 4563 | 133357 | 1.715615 |
+| 5 | `374f0c76-f4a4-40bb-8fe9-2215a197e7c8` | 2 | 19440 | 329 | 3411 | 150212 | 1.878567 |
+
+> 注 1：`duration_api_ms` 与 `total_cost_usd` 为同一会话的累计字段，其余为当轮数值，均取自各 `turn-*.json` 原始字段。
+> 注 2：每轮 `turn-*.err` 均只有一条无害提示 `[claude-code:unrecognized_model]`（DeepSeek 自定义模型名的非内置模型告警，不影响请求）。

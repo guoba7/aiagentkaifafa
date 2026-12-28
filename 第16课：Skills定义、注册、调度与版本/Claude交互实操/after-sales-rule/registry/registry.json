@@ -1,0 +1,19 @@
+{
+  "registry_version": "1.0.0",
+  "system_tool_whitelist": ["order_query", "refund_tool"],
+  "skills": [
+    {
+      "name": "after-sales-rule",
+      "version": "1.0.0",
+      "stable_version": "1.0.0",
+      "path": ".",
+      "entry": "./SKILL.md",
+      "description": "售后 7 天无理由退货审核：用户申请退货退款时，按订单天数、商品状态、金额阈值判定并通过退款工具执行",
+      "apply_when": "用户申请 7 天无理由退货退款时",
+      "forbid_when": "下单超过 7 天、商品已损坏、退款金额超过 2000 元、查询非本平台/非本人订单",
+      "tools": ["order_query", "refund_tool"],
+      "intent_keywords": ["退货", "退款", "7天无理由", "七天无理由", "售后", "订单号", "OK-"],
+      "forbid_keywords": ["超过7天", "超过 7 天", "已损坏", "商品损坏", "非本平台", "非本人", "选购", "商品详情", "优惠券", "物流"]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+请按第16课课件 P19「编写 Skill 执行逻辑与边界校验」完成课后实践作业第 2 步：实现「优惠券发放」Skill 的工具层与边界校验逻辑，并把技能本体按课件示例 skills/refund 的结构对齐到当前 Claude交互实操/ 顶层。
+
+约束：只在当前目录内操作；不改课件 PDF、上一级的 skills/ 与 Claude交互实操/；零第三方依赖（仅 Python 标准库）。
+
+具体要求：
+1. 结构对齐：把 .claude/skills/coupon-issue/SKILL.md 与 skill.json 同步到当前目录顶层（SKILL.md、skill.json），保留 .claude/skills/coupon-issue 作为 Claude Code 项目级注册入口并保持内容一致。
+2. config/settings.yaml：配置 backend.type: mock（可选 real），mock.ledger_file: data/claims.json。
+3. tools/ 目录（与 skills/refund 同构）：
+   - errors.py：UserNotFoundError、CouponNotFoundError、ToolPermissionError、IssueError。
+   - backend.py：SYSTEM_TOOL_WHITELIST = frozenset({"user_query", "coupon_query", "coupon_issue_tool"})；零依赖读取 settings.yaml；authorize(tool_name, declared_tools) 实现「系统白名单 + Skill 声明清单」双重鉴权；get_backend(declared_tools=None, ledger_file=None) 分发 mock/real。
+   - mock_backend.py：内置样例用户与优惠券；实现 query_user(user_id)、query_coupon(coupon_id)、issue_coupon(user_id, coupon_id, discount_amount) 三个原子能力；发放成功时把领取记录与库存扣减持久化到账本 JSON 文件（默认 data/claims.json，支持 ledger_file 覆盖），使跨进程重复领取也能被拦截；提供 reset_ledger() 便于测试与演练复位。
+     样例用户：U-1001/U-1002/U-1003 为新用户（platform=our_platform、owner=self、order_count=0）；U-1004 为老用户（order_count=5）；U-1005 为新用户但已领取过 CP-2001。
+     样例优惠券：CP-2001（min_spend=100，discount_amount=20，stock=100）；CP-2002（min_spend=200，discount_amount=50，stock=3）；CP-2003（min_spend=50，discount_amount=10，stock=0）。
+   - real_backend.py：对接真实用户/优惠券/发券 HTTP API 的骨架，鉴权 token 走环境变量。
+   - policy.py：读取 versions/current、versions/stable 与 versions/<version>/policy.json；提供 load_policy_doc、load_policy、load_skill_spec、list_versions、next_version。
+   - decide.py：validate_input(payload, schema) 按 skill.json 的 input Schema 校验（required、type、pattern、enum、minimum、additionalProperties:false）；纯函数 decide(user, coupon, order_amount, policy, claimed) 汇总全部拒绝原因，覆盖四项边界校验（新用户限定 new_user_only/max_historical_orders、最低消费 order_amount >= min_spend、库存检查 stock > 0、重复领取拦截 coupon_id not in claimed）及本平台/本人归属校验；高层编排 check_issue(user_id, coupon_id, order_amount, channel=None, policy_version=None, ledger_file=None) 执行「入参校验 → 读策略 → 查用户 → 查券与领取记录 → 前置判定 → 全部通过才调用 coupon_issue_tool」，返回符合 output Schema 的 dict（approve、refuse_reason、可选 coupon_code、discount_amount、policy_version）。
+4. versions/1.0.0/policy.json（初始稳定策略，含上述四项开关与阈值）、versions/1.0.1/policy.json（故障注入版：duplicate_claim_block=false，用于后续回滚演练）、versions/current 与 versions/stable 均指向 1.0.0。
+5. scripts/：issue_coupon.py（命令行入口，参数 --user-id、--coupon-id、--order-amount、--channel、--policy-version、--ledger、--json，输出人类可读或 JSON）、query_user.py、query_coupon.py、reset_ledger.py（清空账本恢复库存）。
+6. 完成后实际执行 3 条命令验证：一条正常发券、一条低于最低消费被拒、一条重复领取被拒，并贴出真实输出。

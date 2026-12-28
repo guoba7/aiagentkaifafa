@@ -1,0 +1,11 @@
+{
+  "version": "1.0.1",
+  "policy": {
+    "new_user_only": true,
+    "max_historical_orders": 0,
+    "min_spend_required": true,
+    "stock_check_required": true,
+    "duplicate_claim_block": false
+  },
+  "notes": "故障注入版本：duplicate_claim_block=false（允许重复领取），用于后续回滚演练"
+}

@@ -1,0 +1,14 @@
+请按第16课课件 P07-P11、P18 的「五大标准字段」规范，完成课后实践作业第 1 步：把已由 skill-scaffold 生成的 .claude/skills/coupon-issue 骨架补全为「优惠券发放」Skill 的元数据定义。
+
+约束：只在当前目录（课后实践作业_优惠券发放Skill/Claude交互实操）内操作；不要修改上一级目录中的课件 PDF、skills/ 和 Claude交互实操/ 内容。
+
+具体要求：
+1. 编辑 .claude/skills/coupon-issue/SKILL.md：frontmatter 的 name 为 coupon-issue，description 必须写清触发条件与禁用边界（不超过 1024 字符）；正文包含五大标准字段表、执行流程、工具权限边界。
+2. 在 .claude/skills/coupon-issue/ 下创建 skill.json，用 JSON Schema 严格定义五大标准字段：
+   - 输入 input：user_id（string 必填，pattern ^U-[0-9]{4}$）、coupon_id（string 必填，pattern ^CP-[0-9]{4}$）、order_amount（number 必填，minimum 0，当前消费金额）；可选 channel（enum app/web/mini_program）；additionalProperties false。
+   - 输出 output：approve（boolean 必填）、refuse_reason（string 必填，通过时为空字符串）；可选 coupon_code、discount_amount、policy_version；additionalProperties false。
+   - 适用场景 apply_when：用户在本平台主动领取优惠券、下单达到门槛时自动发券，或运营活动向符合条件的新用户发券时。
+   - 禁用场景 forbid_when：非新用户（已有历史订单）、消费金额低于最低消费门槛、优惠券库存为 0、该用户已领取过同券（重复领取）、非本平台/非本人用户、代他人领券或拆单绕过门槛。
+   - 所需工具 tools：仅 ["user_query", "coupon_query", "coupon_issue_tool"]，遵循最小权限原则。
+   - policy 常量：new_user_only true、max_historical_orders 0、min_spend_required true、stock_check_required true、duplicate_claim_block true。
+3. 校验 skill.json 可被 JSON 解析、SKILL.md frontmatter 合法，并列出生成/修改的文件路径，简述五大字段含义。
