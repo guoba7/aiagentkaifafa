@@ -21,7 +21,7 @@
 
 ## 完整文件引用
 
-> 以下链接覆盖 `skills/refund`（课件代码）与 `Claude交互实操/` 下两个 Skill 的**全部文件**（不含 `.DS_Store` 与 `__pycache__`），与磁盘实际文件一一对应。
+> 以下链接覆盖 `skills/refund`（课件代码）与 `Claude交互实操/` 下两个 Skill 的**全部已发布文件**（不含 `.DS_Store`、`__pycache__` 与本地 `.claude/` 注册入口），与 GitHub 仓库文件一一对应。
 
 ### `skills/refund` — 课件代码（共 24 个文件）
 
@@ -45,7 +45,7 @@
 - **registry/**（注册、调度与版本管理）：[registry/dispatcher.py](./Claude交互实操/after-sales-rule/registry/dispatcher.py) · [registry/registry.json](./Claude交互实操/after-sales-rule/registry/registry.json) · [registry/version_manager.py](./Claude交互实操/after-sales-rule/registry/version_manager.py)
 - **logs/**（5 轮真实会话日志）：[logs/06-registration.log](./Claude交互实操/after-sales-rule/logs/06-registration.log) · [logs/prompt-01.txt](./Claude交互实操/after-sales-rule/logs/prompt-01.txt) · [logs/prompt-02.txt](./Claude交互实操/after-sales-rule/logs/prompt-02.txt) · [logs/prompt-03.txt](./Claude交互实操/after-sales-rule/logs/prompt-03.txt) · [logs/prompt-04.txt](./Claude交互实操/after-sales-rule/logs/prompt-04.txt) · [logs/prompt-05.txt](./Claude交互实操/after-sales-rule/logs/prompt-05.txt) · [logs/turn-01.err](./Claude交互实操/after-sales-rule/logs/turn-01.err) · [logs/turn-01.json](./Claude交互实操/after-sales-rule/logs/turn-01.json) · [logs/turn-02.err](./Claude交互实操/after-sales-rule/logs/turn-02.err) · [logs/turn-02.json](./Claude交互实操/after-sales-rule/logs/turn-02.json) · [logs/turn-03.err](./Claude交互实操/after-sales-rule/logs/turn-03.err) · [logs/turn-03.json](./Claude交互实操/after-sales-rule/logs/turn-03.json) · [logs/turn-04.err](./Claude交互实操/after-sales-rule/logs/turn-04.err) · [logs/turn-04.json](./Claude交互实操/after-sales-rule/logs/turn-04.json) · [logs/turn-05.err](./Claude交互实操/after-sales-rule/logs/turn-05.err) · [logs/turn-05.json](./Claude交互实操/after-sales-rule/logs/turn-05.json)
 
-### `coupon-issue` — 优惠券发放（课后实践作业）（共 44 个文件）
+### `coupon-issue` — 优惠券发放（课后实践作业）（共 42 个文件）
 
 - **顶层文件**（技能本体定义与本文档）：[5轮Claude交互提示词与输出原文.md](./Claude交互实操/coupon-issue/5轮Claude交互提示词与输出原文.md) · [SKILL.md](./Claude交互实操/coupon-issue/SKILL.md) · [skill.json](./Claude交互实操/coupon-issue/skill.json) · [优惠券发放Claude交互执行流程文档.md](./Claude交互实操/coupon-issue/优惠券发放Claude交互执行流程文档.md)
 - **config/**（运行配置）：[config/settings.yaml](./Claude交互实操/coupon-issue/config/settings.yaml)
@@ -56,7 +56,7 @@
 - **registry/**（注册、调度与版本管理）：[registry/after-sales-rule.SKILL.md](./Claude交互实操/coupon-issue/registry/after-sales-rule.SKILL.md) · [registry/dispatcher.py](./Claude交互实操/coupon-issue/registry/dispatcher.py) · [registry/registry.json](./Claude交互实操/coupon-issue/registry/registry.json) · [registry/version_manager.py](./Claude交互实操/coupon-issue/registry/version_manager.py)
 - **data/**（运行数据（领取账本））：[data/claims.json](./Claude交互实操/coupon-issue/data/claims.json)
 - **logs/**（5 轮真实会话日志）：[logs/prompt-01.txt](./Claude交互实操/coupon-issue/logs/prompt-01.txt) · [logs/prompt-02.txt](./Claude交互实操/coupon-issue/logs/prompt-02.txt) · [logs/prompt-03.txt](./Claude交互实操/coupon-issue/logs/prompt-03.txt) · [logs/prompt-04.txt](./Claude交互实操/coupon-issue/logs/prompt-04.txt) · [logs/prompt-05.txt](./Claude交互实操/coupon-issue/logs/prompt-05.txt) · [logs/turn-01.err](./Claude交互实操/coupon-issue/logs/turn-01.err) · [logs/turn-01.json](./Claude交互实操/coupon-issue/logs/turn-01.json) · [logs/turn-02.err](./Claude交互实操/coupon-issue/logs/turn-02.err) · [logs/turn-02.json](./Claude交互实操/coupon-issue/logs/turn-02.json) · [logs/turn-03.err](./Claude交互实操/coupon-issue/logs/turn-03.err) · [logs/turn-03.json](./Claude交互实操/coupon-issue/logs/turn-03.json) · [logs/turn-04.err](./Claude交互实操/coupon-issue/logs/turn-04.err) · [logs/turn-04.json](./Claude交互实操/coupon-issue/logs/turn-04.json) · [logs/turn-05.err](./Claude交互实操/coupon-issue/logs/turn-05.err) · [logs/turn-05.json](./Claude交互实操/coupon-issue/logs/turn-05.json)
-- **.claude/**（Claude Code 项目级注册入口）：[.claude/skills/coupon-issue/SKILL.md](./Claude交互实操/coupon-issue/.claude/skills/coupon-issue/SKILL.md) · [.claude/skills/coupon-issue/skill.json](./Claude交互实操/coupon-issue/.claude/skills/coupon-issue/skill.json)
+- **.claude/**（Claude Code 本地项目级注册入口）：已从仓库移除，不随 GitHub 发布；本地保留 `.claude/skills/after-sales-rule -> ../..` 与 `.claude/skills/coupon-issue/` 即可正常被 Claude Code 发现（其中的 `skill-scaffold` 绝对路径软链由 `.gitignore` 排除）。
 
 ## 快速复现
 
