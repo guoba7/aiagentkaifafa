@@ -22,5 +22,11 @@ __pycache__/
 *.pyc
 .DS_Store
 
+.build
+.venv
+.vscode
+.ipynb_checkpoints
+.claude
+
 # 本地 Claude Code 项目级技能软链（skill-scaffold 指向本机绝对路径，不可移植）
 第16课：Skills定义、注册、调度与版本/Claude交互实操/*/.claude/skills/skill-scaffold
