@@ -54,6 +54,8 @@
     document.addEventListener('click', async function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      // 整页预览：带 data-fullpage 的链接不弹窗拦截，交给浏览器导航（新标签 → SW 整页渲染）
+      if (a.hasAttribute('data-fullpage')) return;
       var url = new URL(a.href, location.href);
       var lower = url.pathname.toLowerCase();
       var isMd = lower.endsWith('.md');

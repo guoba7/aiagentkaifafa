@@ -39,6 +39,8 @@ self.addEventListener('fetch', function (event) {
       : isSrt ? self.renderSubtitle(raw, baseDir)
       : isCode ? '<pre class="code-view">' + esc(raw) + '</pre>'
       : self.marked.parse(raw);
+    // 让 Markdown 整页预览里的链接：加 data-fullpage（不被弹窗拦截）+ 新标签打开（整页渲染）
+    body = body.replace(/<a\s/gi, '<a data-fullpage target="_blank" rel="noopener" ');
     body = body.replace(/(<a\s[^>]*?href=|<img\s[^>]*?src=)"([^"]*)"/gi, function (m, prefix, val) {
       if (/^(https?:|mailto:|#|data:)/i.test(val)) return m;
       return prefix + '"' + new URL(val, baseDir).href + '"';

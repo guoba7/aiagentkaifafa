@@ -2,10 +2,51 @@
 
 适合已做过前后端开发、了解Python函数和async/await的同学。无模型API Key，无云账号；所有数据均为固定教学样本。
 
+## 文件导航（点击打开，新页面）
+
+> 以下链接均在浏览器新页面打开，可直接阅读/运行（`README.md` 本身由站点整页预览渲染）。
+
+### 入口与教材
+
+- [**打开学习.html**](./打开学习.html) — 学生课件入口，按顺序做四份 Notebook
+- [**第14课_学生教材.html**](./第14课_学生教材.html) — 学生版教材（44 页、90 分钟教学主线）
+- [**requirements.txt**](./requirements.txt) — 直接依赖
+- [**requirements-lock.txt**](./requirements-lock.txt) — 锁定本轮验证环境完整依赖（Windows）
+- [**安装环境.ps1**](./安装环境.ps1) — Windows 安装环境脚本
+- [**启动实验.ps1**](./启动实验.ps1) — Windows 启动 JupyterLab 脚本
+
+### 数据（data/）
+
+- [**orders.sqlite3**](./data/orders.sqlite3) — 教学样本数据库（订单数据）
+
+### 示例代码（examples/）
+
+- [**client.py**](./examples/client.py) — stdio 客户端示例
+- [**labs.py**](./examples/labs.py) — 实验辅助脚本
+- [**make_host_config.py**](./examples/make_host_config.py) — 生成本机 mcp-config.local.json
+- [**prepare_data.py**](./examples/prepare_data.py) — 准备数据脚本
+- [**server.py**](./examples/server.py) — MCP 服务端示例
+
+### 四份 Notebook（notebooks/）
+
+- [**01_discovery_and_schema.ipynb**](./notebooks/01_discovery_and_schema.ipynb) — 初始化、发现、description、inputSchema 与资源模板
+- [**02_tools_and_boundaries.ipynb**](./notebooks/02_tools_and_boundaries.ipynb) — 两个工具的正常调用、范围隔离、截断、枚举等
+- [**03_resources_and_paths.ipynb**](./notebooks/03_resources_and_paths.ipynb) — 协议资源读取、目录穿越与编码穿越、大文件限制、数据库只读
+- [**04_http_transport.ipynb**](./notebooks/04_http_transport.ipynb) — 真实 Streamable HTTP 调用，与 stdio 结果对照
+
+### 工作区（workspace/）
+
+- [**session-demo/course.txt**](./workspace/session-demo/course.txt) — 当前会话工作根中的教学说明
+
+### 验证报告（验证报告/）
+
+- [**browser-verification.json**](./验证报告/browser-verification.json) — 浏览器验证结果
+- [**notebook-verification.json**](./验证报告/notebook-verification.json) — Notebook 验证结果
+
 ## 先打开什么
 
-- 学生：双击“打开学习.html”，进入学生课件，再按顺序做四份Notebook。
-- 教师：“第14课_交互教材.html”用于投屏，“第14课_逐页详细讲解_20261102.html”用于备课或旁屏提词。
+- 学生：双击「打开学习.html」，进入学生课件，再按顺序做四份 Notebook。
+- 教师：「第14课_交互教材.html」用于投屏，「第14课_逐页详细讲解_20261102.html」用于备课或旁屏提词。（注：这两个文件在本目录当前版本中未收录，可用文件见上方「文件导航」。）
 - 44页、90分钟教学主线。第22页后休息5—10分钟，休息不计入90分钟。详细版为扩展讲法，不必逐字读完。
 
 ## Windows安装与运行
@@ -14,7 +55,7 @@
 2. 安装Python 3.11，终端检查 `py -3.11 --version`。
 3. 在教材目录打开PowerShell，运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\安装环境.ps1`。此参数只用于本次脚本，不修改系统永久策略。首次安装需要联网。
 4. 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\启动实验.ps1`，进入JupyterLab。
-5. 选择“Python 3.11 (Lesson14 MCP)”内核，先重启内核，再运行全部单元格。
+5. 选择「Python 3.11 (Lesson14 MCP)」内核，先重启内核，再运行全部单元格。
 
 手动安装（已有环境也推荐新建，避免污染其他课程）：
 
