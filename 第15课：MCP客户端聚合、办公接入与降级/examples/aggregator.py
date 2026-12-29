@@ -49,8 +49,12 @@ async def connection(service, url=None, script=None):
 
 class Aggregator:
     """示例固定只读工具白名单；不提供任意URL、shell或用户可写路由。"""
-    def __init__(self,office_url=None,orders_script=None):
+    def __init__(self,office_url=None,orders_script=None,*,services=('orders','office'),contracts=None):
+        # 默认服务列表与合同不变；新增服务须显式声明服务名与严格输入合同。
         self.office_url=office_url;self.orders_script=orders_script
+        self.services=tuple(services);self.contracts={'orders':OrderInput,'office':OfficeInput,**(contracts or {})}
+        self.allowed_routes=frozenset(('orders.search_records','office.search_records')) | frozenset(
+            f'{service}.search_records' for service in (contracts or {}))
         self.sessions={};self.tasks={};self.routes={};self.health={};self.diagnostics={}
         self.business_calls=0
 
@@ -85,7 +89,7 @@ class Aggregator:
 
     async def __aenter__(self):
         try:
-            for service in ('orders','office'):
+            for service in self.services:
                 queue=asyncio.Queue();ready=asyncio.get_running_loop().create_future()
                 task=asyncio.create_task(self._worker(service,queue,ready))
                 self.tasks[service]=task
@@ -112,10 +116,10 @@ class Aggregator:
         if '.' not in name:
             if len(candidates)>1:return fail('TOOL_NAME_AMBIGUOUS','routing',candidates=candidates)
             return fail('QUALIFIED_NAME_REQUIRED','routing')
-        if name not in ('orders.search_records','office.search_records'):
+        if name not in self.allowed_routes:
             return fail('UNKNOWN_TOOL','routing')
         service,original=name.split('.',1)
-        model=OrderInput if service=='orders' else OfficeInput
+        model=self.contracts[service]
         try:validated=model.model_validate(arguments).model_dump()
         except ValidationError as e:
             return fail('INPUT_INVALID','validation',fields=[str(x['loc'][0]) for x in e.errors()])
@@ -153,6 +157,9 @@ class Aggregator:
                 except (ValueError,KeyError,InvalidOperation,TypeError):
                     return fail('ADAPTER_MISMATCH','adapter',source='office')
             return result
+        if target=='kb':
+            # 第43页练习：显式映射到新增只读服务，不开放任意工具名或路径。
+            return await self.call('kb.search_records',dict(query=args.query,top_k=args.top_k))
         return fail('UNKNOWN_TARGET','routing')
 
 def normalize_office(data):

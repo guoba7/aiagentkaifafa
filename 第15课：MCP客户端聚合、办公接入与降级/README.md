@@ -11,6 +11,7 @@
 - [**打开学习.html**](./打开学习.html) — 学生学习入口
 - [**第15课_学生教材.html**](./第15课_学生教材.html) — 48 页离线交互教材，去除讲师控制与时间标注
 - [**终端交互实操文档.md**](./终端交互实操文档.md) — 按本说明实测的终端命令、真实输出、边界验证与排障速查
+- [**随堂练习终端交互过程.md**](./随堂练习终端交互过程.md) — 教材第43/44/46页随堂练习：加入第三个知识库服务、数字验收与成功/停止证据链
 - [**第15课_常见问题与参考回答.md**](./第15课_常见问题与参考回答.md) — 常见问题与参考回答
 - [**requirements.txt**](./requirements.txt) — 直接依赖
 - [**requirements-lock.txt**](./requirements-lock.txt) — 锁定本轮验证环境完整依赖
@@ -25,6 +26,10 @@
 - [**labs15.py**](./examples/labs15.py) — 实验辅助脚本
 - [**orders_server.py**](./examples/orders_server.py) — 订单 MCP 服务端
 - [**office_server.py**](./examples/office_server.py) — 办公 MCP 服务端
+- [**kb_contract.py**](./examples/kb_contract.py) — 第43页练习：第三服务严格只读输入合同
+- [**kb_server.py**](./examples/kb_server.py) — 第43页练习：第三个知识库 MCP 服务端（只读白名单）
+- [**practice43.py**](./examples/practice43.py) — 第43页练习：目录预期、正例/非法/离线样本与旧测试回归
+- [**acceptance44_46.py**](./examples/acceptance44_46.py) — 第44页数字验收与第46页成功/停止证据链
 
 ### 四份 Notebook（notebooks/）
 
@@ -41,12 +46,12 @@
 
 ## 文件入口
 
-- `打开学习.html`：学生学习入口；终端实操见 [终端交互实操文档.md](./终端交互实操文档.md)。
+- `打开学习.html`：学生学习入口；终端实操见 [终端交互实操文档.md](./终端交互实操文档.md)；第43/44/46页随堂练习见 [随堂练习终端交互过程.md](./随堂练习终端交互过程.md)。
 - `第15课_学生教材.html`：48页离线交互教材，去除讲师控制与时间标注。
 - `第15课_交互教材.html`：教师版（教师包内）。4页开场导览 + 44页90分钟主线，45分钟检查点适合休息。
 - `第15课_逐页详细讲解_20261106.html`：逐页通俗讲稿（教师包内），与课件页码一一对应。
 - `notebooks/`：四份独立Notebook，先预测、再执行、再看断言。
-- `examples/aggregator.py`：真实客户端聚合器；`orders_server.py`与`office_server.py`：两个真实MCP服务。
+- `examples/aggregator.py`：真实客户端聚合器；`orders_server.py`与`office_server.py`：两个真实MCP服务；`kb_server.py`为第43页练习的第三个只读知识库服务。
 - `验证报告/`：全新内核、独立中文空格路径运行的验证结果；教师包还含已执行Notebook。
 
 ## Windows首次安装
