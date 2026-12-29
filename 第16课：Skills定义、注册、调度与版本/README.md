@@ -10,12 +10,12 @@
 
 ## 实操内容概览
 
-本课通过 **真实的 Claude Code + DeepSeek V4.1 Flash 会话**完成了两个 Skill 的「脚手架生成 → 五标准字段定义 → 边界校验 → 测试 → 注册/调度/回滚 → 直接使用」全流程，均位于 [`Claude交互实操/`](./Claude交互实操/) 下，与课件原有 `skills/` 完全隔离：
+本课通过 **真实的 Claude Code + DeepSeek V4.1 Flash 会话**完成了两个 Skill 的「脚手架生成 → 五标准字段定义 → 边界校验 → 测试 → 注册/调度/回滚 → 直接使用」全流程，均位于 [`Claude交互实操/`](./Claude交互实操/after-sales-rule/SKILL.md)（含 `after-sales-rule` 与 `coupon-issue` 两个 Skill）下，与课件原有 `skills/` 完全隔离；目录与代码见下方「完整文件引用」。
 
 | Skill | 说明 | SKILL.md | 执行流程文档 | 5 轮提示词与输出原文 |
 | --- | --- | --- | --- | --- |
-| [`after-sales-rule`](./Claude交互实操/after-sales-rule/) | 第16课实操「售后退货审核」 | [SKILL.md](./Claude交互实操/after-sales-rule/SKILL.md) · [skill.json](./Claude交互实操/after-sales-rule/skill.json) | [第16课Claude交互执行流程文档.md](./Claude交互实操/after-sales-rule/第16课Claude交互执行流程文档.md) | [5轮Claude交互提示词与输出原文.md](./Claude交互实操/after-sales-rule/5轮Claude交互提示词与输出原文.md) |
-| [`coupon-issue`](./Claude交互实操/coupon-issue/) | 课后实践作业「优惠券发放」 | [SKILL.md](./Claude交互实操/coupon-issue/SKILL.md) · [skill.json](./Claude交互实操/coupon-issue/skill.json) | [优惠券发放Claude交互执行流程文档.md](./Claude交互实操/coupon-issue/优惠券发放Claude交互执行流程文档.md) | [5轮Claude交互提示词与输出原文.md](./Claude交互实操/coupon-issue/5轮Claude交互提示词与输出原文.md) |
+| [`after-sales-rule`](./Claude交互实操/after-sales-rule/SKILL.md) | 第16课实操「售后退货审核」 | [SKILL.md](./Claude交互实操/after-sales-rule/SKILL.md) · [skill.json](./Claude交互实操/after-sales-rule/skill.json) | [第16课Claude交互执行流程文档.md](./Claude交互实操/after-sales-rule/第16课Claude交互执行流程文档.md) | [5轮Claude交互提示词与输出原文.md](./Claude交互实操/after-sales-rule/5轮Claude交互提示词与输出原文.md) |
+| [`coupon-issue`](./Claude交互实操/coupon-issue/SKILL.md) | 课后实践作业「优惠券发放」 | [SKILL.md](./Claude交互实操/coupon-issue/SKILL.md) · [skill.json](./Claude交互实操/coupon-issue/skill.json) | [优惠券发放Claude交互执行流程文档.md](./Claude交互实操/coupon-issue/优惠券发放Claude交互执行流程文档.md) | [5轮Claude交互提示词与输出原文.md](./Claude交互实操/coupon-issue/5轮Claude交互提示词与输出原文.md) |
 
 每个 Skill 目录结构与课件示例 [`skills/refund`](./skills/refund/SKILL.md)（课件代码，共 24 个文件，链接见下方「完整文件引用」）对齐，包含 `config/`、`scripts/`、`tools/`、`tests/`、`versions/`、`registry/`、`logs/`；完整会话日志（`prompt-01.txt` ~ `prompt-05.txt`、`turn-01.json` ~ `turn-05.json`）见对应 `logs/` 目录。
 

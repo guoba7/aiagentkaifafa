@@ -37,11 +37,18 @@
     var dialog = document.createElement('dialog');
     dialog.className = 'md-dialog';
     dialog.innerHTML = '<div class="md-dialog__bar"><span class="md-dialog__title"></span>'
-      + '<button class="md-dialog__close" type="button">关闭</button></div>'
+      + '<span class="md-dialog__actions">'
+      + '<button class="md-dialog__open" type="button" title="在新标签页打开当前文件">在新标签打开</button>'
+      + '<button class="md-dialog__close" type="button">关闭</button>'
+      + '</span></div>'
       + '<div class="md-dialog__body"></div>';
     document.body.appendChild(dialog);
     try { if (window.initNotebookTheme) window.initNotebookTheme(dialog); } catch (e) {}
+    var currentUrl = null;
     dialog.querySelector('.md-dialog__close').addEventListener('click', function () { dialog.close(); });
+    dialog.querySelector('.md-dialog__open').addEventListener('click', function () {
+      if (currentUrl) window.open(currentUrl, '_blank', 'noopener');
+    });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
 
     document.addEventListener('click', async function (e) {
@@ -86,6 +93,7 @@
           el.rel = 'noopener';
         });
         dialog.querySelector('.md-dialog__title').textContent = decodeURIComponent(url.pathname.split('/').pop());
+        currentUrl = url.href;
         dialog.showModal();
       } catch (err) {
         location.href = url.href;
