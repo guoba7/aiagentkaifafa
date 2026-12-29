@@ -2,9 +2,46 @@
 
 本学习包自包含，Python 3.11；不需要模型API Key、企业账号或办公密钥。请完整解压后打开，不要在ZIP内直接运行。
 
+## 文件导航（点击打开，新页面）
+
+> 以下链接均在浏览器新页面打开，可直接阅读/运行（`README.md` 本身由站点整页预览渲染）。
+
+### 入口与教材
+
+- [**打开学习.html**](./打开学习.html) — 学生学习入口
+- [**第15课_学生教材.html**](./第15课_学生教材.html) — 48 页离线交互教材，去除讲师控制与时间标注
+- [**终端交互实操文档.md**](./终端交互实操文档.md) — 按本说明实测的终端命令、真实输出、边界验证与排障速查
+- [**第15课_常见问题与参考回答.md**](./第15课_常见问题与参考回答.md) — 常见问题与参考回答
+- [**requirements.txt**](./requirements.txt) — 直接依赖
+- [**requirements-lock.txt**](./requirements-lock.txt) — 锁定本轮验证环境完整依赖
+- [**安装环境.ps1**](./安装环境.ps1) — Windows 安装环境脚本
+- [**启动实验.ps1**](./启动实验.ps1) — Windows 启动 JupyterLab 脚本
+
+### 示例代码（examples/）
+
+- [**aggregator.py**](./examples/aggregator.py) — 真实客户端聚合器
+- [**contracts15.py**](./examples/contracts15.py) — 输入合同与校验
+- [**dataset15.py**](./examples/dataset15.py) — 固定教学样本数据
+- [**labs15.py**](./examples/labs15.py) — 实验辅助脚本
+- [**orders_server.py**](./examples/orders_server.py) — 订单 MCP 服务端
+- [**office_server.py**](./examples/office_server.py) — 办公 MCP 服务端
+
+### 四份 Notebook（notebooks/）
+
+- [**01_multi_server.ipynb**](./notebooks/01_multi_server.ipynb) — 两个 stdio 服务、发现、前缀路由与歧义零执行
+- [**02_schema_adapter.ipynb**](./notebooks/02_schema_adapter.ipynb) — 严格输入、上游校验与金额适配
+- [**03_readonly_fallback.ipynb**](./notebooks/03_readonly_fallback.ipynb) — 服务主动关闭与本地只读降级
+- [**04_http_and_policies.ipynb**](./notebooks/04_http_and_policies.ipynb) — 本机 Streamable HTTP 与请求等待超时
+
+### 验证报告（验证报告/）
+
+- [**HTML验证.json**](./验证报告/HTML验证.json) — HTML 验证结果
+- [**Notebook验证.json**](./验证报告/Notebook验证.json) — Notebook 验证结果
+- [**验证说明.md**](./验证报告/验证说明.md) — 验证环境与口径说明
+
 ## 文件入口
 
-- `打开学习.html`：学生学习入口。
+- `打开学习.html`：学生学习入口；终端实操见 [终端交互实操文档.md](./终端交互实操文档.md)。
 - `第15课_学生教材.html`：48页离线交互教材，去除讲师控制与时间标注。
 - `第15课_交互教材.html`：教师版（教师包内）。4页开场导览 + 44页90分钟主线，45分钟检查点适合休息。
 - `第15课_逐页详细讲解_20261106.html`：逐页通俗讲稿（教师包内），与课件页码一一对应。
