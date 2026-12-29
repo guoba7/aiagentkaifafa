@@ -11,9 +11,9 @@
 - [**打开学习.html**](./打开学习.html) — 学生课件入口，按顺序做四份 Notebook
 - [**第14课_学生教材.html**](./第14课_学生教材.html) — 学生版教材（44 页、90 分钟教学主线）
 - [**requirements.txt**](./requirements.txt) — 直接依赖
-- [**requirements-lock.txt**](./requirements-lock.txt) — 锁定本轮验证环境完整依赖（Windows）
-- [**安装环境.ps1**](./安装环境.ps1) — Windows 安装环境脚本
-- [**启动实验.ps1**](./启动实验.ps1) — Windows 启动 JupyterLab 脚本
+- [**requirements-lock.txt**](./requirements-lock.txt) — 锁定本轮验证环境完整依赖（Windows 实测；macOS 亦可用）
+- [**安装环境.ps1**](./安装环境.ps1) — Windows 安装环境脚本（macOS 见下方「macOS 安装与运行」）
+- [**启动实验.ps1**](./启动实验.ps1) — Windows 启动 JupyterLab 脚本（macOS 见下方「macOS 安装与运行」）
 
 ### 数据（data/）
 
@@ -49,7 +49,9 @@
 - 教师：「第14课_交互教材.html」用于投屏，「第14课_逐页详细讲解_20261102.html」用于备课或旁屏提词。（注：这两个文件在本目录当前版本中未收录，可用文件见上方「文件导航」。）
 - 44页、90分钟教学主线。第22页后休息5—10分钟，休息不计入90分钟。详细版为扩展讲法，不必逐字读完。
 
-## Windows安装与运行
+## 安装与运行（Windows / macOS）
+
+### Windows 安装与运行
 
 1. 完整解压到本地文件夹；不要从ZIP内打开Notebook，不要只复制ipynb。
 2. 安装Python 3.11，终端检查 `py -3.11 --version`。
@@ -57,7 +59,7 @@
 4. 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\启动实验.ps1`，进入JupyterLab。
 5. 选择「Python 3.11 (Lesson14 MCP)」内核，先重启内核，再运行全部单元格。
 
-手动安装（已有环境也推荐新建，避免污染其他课程）：
+Windows 手动安装（已有环境也推荐新建，避免污染其他课程）：
 
 ```powershell
 py -3.11 -m venv .venv
@@ -66,26 +68,87 @@ py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m jupyterlab notebooks
 ```
 
-macOS/Linux：用Python3.11执行 `python3.11 -m venv .venv`，解释器路径换成 `.venv/bin/python`，其余pip、ipykernel和jupyterlab命令相同。本轮实测平台为Windows/Python3.11，不宣称已实测所有系统。
+### macOS 安装与运行
+
+macOS 需要 Python 3.11（可通过 Homebrew 安装：`brew install python@3.11`，或使用系统自带的 `python3` 但需确认版本 ≥3.11）。以下命令均在**教材目录**（含 `examples/`、`data/`、`notebooks/`、`workspace/` 的目录）内执行，虚拟环境用 `.venv/bin/` 下的解释器。
+
+1. 检查 Python 版本（3.11 或更高）：
+   ```bash
+   python3.11 --version   # 若提示 command not found，改用 python3 --version 并确认 ≥3.11
+   ```
+
+2. 创建虚拟环境（首次）：
+   ```bash
+   python3.11 -m venv .venv
+   ```
+   > 若系统只有 `python3` 且版本 ≥3.11，用 `python3 -m venv .venv`。
+
+3. 安装依赖（建议用 `requirements-lock.txt` 锁定版本，保证与课件一致）：
+   ```bash
+   .venv/bin/python -m pip install -r requirements-lock.txt
+   ```
+   > 首次安装需联网；`requirements-lock.txt` 中 `pywin32`、`pywinpty` 带 `sys_platform == "win32"` 条件，macOS 会自动跳过；若个别包安装仍有平台限制，可退回 `requirements.txt`（直接依赖，官方 SDK 版本一致）。
+
+4. 注册 Jupyter 内核（一次性）：
+   ```bash
+   .venv/bin/python -m ipykernel install --user --name lesson14-mcp --display-name "Python 3.11 (Lesson14 MCP)"
+   ```
+
+5. 启动 JupyterLab（打开 `notebooks/` 下的四份 Notebook）：
+   ```bash
+   .venv/bin/python -m jupyterlab notebooks
+   ```
+   在 JupyterLab 中依次打开 `notebooks/01_discovery_and_schema.ipynb` ~ `04_http_transport.ipynb`，选择「Python 3.11 (Lesson14 MCP)」内核，先重启内核，再运行全部单元格。
+
+macOS 手动安装（推荐新建环境，避免污染其他课程）：
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m ipykernel install --user --name lesson14-mcp --display-name "Python 3.11 (Lesson14 MCP)"
+.venv/bin/python -m jupyterlab notebooks
+```
+
+> 本轮课件实测平台为 Windows/Python 3.11；macOS 步骤为通用做法（`python3.11` + `.venv/bin/` 解释器），若个别包安装有平台差异，以 `requirements.txt` 直接依赖为准。
 
 ## 不开Notebook也可以真实调用
+
+Windows（PowerShell）：
 
 ```powershell
 .venv\Scripts\python.exe examples/prepare_data.py
 .venv\Scripts\python.exe examples/client.py
 ```
 
+macOS（Terminal）：
+
+```bash
+.venv/bin/python examples/prepare_data.py
+.venv/bin/python examples/client.py
+```
+
 以上命令通过stdio自动启动子进程、握手、发现、调用和退出，不需要另开server。直接运行server后无输出，可能是在等待协议输入。
 
-如需接入自己的桌面AI宿主，先用 `.venv\Scripts\python.exe examples/make_host_config.py` 生成本机绝对路径配置mcp-config.local.json。仅适用于支持mcpServers/stdio结构的宿主，请按具体产品设置导入；不会自动修改你的宿主配置。其他宿主的字段可能不同，不应直接照搬。模型是否选对工具仍需另测。
+如需接入自己的桌面AI宿主，先运行 `examples/make_host_config.py` 生成本机绝对路径配置 `mcp-config.local.json`（Windows：`.venv\Scripts\python.exe examples/make_host_config.py`；macOS：`.venv/bin/python examples/make_host_config.py`）。仅适用于支持mcpServers/stdio结构的宿主，请按具体产品设置导入；不会自动修改你的宿主配置。其他宿主的字段可能不同，不应直接照搬。模型是否选对工具仍需另测。
 
 本地HTTP：
+
+Windows（终端1/终端2）：
 
 ```powershell
 # 终端1，保持运行；Ctrl+C退出
 .venv\Scripts\python.exe examples/server.py --transport streamable-http --port 8765
 # 终端2
 .venv\Scripts\python.exe examples/client.py --transport http --url http://127.0.0.1:8765/mcp
+```
+
+macOS（两个终端窗口）：
+
+```bash
+# 终端1，保持运行；Ctrl+C退出
+.venv/bin/python examples/server.py --transport streamable-http --port 8765
+# 终端2
+.venv/bin/python examples/client.py --transport http --url http://127.0.0.1:8765/mcp
 ```
 
 Notebook04会自动选择空闲端口并清理进程，不需要手动操作上述终端。示例HTTP客户端只连localhost，并只为本机连接禁用环境代理，不修改系统代理。
@@ -120,6 +183,8 @@ HTML里的交互是教学回放，不会启动Python；Notebook才执行真实SD
 - 端口占用：改服务器端口时同步修改客户端URL，或使用Notebook04自动端口。
 - 校验错误：limit要整数1—10；status取paid/pending/cancelled；keyword不能全空白。
 - 越界资源拒绝：预期安全结果，不应把工作根扩大到整块硬盘。
+- macOS：`command not found: python3.11` → 安装 `python@3.11`（`brew install python@3.11`）或改用 `python3 --version` 确认 ≥3.11；`.venv/bin/python` 权限 → 用 `chmod +x .venv/bin/python` 或用 `.venv/bin/python` 直接调用；若 `.venv` 未激活，用 `.venv/bin/python -m ...` 而非 `python -m ...`。
+- macOS：`pip install` 因证书/网络报错 → 用 `.venv/bin/python -m pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org -r requirements-lock.txt`，或在系统设置中允许终端访问网络。
 
 ## 部署边界
 
