@@ -54,7 +54,13 @@
 ### Windows 安装与运行
 
 1. 完整解压到本地文件夹；不要从ZIP内打开Notebook，不要只复制ipynb。
-2. 安装Python 3.11，终端检查 `py -3.11 --version`。
+2. 安装 Python 3.11，终端检查 `py -3.11 --version`。
+
+   **安装 Python 3.11（Windows）**：
+   - 官网下载 3.11.x 安装包：https://www.python.org/downloads/（安装时勾选「Add python.exe to PATH」）
+   - 或用 winget：`winget install Python.Python.3.11`
+   - 验证：打开 PowerShell 输入 `py -3.11 --version`，应输出 `Python 3.11.x`
+
 3. 在教材目录打开PowerShell，运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\安装环境.ps1`。此参数只用于本次脚本，不修改系统永久策略。首次安装需要联网。
 4. 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\启动实验.ps1`，进入JupyterLab。
 5. 选择「Python 3.11 (Lesson14 MCP)」内核，先重启内核，再运行全部单元格。
@@ -70,7 +76,22 @@ py -3.11 -m venv .venv
 
 ### macOS 安装与运行
 
-macOS 需要 Python 3.11（可通过 Homebrew 安装：`brew install python@3.11`，或使用系统自带的 `python3` 但需确认版本 ≥3.11）。以下命令均在**教材目录**（含 `examples/`、`data/`、`notebooks/`、`workspace/` 的目录）内执行，虚拟环境用 `.venv/bin/` 下的解释器。
+macOS 需要 Python 3.11（可通过 Homebrew 安装，或使用系统自带的 `python3` 但需确认版本 ≥3.11）。以下命令均在**教材目录**（含 `examples/`、`data/`、`notebooks/`、`workspace/` 的目录）内执行，虚拟环境用 `.venv/bin/` 下的解释器。
+
+**安装 Python 3.11（macOS，Homebrew）：**
+
+```bash
+# 1) 安装 Homebrew（若未安装）：https://brew.sh 或
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 2) 安装 Python 3.11
+brew install python@3.11
+
+# 3) 验证（若命令是 python3.11）
+python3.11 --version   # 应输出 Python 3.11.x
+# 若提示 command not found，把 Homebrew 的 bin 加入 PATH 后重试：
+#   echo 'export PATH="/opt/homebrew/opt/python@3.11/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+```
 
 1. 检查 Python 版本（3.11 或更高）：
    ```bash
