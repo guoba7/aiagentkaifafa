@@ -1,0 +1,38 @@
+;; macOS Seatbelt profile —— 沙箱授权声明（deny-by-default）
+;;
+;; 加载方式（需正确签名或 root）：
+;;   sandbox-exec -p "$(cat default.sb)" /path/to/program
+;;
+;; 语义：默认拒绝一切，再逐条 allow。等同于系统层的「白名单」。
+
+(version 1)
+
+;; 默认拒绝所有未显式允许的操作
+(deny default)
+
+;; 允许进程自身的基本运行
+(allow process*)
+
+;; 允许信号量/事件等基础 IPC（进程自身）
+(allow ipc-posix-sem)
+
+;; 文件系统：只允许读系统动态库与运行时，禁止写系统目录
+(allow file-read*
+  (literal "/usr/lib")
+  (literal "/usr/libexec")
+  (literal "/usr/share")
+  (literal "/System")
+  (literal "/dev/urandom"))
+
+;; 允许写一个受控的临时目录（仅此一处可写）
+(allow file-write* (subpath "/tmp/sandbox"))
+
+;; 网络：默认全拒（deny default 已覆盖），此处显式声明拒绝所有出站
+;; 若需放行，请显式 allow 具体 host:port，切勿使用 (allow network*)
+(deny network*)
+(deny network-outbound*)
+(deny network-inbound*)
+
+;; 禁止提权与修改属主
+(deny file-chroot)
+(deny process-fork)   ;; 演示用：如需多进程请按需放开

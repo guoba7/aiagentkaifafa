@@ -1,0 +1,44 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "defaultErrnoRet": 1,
+  "archMap": [
+    {
+      "architecture": "SCMP_ARCH_X86_64",
+      "subArchitectures": ["SCMP_ARCH_X86", "SCMP_ARCH_X32"]
+    },
+    {
+      "architecture": "SCMP_ARCH_AARCH64",
+      "subArchitectures": ["SCMP_ARCH_ARM"]
+    }
+  ],
+  "syscalls": [
+    {
+      "names": [
+        "read", "write", "close", "fstat", "lseek", "mmap", "mprotect",
+        "munmap", "brk", "rt_sigaction", "rt_sigprocmask", "rt_sigreturn",
+        "ioctl", "pread64", "pwrite64", "readv", "writev", "access",
+        "pipe", "select", "sched_yield", "mremap", "msync", "mincore",
+        "madvise", "shmget", "shmat", "shmctl", "dup", "dup2", "pause",
+        "nanosleep", "getitimer", "alarm", "setitimer", "getpid",
+        "sendfile", "socket", "connect", "accept", "sendto", "recvfrom",
+        "sendmsg", "recvmsg", "shutdown", "bind", "listen", "getsockname",
+        "getpeername", "socketpair", "setsockopt", "getsockopt", "clone",
+        "fork", "vfork", "execve", "exit", "wait4", "kill", "uname",
+        "fcntl", "flock", "fsync", "fdatasync", "truncate", "ftruncate",
+        "getdents", "getcwd", "chdir", "fchdir", "rename", "mkdir",
+        "rmdir", "creat", "link", "unlink", "symlink", "readlink",
+        "chmod", "fchmod", "chown", "fchown", "lchown", "umask",
+        "gettimeofday", "getrlimit", "getrusage", "sysinfo", "times"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    },
+    {
+      "names": [
+        "ptrace", "mount", "umount2", "reboot", "swapon", "swapoff",
+        "kexec_load", "init_module", "finit_module", "delete_module",
+        "bpf", "perf_event_open", "keyctl", "add_key", "request_key"
+      ],
+      "action": "SCMP_ACT_ERRNO"
+    }
+  ]
+}
