@@ -1,10 +1,38 @@
 # 第13课：人机确认、最小权限与审计
 
-先打开“第13课_交互教材.html”；学生使用“第13课_学生教材.html”。两者均为44页、单文件离线教材，支持翻页、连续阅读、深浅主题、减少动效、案例弹窗和实验回放。课堂主线90分钟，上下各45分钟；讨论和练习已包含，段间休息另计。
+先打开 [**第13课_交互教材.html**](./第13课_交互教材.html)；学生使用 [**第13课_学生教材.html**](./第13课_学生教材.html)。两者均为44页、单文件离线教材，支持翻页、连续阅读、深浅主题、减少动效、案例弹窗和实验回放。课堂主线90分钟，上下各45分钟；讨论和练习已包含，段间休息另计。
 
 配套重制版视频分上下两段，分别为24分39.1秒、25分05.4秒。视频覆盖44镜、308段讲解，练习处可暂停思考并运行Notebook。课堂90分钟包含讨论与动手练习，视频播放时长与课堂总时长分别计算。
 
-解压完整视频资料包后，打开根目录的“第13课_自学入口.html”播放视频、查看字幕与章节；完整讲解稿见根目录“第13课_重制版完整讲稿.md”。只解压配套学习资料时，本目录的教材与Notebook仍可单独使用。
+解压完整视频资料包后，打开根目录的 [**第13课_自学入口.html**](./第13课_自学入口.html) 播放视频、查看字幕与章节；完整讲解稿见根目录“第13课_重制版完整讲稿.md”（在完整视频资料包中，当前学习包未收录）。当前目录的自学入口页可直接跳转上下段视频，但其字幕 `.srt` 与章节 `.md` 链接需解压完整视频资料包后才会生效；只解压配套学习资料时，本目录的教材、Notebook 与示例代码仍可单独使用。
+
+## 文件导航（点击打开，新页面）
+
+### 入口与教材
+
+- [**第13课_交互教材.html**](./第13课_交互教材.html) — 课堂投屏 / 讲师交互教材（44 页）
+- [**第13课_学生教材.html**](./第13课_学生教材.html) — 学生版离线教材（44 页）
+- [**第13课_自学入口.html**](./第13课_自学入口.html) — 视频上下段、字幕与章节入口
+
+### 示例代码
+
+- [**approval_runtime.py**](./examples/approval_runtime.py) — 审批、最小权限、幂等领取与审计的本地教学运行时
+- [**test_approval_runtime.py**](./examples/test_approval_runtime.py) — 运行时单元测试
+
+### 四份 Notebook
+
+- [**01_policy_and_confirmation.ipynb**](./notebooks/01_policy_and_confirmation.ipynb) — 策略与确认卡
+- [**02_snapshot_and_expiry.ipynb**](./notebooks/02_snapshot_and_expiry.ipynb) — 快照与过期
+- [**03_idempotency_and_unknown.ipynb**](./notebooks/03_idempotency_and_unknown.ipynb) — 幂等与 UNKNOWN
+- [**04_audit_and_regression.ipynb**](./notebooks/04_audit_and_regression.ipynb) — 审计与回归
+
+### 教学数据与校验记录
+
+- [**第13课_课件内容源.json**](./data/第13课_课件内容源.json)
+- [**文件校验清单.json**](./data/文件校验清单.json)
+- [**交付与检查记录.json**](./data/交付与检查记录.json)
+- [**课表衔接与覆盖.json**](./data/课表衔接与覆盖.json)
+- [**交互实验实际结果.json**](./data/交互实验实际结果.json)
 
 ## 与前后课衔接
 
@@ -14,10 +42,15 @@
 
 四份Notebook均自含公共代码，可以单本拷走；用Python 3.11内核按顺序运行，只依赖标准库。公共代码可折叠，不用课堂逐行背诵。
 
-脚本运行：
-```
+脚本运行（Windows 与 macOS/Linux 任选对应写法，仅需 Python 3.11 标准库）：
+```bash
+# Windows
 py -3.11 examples/approval_runtime.py
 py -3.11 -m unittest discover -s examples -p "test*.py" -v
+
+# macOS / Linux（本机已安装 Python 3.11 时）
+python3.11 examples/approval_runtime.py
+python3.11 -m unittest discover -s examples -p "test*.py" -v
 ```
 
 ## 本地代码演示的保证范围
