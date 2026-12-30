@@ -1,0 +1,55 @@
+已完成 `skills-box` 项目骨架与实验框架，全部文件都建在当前实操目录内；未改动上级目录或课件文件，也未提交到 git。
+
+## 验收结果
+
+```text
+$ python3 -m labs.common.harness ; echo "EXIT=$?"
+结果：0/0 通过
+EXIT=0
+```
+
+框架自测同样通过：
+
+```text
+$ python3 -m unittest discover -s tests -v
+Ran 16 tests in 0.011s
+OK
+```
+
+此外，我在 `labs/system/` 临时加入一个实验模块做快速验证：表格能按中文显示宽度对齐，失败数正确作为退出码，能显示 PASS/FAIL 结论；验证后已删除该临时模块。
+
+## 新建文件清单（共 17 个）
+
+**文档**
+- `README.md`
+- `docs/__init__.py`
+- `docs/00-overview.md`
+
+**公共框架**
+- `labs/__init__.py`
+- `labs/common/__init__.py`
+- `labs/common/result.py`
+- `labs/common/harness.py`
+
+**7 个安全域包**
+- `labs/system/__init__.py`
+- `labs/network/__init__.py`
+- `labs/application/__init__.py`
+- `labs/identity/__init__.py`
+- `labs/data/__init__.py`
+- `labs/monitoring/__init__.py`
+- `labs/supply_chain/__init__.py`
+
+**运行时与测试**
+- `runtime/__init__.py`
+- `tests/__init__.py`
+- `tests/test_harness.py`
+
+## harness 的 PASS 判定规则
+
+- 只有同时提供可调用的 `vulnerable()` 与 `defended()` 的模块才会被执行和统计；缺少钩子的模块会在 stderr 提示并跳过。
+- `vulnerable().ok == True` 表示漏洞复现成功；`defended().ok == True` 表示防御生效。
+- 唯一 PASS 条件为 `vuln.ok and defd.ok`：攻击能在脆弱实现上复现，且同一攻击在加固实现上被拦截。
+- 任一钩子抛出异常或返回非 `Result` 对象时，按 `Result(False, ...)` 处理并判为 FAIL；模块导入失败也会记录为一条失败实验，避免坏模块被静默忽略。
+- 汇总输出 `结果：X/Y 通过`，其中 `Y` 是参与统计的实验数、`X` 是通过数；进程退出码为 `Y - X`，全部通过或没有实验时为 `0`。
+- `Result.detail` 仅作为表格中的证据展示，不参与 PASS 判定。

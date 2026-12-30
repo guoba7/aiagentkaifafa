@@ -1,0 +1,36 @@
+# skills-box 教学素材：PF SSRF 内网目标出站阻断规则
+# 与 runtime/network/ssrf_guard.py 构成纵深防御：
+#   - 应用层 ssrf_guard 在发起请求前拒绝回环/私网/链路本地/metadata 目标；
+#   - 网络层 PF 规则在主机出口处再次阻断指向内网与元数据网段的流量，
+#     即使应用层校验被绕过或存在疏漏，也能降低横向移动与元数据泄漏风险。
+# 本文件仅作语法参考与教学素材，不被任何 Python 模块加载。
+#
+# 仅做语法校验（-n 只解析规则、不加载到内核，不修改系统防火墙）：
+#   pfctl -n -f runtime/network/pf/ssrf_block.rules
+#
+# 警告：执行 `pfctl -f runtime/network/pf/ssrf_block.rules` 会加载规则并修改
+#       系统防火墙；严禁在课堂自动化或本项目脚本中执行加载，也不要执行
+#       `pfctl -e`。应用到真实主机前需结合本机 lo0/内网访问需求人工审查。
+
+# 默认拒绝出站，再由上层按业务需要显式放行
+block drop out all
+
+# 放行必要的本地回环流量（如规则部署在本机，可按实际需求调整/移除）
+pass quick on lo0 all
+
+# 阻断 RFC1918 私网目标：10/8、172.16/12、192.168/16
+block drop out quick inet from any to 10.0.0.0/8
+block drop out quick inet from any to 172.16.0.0/12
+block drop out quick inet from any to 192.168.0.0/16
+
+# 阻断回环目标 127/8（防止 SSRF 访问本机管理端口）
+block drop out quick inet from any to 127.0.0.0/8
+
+# 阻断链路本地与云元数据：169.254/16 覆盖 169.254.169.254
+block drop out quick inet from any to 169.254.0.0/16
+# 显式写出云元数据地址，便于课堂对照 ssrf_guard.CLOUD_METADATA_IPS
+block drop out quick inet from any to 169.254.169.254
+
+# 阻断 IPv6 唯一本地地址 fc00::/7 与链路本地 fe80::/10
+block drop out quick inet6 from any to fc00::/7
+block drop out quick inet6 from any to fe80::/10

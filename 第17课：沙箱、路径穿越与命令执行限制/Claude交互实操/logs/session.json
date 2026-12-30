@@ -1,0 +1,47 @@
+{
+  "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+  "turns": [
+    {
+      "turn": 1,
+      "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+      "elapsed_s": 193.1,
+      "rc": 0,
+      "result_len": 1295
+    },
+    {
+      "turn": 2,
+      "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+      "elapsed_s": 272.3,
+      "rc": 0,
+      "result_len": 1643
+    },
+    {
+      "turn": 3,
+      "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+      "elapsed_s": 365.0,
+      "rc": 0,
+      "result_len": 2310
+    },
+    {
+      "turn": 4,
+      "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+      "elapsed_s": 333.6,
+      "rc": 0,
+      "result_len": 2729
+    },
+    {
+      "turn": 5,
+      "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+      "elapsed_s": 64.8,
+      "rc": 0,
+      "result_len": 1296
+    },
+    {
+      "turn": 6,
+      "session_id": "5d9a64d2-b89c-43e3-8ba5-c7492b0dadb5",
+      "elapsed_s": 272.3,
+      "rc": 0,
+      "result_len": 1695
+    }
+  ]
+}

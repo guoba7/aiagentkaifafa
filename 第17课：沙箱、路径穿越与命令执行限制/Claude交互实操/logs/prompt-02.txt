@@ -1,0 +1,22 @@
+继续同一会话，进入第 2 轮：实现「系统安全 + 应用安全」两层的核心防护原语与 7 个实验室。
+
+【隔离约束】仍只在当前目录 Claude交互实操/skills-box/ 内操作，禁止改动上级目录任何文件；纯标准库、仅本地回环。
+
+【本轮产出：runtime 防护】
+1. runtime/system/fs_guard.py：提供 normalize(path)、resolve_against_root(path, root) 与 safe_read(path, root)。用 os.path.realpath + os.path.commonpath 确保解析后路径位于 root 内，拒绝 ../ 穿越、绝对路径逃逸与软链指向根外；返回规范化路径或 None/抛出异常需与 lab 一致并有清晰注释。
+2. runtime/system/caps_guard.py：定义最小权限能力集合（如 read_fs、exec、net_bind、chown 等）与 least_privilege(subject, action) 判定；默认拒绝、显式白名单授权，用于演示拒绝 sudo/提权。
+3. runtime/application/input_guard.py：提供 detect_shell_injection(text) 与 is_safe_command(cmd, allowlist)；识别 ; | & ` $() > < \n 等 shell 元字符与危险命令（sudo、rm -rf、dd、chmod、chown 等），白名单命令严格匹配。
+
+【本轮产出：labs（每个模块导出 NAME、DESCRIPTION、vulnerable() -> Result、defended() -> Result）】
+- labs/system/path_traversal.py：vulnerable 直接拼接路径读取 root 外文件（攻击成功）；defended 经 fs_guard 拒绝同一 Payload（如 ../../../etc/passwd、URL 编码、绝对路径）。
+- labs/system/symlink.py：root 内软链指向 root 外文件；vulnerable 跟随成功，defended 用 realpath 拦截。
+- labs/system/privilege_escalation.py：vulnerable 允许 sudo/提权，defended 由 caps_guard 默认拒绝。
+- labs/application/command_injection.py：vulnerable 用 shell=True 执行含 ; 的参数；defended 由 input_guard 拦截并改用 shell=False。
+- labs/application/rce.py：vulnerable 执行任意命令；defended 仅允许白名单命令。
+- labs/application/sql_injection.py：vulnerable 字符串拼接 SQL 造成条件绕过；defended 使用参数化查询。
+- labs/application/upload.py：vulnerable 按原始文件名写入；defended 限制扩展名与规范化目标路径。
+
+【验收】
+完成后自己运行：python3 -m labs.common.harness ; echo "EXIT=$?"
+预期：7/7 通过（每项漏洞复现=是、防御生效=是），EXIT=0。若不通过请自行修复后复跑。
+最后列出本轮新建文件与实测结果行。

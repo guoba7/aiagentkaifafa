@@ -1,0 +1,66 @@
+第 3 轮已完成：网络层与数据层的防护原语和 5 个新实验均已实现，全部验收通过。
+
+## 实测结果
+
+```text
+path_traversal        PASS
+privilege_escalation  PASS
+symlink               PASS
+ssrf                  PASS
+dns_rebinding         PASS
+egress                PASS
+command_injection     PASS
+rce                   PASS
+sql_injection         PASS
+upload                PASS
+log_masking           PASS
+sensitive_leak        PASS
+
+结果：12/12 通过
+EXIT=0
+```
+
+全部单元测试也已通过：
+
+```text
+$ python3 -m unittest discover -s tests -v
+Ran 70 tests in 3.081s
+OK
+```
+
+## 本轮新建文件（14 个）
+
+**runtime 防护原语**
+- `runtime/network/__init__.py`
+- `runtime/network/ssrf_guard.py`
+- `runtime/network/proxy_guard.py`
+- `runtime/network/dns_policy.py`
+- `runtime/data/__init__.py`
+- `runtime/data/secret_guard.py`
+- `runtime/data/masker.py`
+- `runtime/data/crypto_helper.py`
+
+**labs 实验模块**
+- `labs/network/ssrf.py`
+- `labs/network/dns_rebinding.py`
+- `labs/network/egress.py`
+- `labs/data/sensitive_leak.py`
+- `labs/data/log_masking.py`
+
+**测试**
+- `tests/test_network_data_guards.py`
+
+**同步更新的既有文档**
+- `README.md`：目录结构、12 个实验清单与当前验收输出说明
+- `docs/00-overview.md`：更新当前已实现安全域及 12/12 状态说明
+- `runtime/__init__.py`：补充 network/data 原语包说明
+
+## 实现要点
+
+- `ssrf_guard`：`is_safe_ip` / `is_safe_host` / `is_safe_url` 拒绝回环、私网、链路本地、`169.254.169.254`、IPv4-mapped IPv6、`localhost` 与解析失败目标；仅允许 `http/https` 和常规端口（80、443、8000、8080、8443）；支持注入本地 `resolver`，任一解析结果不安全即整体拒绝。
+- `proxy_guard`：`GuardHandler` 对 `CONNECT`、绝对形式请求目标及源站形式（结合 `Host`）统一调用 `ssrf_guard.is_safe_url`，拒绝返回 `403`；放行时明确返回 `501` + `X-Proxy-Guard: allow-validation-only`，不向上游转发；`create_proxy_server()` 默认绑定 `127.0.0.1:0` 随机端口，并拒绝非回环绑定。
+- `dns_policy`：`resolve_pinned(host, resolver=None)` 一次解析、逐地址公网校验并生成不可变 `PinnedTarget`；默认不传 `resolver` 时不发起任何真实 DNS 查询；`verify_pinned_address` 核对实际连接地址是否为已固定公网 IP，阻断 DNS rebinding。
+- `secret_guard`：文件名黑名单覆盖 `.env*`、`id_rsa`、`id_ed25519`、`*.pem`、`*.key`、`.aws/credentials` 等；`shannon_entropy` 计算香农熵；`scan_secret_content` 返回 `private_key`、`aws_access_key`、`high_entropy` 规则标签。
+- `masker`：`mask_secret` 将私钥块、AKIA 密钥、高熵令牌整段替换为 `[REDACTED]`，并对 `password=`、`token=`、JSON 敏感字段及 `Authorization: Bearer ...` 做键值脱敏，保留字段名。
+- `crypto_helper`：PBKDF2-HMAC-SHA256 随机盐口令哈希、`verify_password` 重派生校验与 `hmac.compare_digest` 常量时间比较，并在文档中明确为教学示例、非生产 KMS。
+- 所有 DNS/外联/SSRF 实验均为本地策略模拟，不发起外网请求；密钥、口令、令牌全部为合成假数据，临时夹具仅创建于 `runtime/` 并在结束时清理。

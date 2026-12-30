@@ -8,6 +8,7 @@
 - **课件与课件源**：[飞书学习资料库](https://my.feishu.cn/docx/Q26rdFQ9Jo7SXRxgvAdcUCg7nJd)（在对应节次查看课件）
 - **终端交互实操文档**：[终端交互实操文档.md](./终端交互实操文档.md) — 课件第18—21页的实操步骤、课后作业、真实终端命令与输出、排障速查
 - **实操代码**：[`lesson17_practice.py`](./lesson17_practice.py)（实操驱动）与 [`skills-box/`](./skills-box/README.md)（7 大安全域、16 个实验室、28 个单元测试）
+- **Claude 交互实操**：[第17课Claude交互执行流程文档.md](./Claude交互实操/第17课Claude交互执行流程文档.md) — 用 Claude Code 分 6 轮从零生成独立 `skills-box`（含与课件 70 个文件对齐补齐）的完整交互过程；[6轮Claude交互提示词与输出原文.md](./Claude交互实操/6轮Claude交互提示词与输出原文.md) 提供逐字提示词与输出
 
 ## 实操内容概览
 
@@ -22,6 +23,8 @@
 
 基线：`python3 -m labs.common.harness` 16/16 实验室通过；`python3 -m unittest discover -s tests -v` 28 个 guard 单元测试通过。完整命令、逐条输出、结论解读与修复建议见 [终端交互实操文档.md](./终端交互实操文档.md)。
 
+另有一套隔离的 **Claude 生成版**：在 [`Claude交互实操/skills-box/`](./Claude交互实操/skills-box/README.md) 内由 Claude Code 同一会话 6 轮从零生成 75 个项目文件（7 大安全域、16 个实验室、141 个单元测试，课件原有 70 个文件 100% 覆盖并多 5 个增量测试/包文件），独立复跑 16/16、141 tests OK、`SECCOMP_JSON_OK`，课件原有 `skills-box/` 零改动。前 5 轮与课件的文件差异来自提示词范围（未要求分域文档与系统级规则素材），已由第 6 轮补齐。完整交互见 [第17课Claude交互执行流程文档.md](./Claude交互实操/第17课Claude交互执行流程文档.md)。
+
 ## 文件导航（点击打开，新页面）
 
 ### 入口与课件
@@ -29,6 +32,9 @@
 - [**第17课 沙箱路径穿越与命令执行限制.pdf**](./第17课%20沙箱路径穿越与命令执行限制.pdf) — 22 页课件 PDF
 - [**终端交互实操文档.md**](./终端交互实操文档.md) — 第18—21页实操与课后作业的终端命令、真实输出与排障速查
 - [**lesson17_practice.py**](./lesson17_practice.py) — 本地回环靶机与实操驱动脚本
+- [**第17课Claude交互执行流程文档.md**](./Claude交互实操/第17课Claude交互执行流程文档.md) — 用 Claude 生成 skills-box 的 6 轮会话流程、差异补齐与验收
+- [**6轮Claude交互提示词与输出原文.md**](./Claude交互实操/6轮Claude交互提示词与输出原文.md) — 逐字提示词与 Claude 输出原文
+- [**Claude 生成版 skills-box/README.md**](./Claude交互实操/skills-box/README.md) — 生成版产物说明与复现记录
 
 ### `skills-box/` — 课件代码（标准库实现，无第三方依赖）
 

@@ -1,0 +1,66 @@
+第 4 轮已完成：身份与访问控制、运行时与监控、供应链 3 个安全域的防护原语与 4 个实验均已实现。全部 7 个安全域现已齐备，共 16 个实验模块。
+
+## 实测结果
+
+```text
+system:         path_traversal / privilege_escalation / symlink          PASS
+network:        ssrf / dns_rebinding / egress                            PASS
+application:    command_injection / rce / sql_injection / upload         PASS
+identity:       auth_bypass / idor                                        PASS
+data:           sensitive_leak / log_masking                              PASS
+monitoring:     audit_detection                                           PASS
+supply_chain:   dep_audit                                                 PASS
+
+结果：16/16 通过
+EXIT=0
+LAB_COUNT=16
+```
+
+完整测试套件也已通过：
+
+```text
+$ python3 -m unittest discover -s tests -v
+Ran 99 tests in 3.539s
+OK
+```
+
+## 本轮新建文件（16 个）
+
+**runtime 防护原语**
+- `runtime/identity/__init__.py`
+- `runtime/identity/auth_guard.py`
+- `runtime/identity/acl_guard.py`
+- `runtime/identity/session_guard.py`
+- `runtime/monitoring/__init__.py`
+- `runtime/monitoring/audit_logger.py`
+- `runtime/monitoring/anomaly_detector.py`
+- `runtime/supply_chain/__init__.py`
+- `runtime/supply_chain/dep_audit.py`
+- `runtime/supply_chain/signature_check.py`
+- `runtime/system/sandbox_runner.py`
+
+**labs 实验模块**
+- `labs/identity/auth_bypass.py`
+- `labs/identity/idor.py`
+- `labs/monitoring/audit_detection.py`
+- `labs/supply_chain/dep_audit.py`
+
+**测试**
+- `tests/test_identity_monitoring_supply.py`
+
+**同步更新的既有文档**
+- `README.md`：补齐全部 7 个安全域的目录树、16 个实验清单与 16/16 验收输出说明
+- `docs/00-overview.md`：更新为 7 个安全域全部完成、当前 16/16 状态
+- `runtime/__init__.py`：补充 identity、monitoring、supply_chain 及 `sandbox_runner` 说明
+
+## 实现要点
+
+- `auth_guard`：`require_auth(session, permission, now=None)` 在服务端默认拒绝，统一校验令牌格式与吊销状态、会话时间窗口、主体、权限白名单和显式未认证标记；`issue_session` 生成 `sess_` 随机令牌；`validate_token` 支持联合校验会话有效期。
+- `session_guard`：基于 Unix 时间戳校验 `issued_at <= now < expires_at`，提供 `is_expired`、`session_expired`、`is_session_valid`、`remaining_ttl`，非法时间戳按无效或过期处理。
+- `acl_guard`：`can_access(subject, resource, owner)` 默认拒绝，只允许本人或同租户访问；跨租户、空租户、缺失字段、资源归属字段与 owner 不一致的情况均拒绝。
+- `audit_logger`：记录包含 `timestamp / subject / action / result` 的结构化事件，支持内存列表和可选 JSONL 本地文件追加，提供 `by_subject` 检索和 `count` 统计。
+- `anomaly_detector`：按时间戳闭区间滑动窗口统计同一主体的失败次数，达到阈值返回告警；支持直接消费审计事件 `observe(event)`。
+- `dep_audit`：解析 requirements 文本（注释、extras、环境标记、范围约束等），用内置离线规则表审计 `requests < 2.20.0`、`pyyaml < 5.4`、`jinja2 < 2.10.1`、`urllib3 < 1.26.5`，不联网、不调用 pip。
+- `signature_check`：基于 `hashlib` 与 `hmac.compare_digest` 的 SHA-256/384/512 摘要计算与校验；明确标注仅完整性校验、非完整签名验证。
+- `sandbox_runner`：只生成 SBPL 风格 profile 文本、`sandbox-exec` 命令数组、`pfctl -nf` 语法校验命令与示意性 seccomp JSON；不导入 `subprocess`、不执行命令、不加载任何系统级隔离。
+- 所有用户记录、凭据、日志、依赖清单和攻击样本均为合成假数据；实验仅在本地内存或 `runtime/` 临时目录运行，不访问外网或真实内网目标。

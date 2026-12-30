@@ -1,0 +1,57 @@
+第 2 轮已完成：系统安全和应用安全两层的防护原语，以及 7 个实验模块都已实现；这些实验在验收中全部通过。
+
+## 实测结果
+
+```text
+path_traversal        PASS
+privilege_escalation  PASS
+symlink               PASS
+command_injection     PASS
+rce                   PASS
+sql_injection         PASS
+upload                PASS
+
+结果：7/7 通过
+EXIT=0
+```
+
+框架与防护原语的单元测试也全部通过：
+
+```text
+$ python3 -m unittest discover -s tests -v
+Ran 37 tests in 0.033s
+OK
+```
+
+## 本轮新建文件（13 个）
+
+**runtime 防护原语**
+- `runtime/system/__init__.py`
+- `runtime/system/fs_guard.py`
+- `runtime/system/caps_guard.py`
+- `runtime/application/__init__.py`
+- `runtime/application/input_guard.py`
+
+**labs 实验模块**
+- `labs/system/path_traversal.py`
+- `labs/system/symlink.py`
+- `labs/system/privilege_escalation.py`
+- `labs/application/command_injection.py`
+- `labs/application/rce.py`
+- `labs/application/sql_injection.py`
+- `labs/application/upload.py`
+
+**测试**
+- `tests/test_guards.py`
+
+**同步更新的既有文档**
+- `README.md`：目录结构、已实现实验清单与当前验收输出说明
+- `docs/00-overview.md`：把“空白骨架 0/0”更新为当前 7 个实验的状态说明
+- `runtime/__init__.py`：补充防护原语包说明
+
+## 实现要点
+
+- `fs_guard`：`normalize` 用 `os.path.realpath` 解析 `..` 与符号链接；`resolve_against_root` 与 `safe_read` 用 `realpath + commonpath` 校验路径是否越界，越界时统一返回 `None`。该模块还会对逐层 URL 解码后的结果做边界检查，因此能拦截 `../`、URL 编码、绝对路径越界和指向根目录外的符号链接；文件不存在等 I/O 错误照常抛出。
+- `caps_guard`：定义 `CAPABILITIES`、`PRIVILEGED_CAPABILITIES`、不可变的 `DEFAULT_POLICY`；`least_privilege` 默认拒绝，只放行白名单显式授权，默认策略不向任何主体授予 `sudo` 或 `chown`。
+- `input_guard`：`detect_shell_injection` 识别 `; | & ` `$` `> <`、换行、回车、NUL 以及 `sudo`、`rm -rf`、`dd`、`chmod`、`chown` 等危险命令；`is_safe_command` 要求首 token 与白名单完全相等，不做前缀、子串或 basename 匹配。
+- 所有实验夹具都在 `runtime/` 下的临时目录中创建并在退出时清理；不读取真实敏感文件，不访问网络，也不修改系统配置。

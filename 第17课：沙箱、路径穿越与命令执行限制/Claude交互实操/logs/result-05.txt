@@ -1,0 +1,31 @@
+第 5 轮已完成：`tests/test_guards.py` 中的 guard 单元测试已补齐，回归测试全部通过，README 的复现记录也已追加。
+
+## 交付总结
+
+- **总文件数**：60 个项目文件（不含 `__pycache__` 等运行时缓存）
+- **安全域与实验室**：7 个安全域已全部齐备，共 16 个实验室
+  - `system` 3 个、`network` 3 个、`application` 4 个、`identity` 2 个、`data` 2 个、`monitoring` 1 个、`supply_chain` 1 个
+- **harness 实测**：
+  ```text
+  结果：16/16 通过
+  HARNESS_EXIT=0
+  ```
+- **unittest 实测**：
+  ```text
+  Ran 119 tests
+  OK
+  ```
+  其中 `tests/test_guards.py` 有 41 个独立测试用例，覆盖 `fs_guard`、`caps_guard`、`input_guard`、`ssrf_guard`、`secret_guard`、`masker`、`acl_guard`、`dep_audit`，超过“不少于 20 个”的目标。
+
+## 本轮修改文件（3 个，无新建源码文件）
+
+- `tests/test_guards.py`：在原有的系统层、应用层 guard 测试基础上，补充 `ssrf_guard`、`secret_guard`、`masker`、`acl_guard`、`dep_audit` 的测试；测试用例从 21 个增加到 41 个
+- `tests/__init__.py`：更新测试包说明
+- `README.md`：末尾追加「## 复现记录」，写明本目录由 Claude Code 分 5 轮交互生成、环境为 Python 3.13.12（兼容 3.9+）纯标准库、两条验收命令和实测通过数
+
+## 明确未覆盖范围
+
+- **系统级隔离的真实加载与执行**：未真正执行或加载 `sandbox-exec`、`pfctl` 规则、`seccomp` profile 或内核隔离配置；`sandbox_runner` 仅生成文本和命令数组。
+- **真实外网与真实 DNS rebinding**：未发起真实外网 HTTP 请求、真实 DNS 查询或实际 DNS rebinding 攻击；`ssrf_guard` 使用 IP 字面量或本地注入的 `resolver`，`proxy_guard` 只做校验，不转发请求。
+- **生产级密钥管理与检测能力**：`crypto_helper` 是教学示例，并非生产 KMS 或 HSM；`secret_guard` 的熵阈值与规则存在误报、漏报可能，未接入真实密钥库、完整规则库或实时漏洞情报。
+- 其他：`dep_audit` 仅使用离线教学规则表，不是实时漏洞数据库；所有实验数据均为合成假数据，不涉及真实用户、真实凭据或生产系统。

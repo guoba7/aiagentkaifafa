@@ -1,0 +1,23 @@
+继续同一会话，进入第 3 轮：实现「网络安全 + 数据安全」防护原语与 5 个实验室。
+
+【隔离约束】仍只在当前目录 Claude交互实操/skills-box/ 内操作，禁止改动上级目录任何文件；纯标准库、仅本地回环、密钥样本使用合成假数据。
+
+【本轮产出：runtime 防护】
+1. runtime/network/ssrf_guard.py：提供 is_safe_url(url) 与 is_safe_host(host)；解析主机并拒绝回环（127.0.0.0/8、::1）、私网（10/8、172.16/12、192.168/16）、链路本地与云元数据（169.254.169.254）、localhost；仅允许 http/https 与常规端口。
+2. runtime/network/proxy_guard.py：基于 http.server.BaseHTTPRequestHandler 的拦截代理处理器 GuardHandler，对 CONNECT 与请求目标调用 ssrf_guard.is_safe_url，拒绝时返回 403，放行时可按最小转发实现或明确标注仅校验不转发；提供可绑定随机端口的实例化方式，避免硬编码 8080。
+3. runtime/network/dns_policy.py：提供 resolve_pinned(host) 思路与禁止 DNS rebinding 的策略函数（可只做策略说明与基础校验，不发起真实外网请求）。
+4. runtime/data/secret_guard.py：提供 is_secret_filename(name)（黑名单 .env、id_rsa、id_ed25519、*.pem、*.key、.aws/credentials 等）、shannon_entropy(s) 与 scan_secret_content(text)（识别 BEGIN PRIVATE KEY / OPENSSH PRIVATE KEY、AKIA 类密钥前缀、高熵字符串），返回命中的规则标签列表。
+5. runtime/data/masker.py：提供 mask_secret(text) 将命中片段替换为 [REDACTED]。
+6. runtime/data/crypto_helper.py：提供基于标准库 hashlib/hmac 的口令哈希与常量时间比较示例（教学用途，注明非生产 KMS）。
+
+【本轮产出：labs（接口同前）】
+- labs/network/ssrf.py：vulnerable 允许请求 127.0.0.1 与 169.254.169.254；defended 由 ssrf_guard 拒绝。
+- labs/network/dns_rebinding.py：vulnerable 仅校验域名字符串；defended 校验解析 IP 并固定已校验地址（用本地模拟解析，不发外网请求）。
+- labs/network/egress.py：vulnerable 允许未授权外联；defended 按白名单目标阻断私网与未授权域名。
+- labs/data/sensitive_leak.py：vulnerable 读取密钥文件/返回合成假私钥内容；defended 结合文件名黑名单与 secret_guard 内容扫描，输出 [REDACTED]。
+- labs/data/log_masking.py：vulnerable 明文记录口令/令牌；defended 用 masker 脱敏后再落地。
+
+【验收】
+完成后自己运行：python3 -m labs.common.harness ; echo "EXIT=$?"
+预期：12/12 通过，EXIT=0。若不通过请自行修复后复跑。
+最后列出本轮新建文件与实测结果行。

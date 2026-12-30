@@ -1,0 +1,62 @@
+;; skills-box 教学素材：macOS Seatbelt (SBPL) 最小权限 profile
+;; 仅作语法参考与教学素材；本项目的任何 Python 模块都不会主动加载 sandbox-exec。
+;;
+;; 用法（仅说明，不在课堂自动化中执行）：
+;;   sandbox-exec -p "$(cat runtime/system/seatbelt/default.sb)" /bin/echo hello
+;; 或人工审查后以文件方式传入：sandbox-exec -f runtime/system/seatbelt/default.sb /bin/echo hello
+;; 注意：sandbox-exec 已在较新 macOS 标记为废弃；实际启用前必须人工确认环境与影响。
+;;
+;; 策略要点：
+;;   1. (deny default) 默认拒绝一切未显式允许的操作；
+;;   2. 允许基础进程能力与少量 IPC，只读系统库/系统资源；
+;;   3. 唯一可写目录为 /tmp/sandbox；
+;;   4. 显式 (deny network*) 禁止全部网络访问；
+;;   5. 显式拒绝 sudo/su/doas、系统目录写入与内核参数写入等提权类操作。
+
+(version 1)
+
+;; 默认拒绝：所有未列出的操作一律拒绝
+(deny default)
+
+;; 基础进程能力：允许派生进程、只允许执行固定的 /bin/echo、允许向自身发信号
+(allow process-fork)
+(allow process-exec (literal "/bin/echo"))
+(allow signal (target self))
+
+;; 基础 IPC 与只读系统查询
+(allow mach-lookup)
+(allow ipc-posix-shm)
+(allow sysctl-read)
+
+;; 只读系统库与基础系统资源（仅允许读取，不允许写入）
+(allow file-read*
+    (subpath "/usr/lib")
+    (subpath "/usr/share")
+    (subpath "/System/Library")
+    (subpath "/System")
+    (subpath "/Library/Preferences")
+    (literal "/dev/null")
+    (literal "/dev/urandom"))
+
+;; 唯一允许写入的目录：/tmp/sandbox
+;; 请先由人工创建该目录；不在此 profile 中授予其它路径写权限
+(allow file-write* (subpath "/tmp/sandbox"))
+
+;; 显式禁止全部网络访问（与 deny default 叠加，明确表达教学意图）
+(deny network*)
+
+;; 拒绝提权类操作：禁止执行 sudo/su/doas
+(deny process-exec (literal "/usr/bin/sudo"))
+(deny process-exec (literal "/usr/bin/su"))
+(deny process-exec (literal "/usr/bin/doas"))
+
+;; 拒绝提权类操作：禁止写入系统配置、可执行文件目录与 /etc
+(deny file-write*
+    (subpath "/etc")
+    (subpath "/private/etc")
+    (subpath "/usr")
+    (subpath "/bin")
+    (subpath "/sbin"))
+
+;; 拒绝提权类操作：禁止修改内核 sysctl 参数
+(deny sysctl-write)

@@ -1,0 +1,28 @@
+# skills-box 教学素材：PF 出站过滤规则（deny-by-default）
+# 仅作语法参考与教学素材；本项目的任何 Python 模块都不会加载此文件。
+#
+# 仅做语法校验（-n 只解析规则、不加载到内核，不修改系统防火墙）：
+#   pfctl -n -f runtime/network/pf/egress.rules
+#
+# 警告：直接执行 `pfctl -f runtime/network/pf/egress.rules` 会把规则加载到内核
+#       并修改系统防火墙；严禁在课堂自动化或本项目脚本中执行加载，也不要执行
+#       `pfctl -e` 启用 pf。需要实际应用前必须由人工在隔离环境审查。
+#
+# 策略说明：
+#   1. block all 默认拒绝全部流量；
+#   2. 仅放行本地回环 lo0；
+#   3. 显式阻断高风险出站端口：22(SSH)、25(SMTP)、3306(MySQL)、
+#      6379(Redis)、27017(MongoDB)；
+#   4. 仅额外放行 HTTPS(443) 出站，其它出站仍被默认 block 拦截。
+
+# 默认拒绝（deny-by-default）
+block all
+
+# 允许本机回环通信
+pass quick on lo0 all
+
+# 显式阻断高风险出站端口
+block drop out quick proto tcp to any port { 22, 25, 3306, 6379, 27017 }
+
+# 仅放行常规 Web HTTPS 出站（TCP 443）
+pass out quick proto tcp from any to any port 443 flags S/SA keep state

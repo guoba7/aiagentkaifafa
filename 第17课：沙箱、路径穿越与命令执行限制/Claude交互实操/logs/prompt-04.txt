@@ -1,0 +1,24 @@
+继续同一会话，进入第 4 轮：补齐「身份与访问控制、运行时与监控、供应链安全」防护与其余 4 个实验室，使全部 16 个实验室齐备。
+
+【隔离约束】仍只在当前目录 Claude交互实操/skills-box/ 内操作，禁止改动上级目录任何文件；纯标准库、仅本地回环。
+
+【本轮产出：runtime 防护】
+1. runtime/identity/auth_guard.py：提供 require_auth(session, permission) 与简单会话令牌校验；未认证/令牌过期拒绝。
+2. runtime/identity/acl_guard.py：提供 can_access(subject, resource, owner) 的租户/所有者隔离判定（默认拒绝，主体仅可访问本人或同租户资源）。
+3. runtime/identity/session_guard.py：提供基于时间戳的会话有效期校验与过期判定。
+4. runtime/monitoring/audit_logger.py：提供结构化审计事件记录（内存列表或本地文件，字段含时间、主体、动作、结果），并提供按主体检索。
+5. runtime/monitoring/anomaly_detector.py：基于简单滑动窗口统计检测高频失败/异常动作。
+6. runtime/supply_chain/dep_audit.py：解析 requirements.txt 风格文本并对已知教学示例漏洞版本给出告警（离线规则表，不联网）。
+7. runtime/supply_chain/signature_check.py：提供基于 hashlib 的制品摘要校验示例（教学用途，注明非完整签名验证）。
+8. runtime/system/sandbox_runner.py：提供封装命令构造与「仅生成 profile/命令、不主动加载 sandbox-exec/pfctl/seccomp」的安全边界说明。
+
+【本轮产出：labs（接口同前，共 4 个，使总数达到 16）】
+- labs/identity/auth_bypass.py：vulnerable 仅靠前端隐藏按钮绕过鉴权；defended 由 auth_guard 服务端校验拒绝。
+- labs/identity/idor.py：vulnerable 按 id 直接读取任意用户记录；defended 由 acl_guard 做所有者/租户校验。
+- labs/monitoring/audit_detection.py：vulnerable 攻击无审计记录；defended 使用 audit_logger + anomaly_detector 记录并告警。
+- labs/supply_chain/dep_audit.py：vulnerable 直接安装含已知漏洞版本依赖；defended 由 dep_audit 检出并阻断。
+
+【验收】
+完成后自己运行：python3 -m labs.common.harness ; echo "EXIT=$?"
+预期：16/16 通过，EXIT=0。请核对 labs 下恰好 16 个实验模块；若不通过自行修复后复跑。
+最后列出本轮新建文件与实测结果行。

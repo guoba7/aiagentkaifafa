@@ -1,0 +1,23 @@
+继续同一会话，进入第 5 轮：补齐 guard 单元测试，做整体回归与交付收口。
+
+【隔离约束】仍只在当前目录 Claude交互实操/skills-box/ 内操作，禁止改动上级目录任何文件。
+
+【本轮产出】
+1. tests/__init__.py 与 tests/test_guards.py：用 unittest 为各核心 guard 编写单元测试，至少覆盖：
+   - fs_guard：合法路径放行、../ 穿越拒绝、绝对路径逃逸拒绝、软链逃逸拒绝
+   - caps_guard：默认拒绝与白名单放行
+   - input_guard：分号注入等元字符检出、白名单命令放行
+   - ssrf_guard：127.0.0.1、192.168.1.1、169.254.169.254 拒绝与公网地址放行
+   - secret_guard：密钥文件名黑名单、合成假私钥内容命中、高熵命中、普通文本不误报
+   - masker：命中片段替换为 [REDACTED]
+   - acl_guard：跨用户/跨租户拒绝与本人放行
+   - dep_audit：已知漏洞版本告警
+   目标不少于 20 个独立测试用例。
+2. 自检并修复：依次运行
+   python3 -m labs.common.harness ; echo "HARNESS_EXIT=$?"
+   python3 -m unittest discover -s tests -v 2>&1 | tail -5
+   必须达到 16/16 实验室通过且全部单元测试 OK；若有失败请定位并修复后复跑。
+3. 在 README.md 末尾追加「## 复现记录」小节，写明本目录由 Claude Code 分 5 轮交互生成、环境为 Python 3.x 纯标准库、上述两条验收命令与实测通过数。
+
+【交付输出】
+最后给出一份简洁的交付总结：总文件数、7 大安全域与 16 个实验室是否齐备、harness 与 unittest 最终实测数字、以及明确未覆盖范围（真实系统级 sandbox-exec/pfctl/seccomp 加载、真实外网与 DNS rebinding、生产 KMS/密钥扫描误漏报）。

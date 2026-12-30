@@ -1,0 +1,52 @@
+第 6 轮已完成：7 篇分域文档、3 个应用层补充 guard、4 个系统级规则素材及对应单元测试均已补齐，README 导航与复现记录已更新，整体回归通过。
+
+## 本轮新建文件
+
+**分域文档（7 篇，均为四节结构，实测 49~61 行）**
+- `docs/01-system-security.md`
+- `docs/02-network-security.md`
+- `docs/03-application-security.md`
+- `docs/04-identity-access.md`
+- `docs/05-data-security.md`
+- `docs/06-runtime-observability.md`
+- `docs/07-supply-chain.md`
+
+**应用层补充 guard（3 个）**
+- `runtime/application/deser_guard.py`
+- `runtime/application/sql_guard.py`
+- `runtime/application/upload_guard.py`
+
+**系统级规则素材（4 个，仅参考、不加载）**
+- `runtime/network/pf/egress.rules`
+- `runtime/network/pf/ssrf_block.rules`
+- `runtime/system/seatbelt/default.sb`
+- `runtime/system/seccomp/default.json`
+
+**新增测试文件（1 个，共 22 个用例）**
+- `tests/test_application_guards.py`（`deser_guard` 6 个、`sql_guard` 8 个、`upload_guard` 8 个）
+
+> 说明：产出 1~3 合计 14 个文件，加上产出 4 指定的测试文件，本轮共新建 **15 个文件**；另修改了既有 `README.md`。
+
+## 最终实测结果
+
+```text
+结果：16/16 通过
+HARNESS_EXIT=0
+
+Ran 141 tests
+OK
+
+SECCOMP_JSON_OK
+```
+
+- **最终总文件数**：75（不含 `__pycache__` 缓存）
+- **安全域与实验室**：7 个安全域齐备，共 16 个实验室（system 3、network 3、application 4、identity 2、data 2、monitoring 1、supply_chain 1）
+- **文档校验**：7 篇分域文档均含「威胁模型 / 防御原理 / 实现流程讲解 / 上手」四节，且均为 45~75 行；文档内的 `python3 -c` 与 unittest 命令已逐条执行通过
+- **规则素材校验**：seccomp JSON 结构合法（`SCMP_ACT_ERRNO` 默认拒绝、x86_64/aarch64、基础调用白名单与高危调用显式拒绝）；PF 与 Seatbelt 文件包含要求的规则要素，未被任何脚本加载
+- **README**：已补充 docs/01~07、3 个 guard、4 个规则文件导航，并将「复现记录」更新为分 6 轮交互生成、最终 141 个单元测试
+
+## 仍明确未覆盖的边界
+
+- **真实系统级隔离加载**：未执行或加载 `sandbox-exec`、`pfctl` 规则、`seccomp` profile 到内核/运行时；规则文件仅作语法参考与教学素材。
+- **真实外网与 DNS rebinding**：未发起真实外网请求、真实 DNS 查询或真实重绑定攻击；网络实验使用本地模拟解析器或 IP 字面量，代理仅校验不转发。
+- **生产 KMS 与密钥检测**：`crypto_helper` 不是生产 KMS/HSM；`secret_guard` 的熵阈值与规则存在误报/漏报可能，未接入真实密钥库、完整规则库或实时漏洞情报。

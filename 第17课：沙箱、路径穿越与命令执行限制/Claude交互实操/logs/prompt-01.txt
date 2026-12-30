@@ -1,0 +1,18 @@
+请按第17课《沙箱、路径穿越与命令执行限制》的课堂代码结构，从零生成一套可运行的安全沙箱学习项目 skills-box 的骨架与实验框架。
+
+【隔离约束｜必须遵守】
+- 当前工作目录就是本次新建的独立实操目录：Claude交互实操/skills-box/。
+- 只允许在当前目录内创建/修改文件；严禁写入上一级或更上层目录，尤其禁止触碰 ../skills-box/ 与课件其他文件。
+- 全部使用 Python 3.9+ 标准库，禁止第三方依赖；靶机只监听 127.0.0.1，不修改系统防火墙/沙箱配置。
+
+【本轮产出】
+1. README.md：说明纵深防御 7 层模型（系统、网络、应用、身份与访问控制、数据、运行时与监控、供应链）、目录结构、快速上手命令（python3 -m labs.common.harness 与 python3 -m unittest discover -s tests -v）、环境依赖与安全边界（仅回环、pfctl 只语法校验、不主动加载系统级隔离）。
+2. docs/00-overview.md：7 层纵深防御总览与「先复现攻击成功、再验证防御生效」的闭环说明。
+3. labs/common/result.py：定义 Result 数据类，字段 ok: bool 与 detail: str = ""；注释说明 ok 在 vulnerable() 阶段表示攻击成功，在 defended() 阶段表示防御生效。
+4. labs/common/harness.py：自动发现 labs/<domain>/ 下除 __init__.py 外的所有 .py 模块，按固定安全域顺序（system, network, application, identity, data, monitoring, supply_chain）导入；对同时具备 vulnerable() 与 defended() 的模块，分别调用并打印对齐表格（实验名、漏洞复现、防御生效、结论、描述），PASS 条件是 vuln.ok and defd.ok；异常兜底为 Result(False, ...)；末尾输出「结果：X/Y 通过」，并以失败数作为进程退出码。模块约定：NAME、DESCRIPTION、vulnerable() -> Result、defended() -> Result。
+5. 为 labs/、runtime/、docs/、tests/ 及 7 个安全域子目录创建 __init__.py，使包可导入。
+
+【验收】
+完成后自己运行：python3 -m labs.common.harness ; echo "EXIT=$?"
+预期：输出「结果：0/0 通过」且 EXIT=0。
+最后列出本轮新建的所有文件路径，并简述 harness 的 PASS 判定规则。

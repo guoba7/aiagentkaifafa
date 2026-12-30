@@ -1,0 +1,37 @@
+继续同一会话，进入第 6 轮：与课件完整版做文件对齐补齐——补 7 篇分域文档、3 个应用层补充 guard 与 4 个系统级隔离规则文件，并补对应单元测试与 README 导航，做整体回归。
+
+【隔离约束｜必须遵守】仍只在当前目录 Claude交互实操/skills-box/ 内操作；严禁读取或写入上一级目录及课件原有 skills-box/；纯标准库；不主动加载系统级沙箱/防火墙，规则文件仅作语法参考与教学素材。
+
+【本轮产出 1：7 篇分域文档 docs/01~07】
+每篇 45~75 行，统一四节结构：`# 0X · <域名>`、`## 1. 威胁模型`、`## 2. 防御原理`（按小节引用本目录真实 guard 模块名）、`## 3. 实现流程讲解`、`## 4. 上手`（给出本目录可执行的 python3 命令或仅语法校验命令，不得编造不存在的模块）：
+- docs/01-system-security.md：系统安全；fs_guard、caps_guard、sandbox_runner、seccomp、Seatbelt
+- docs/02-network-security.md：网络安全；ssrf_guard、dns_policy、proxy_guard、PF 出站过滤
+- docs/03-application-security.md：应用安全（注入类）；input_guard、sql_guard、upload_guard、deser_guard
+- docs/04-identity-access.md：身份与访问控制；auth_guard、acl_guard、session_guard
+- docs/05-data-security.md：数据安全；crypto_helper、masker、secret_guard
+- docs/06-runtime-observability.md：运行时与监控；audit_logger、anomaly_detector
+- docs/07-supply-chain.md：供应链安全；dep_audit、signature_check
+
+【本轮产出 2：3 个应用层补充 guard（纯标准库）】
+1. runtime/application/deser_guard.py：dataclass `DeserDecision(allowed: bool, reason: str = "", value: object = None)`；`safe_load(data: str | bytes, fmt: str) -> DeserDecision`，仅允许 fmt='json'，显式拒绝 pickle/yaml/marshal/shelve，并对文本启发式检测 `__import__|eval|exec|os.system|subprocess|__reduce__` 等危险特征后拒绝，正常 JSON 返回解析值。
+2. runtime/application/sql_guard.py：dataclass `SqlDecision(allowed: bool, reason: str = "")`；`_normalize(value)` 转小写并压缩空白；`detect_sql_injection(value) -> SqlDecision` 依次检出注释符（`--`、`#`、`/*`、`*/`）、恒真条件（`'1'='1'`、`1=1`）、堆叠查询（`; \w`）、危险 SQL 关键字（union/select/insert/update/delete/drop/alter/truncate/or/and/where/from/exec/execute/information_schema）；提供 `parametrize_query(sql, params)` 演示参数化查询（不真正执行数据库）。
+3. runtime/application/upload_guard.py：dataclass `UploadDecision(allowed: bool, reason: str = "", safe_name: str = "")`；`_ALLOWED` 定义 jpg(`\xff\xd8\xff`)/png(`\x89PNG\r\n\x1a\n`)/gif(GIF87a,GIF89a)/pdf(`%PDF`)/txt(None) 扩展名到魔数映射；`sanitize_filename(filename)` 去目录与危险字符并净化为 `[A-Za-z0-9._-]`；`sniff_mime(content, ext)` 校验魔数（txt 无魔数仅白名单）；`validate_upload(filename, content)` 返回上传判定。
+三个模块都要有中文 docstring 说明「实现流程」与「原理」。
+
+【本轮产出 3：4 个系统级规则文件（仅素材，不加载）】
+1. runtime/network/pf/egress.rules：PF deny-by-default 出站规则，含 `block all`、`pass quick on lo0 all`、443 放行、阻断 22/25/3306/6379/27017；头部注释给出 `pfctl -n -f egress.rules`（仅语法校验）并警示加载会修改系统防火墙。
+2. runtime/network/pf/ssrf_block.rules：PF 阻断 RFC1918（10/8、172.16/12、192.168/16）、回环 127/8、链路本地与 metadata 169.254/16、IPv6 fc00::/7 与 fe80::/10；头部注释说明与 ssrf_guard 构成纵深防御。
+3. runtime/system/seatbelt/default.sb：macOS Seatbelt profile，`(version 1)`、`(deny default)`、允许基础 process/ipc 与只读系统库、只允许写 `/tmp/sandbox`、显式 `(deny network*)`、拒绝提权类操作；头部注释给出 `sandbox-exec -p` 用法。
+4. runtime/system/seccomp/default.json：合法 JSON，defaultAction=SCMP_ACT_ERRNO、defaultErrnoRet=1、archMap 含 x86_64/aarch64、syscalls 含常规只读/进程/网络基础调用白名单（SCMP_ACT_ALLOW）与 ptrace/mount/reboot/init_module/bpf 等高危调用显式 SCMP_ACT_ERRNO。
+
+【本轮产出 4：测试与文档收口】
+1. 新建 tests/test_application_guards.py：为 deser_guard、sql_guard、upload_guard 各编写不少于 4 个 unittest 用例（共 ≥12 个），覆盖合法与拒绝两类输入。
+2. 更新 README.md：在目录结构/文件导航中列出新增的 docs/01~07、3 个 guard 与 4 个规则文件；将「复现记录」改为「分 6 轮交互生成」，补记第 6 轮内容，并更新最终 unittest 实测数字。
+3. 自检并修复：依次运行
+   python3 -m labs.common.harness ; echo "HARNESS_EXIT=$?"
+   python3 -m unittest discover -s tests -v 2>&1 | tail -5
+   python3 -m json.tool runtime/system/seccomp/default.json >/dev/null && echo "SECCOMP_JSON_OK"
+   必须保持 16/16 实验室通过、全部单元测试 OK 且 seccomp JSON 合法；失败请自行修复后复跑。
+
+【交付输出】
+最后给出简洁交付总结：本轮新建的 14 个文件路径、最终总文件数、harness 与 unittest 实测数字、以及仍明确未覆盖的边界（真实系统级 sandbox-exec/pfctl/seccomp 加载、真实外网与 DNS rebinding、生产 KMS 与密钥扫描误漏报）。
