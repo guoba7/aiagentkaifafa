@@ -24,9 +24,9 @@
 
   function initPreview() {
     var css = (window.NOTEBOOK_CSS || '') + (window.PREVIEW_DIALOG_CSS || '')
-      + '.md-dialog__body pre.code-view{background:#f4f6fa;padding:16px;border-radius:8px;overflow:auto;'
+      + '.md-dialog__body pre.code-view{background:var(--code,#f4f6fa);color:var(--color-text,#1a2233);padding:16px;border-radius:8px;overflow:auto;'
       + 'font-family:Consolas,Menlo,Monaco,monospace;font-size:13px;line-height:1.65;white-space:pre}'
-      + '.md-dialog.nb-dark .md-dialog__body pre.code-view{background:#2d2d2d;color:#d4d4d4}';
+      + '.md-dialog.nb-dark .md-dialog__body pre.code-view{background:var(--code,#2d2d2d);color:var(--color-text,#d4d4d4)}';
     if (css && !document.getElementById('nb-preview-style')) {
       var st = document.createElement('style');
       st.id = 'nb-preview-style';
@@ -96,6 +96,7 @@
         });
         dialog.querySelector('.md-dialog__title').textContent = decodeURIComponent(url.pathname.split('/').pop());
         currentUrl = url.href;
+        try { if (window.syncPreviewTheme) window.syncPreviewTheme(dialog); } catch (e) {}
         dialog.showModal();
       } catch (err) {
         location.href = url.href;

@@ -13,11 +13,13 @@
 - [**第13课_交互教材.html**](./第13课_交互教材.html) — 课堂投屏 / 讲师交互教材（44 页）
 - [**第13课_学生教材.html**](./第13课_学生教材.html) — 学生版离线教材（44 页）
 - [**第13课_自学入口.html**](./第13课_自学入口.html) — 视频上下段、字幕与章节入口
+- [**终端交互实操文档.md**](./终端交互实操文档.md) — 第 41 页独立练习（确认卡与五条失败路径）与第 14 页 ipynb 弹窗主题修复的真实终端验证
 
 ### 示例代码
 
 - [**approval_runtime.py**](./examples/approval_runtime.py) — 审批、最小权限、幂等领取与审计的本地教学运行时
 - [**test_approval_runtime.py**](./examples/test_approval_runtime.py) — 运行时单元测试
+- [**practice41.py**](./examples/practice41.py) — 第 41 页独立练习：为「删除生产目录里的旧报表」设计确认卡与五条失败路径（仅内存模拟，不删除真实文件）
 
 ### 四份 Notebook
 
