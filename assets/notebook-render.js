@@ -93,13 +93,11 @@
     var meta = (nb && nb.metadata) || {};
     var kernel = (meta.kernelspec && meta.kernelspec.display_name)
       || (meta.language_info && meta.language_info.name) || 'Python 3';
-    // 渲染时就按宿主主题给根容器定色，避免动态插入弹窗时短暂或持续出现白底
-    var dark = typeof document !== 'undefined' && hostThemeDark();
-    var out = '<div class="nb-root' + (dark ? ' nb-dark' : '') + '">'
+    var out = '<div class="nb-root">'
       + '<div class="nb-header"><div class="nb-header-info">'
       + '<span class="nb-icon">◈</span> Jupyter Notebook · ' + cells.length + ' 个单元格 · 内核：' + esc(kernel)
       + ' <span class="nb-hint">（静态预览，不执行代码）</span></div>'
-      + '<button class="nb-theme-btn" type="button">' + (dark ? '浅色主题' : 'VS Code 深色') + '</button></div>';
+      + '<button class="nb-theme-btn" type="button">VS Code 深色</button></div>';
 
     cells.forEach(function (c, i) {
       var src = srcText(c && c.source);
@@ -141,12 +139,11 @@
       }
       items.push({ idx: idx, time: time, text: contentLines.join('\n') });
     });
-    var dark = typeof document !== 'undefined' && hostThemeDark();
-    var out = '<div class="nb-root srt-root' + (dark ? ' nb-dark' : '') + '">'
+    var out = '<div class="nb-root srt-root">'
       + '<div class="nb-header"><div class="nb-header-info">'
       + '<span class="nb-icon">◈</span> 字幕预览 · ' + items.length + ' 条'
       + ' <span class="nb-hint">（SRT 静态预览，不播放音视频）</span></div>'
-      + '<button class="nb-theme-btn" type="button">' + (dark ? '浅色主题' : 'VS Code 深色') + '</button></div>'
+      + '<button class="nb-theme-btn" type="button">VS Code 深色</button></div>'
       + '<div class="srt-toolbar"><input class="srt-search" type="search" placeholder="搜索字幕内容或时间轴…">'
       + '<span class="srt-count"></span></div>'
       + '<ol class="srt-list">';
@@ -201,20 +198,20 @@
     '.tok-fn{color:var(--nb-fn)}',
     '.tok-bi{color:var(--nb-bi)}',
     '.tok-dec{color:var(--nb-dec)}',
-    '.md-dialog.nb-dark{background:var(--color-bg,#1e1e1e);color:var(--color-text,#d4d4d4)}',
-    '.md-dialog.nb-dark::backdrop{background:var(--shadow,rgba(0,0,0,.68))}',
-    '.md-dialog.nb-dark .md-dialog__bar{background:var(--color-surface,#252526);border-bottom-color:var(--color-border,#3c3c3c)}',
-    '.md-dialog.nb-dark .md-dialog__title{color:var(--color-text,#d4d4d4)}',
-    '.md-dialog.nb-dark .md-dialog__open{background:var(--color-surface,#2d2d2d);color:var(--color-accent,#9cdcfe)}',
-    '.md-dialog.nb-dark .md-dialog__close{background:var(--color-surface,#2d2d2d);color:var(--color-text-muted,#9d9d9d)}',
-    '.md-dialog.nb-dark .md-dialog__body{background:var(--color-bg,#1e1e1e);color:var(--color-text,#d4d4d4)}',
-    '.md-dialog.nb-dark .md-dialog__body a{color:var(--color-accent,#4fc1ff)}',
-    '.md-dialog.nb-dark .md-dialog__body pre,.md-dialog.nb-dark .md-dialog__body code{background:var(--code,#2d2d2d);color:var(--color-text,#d4d4d4)}',
+    '.md-dialog.nb-dark{background:#1e1e1e;color:#d4d4d4}',
+    '.md-dialog.nb-dark::backdrop{background:rgba(0,0,0,.68)}',
+    '.md-dialog.nb-dark .md-dialog__bar{background:#252526;border-bottom-color:#3c3c3c}',
+    '.md-dialog.nb-dark .md-dialog__title{color:#d4d4d4}',
+    '.md-dialog.nb-dark .md-dialog__open{background:#2d2d2d;color:#9cdcfe}',
+    '.md-dialog.nb-dark .md-dialog__close{background:#2d2d2d;color:#9cdcfe}',
+    '.md-dialog.nb-dark .md-dialog__body{background:#1e1e1e;color:#d4d4d4}',
+    '.md-dialog.nb-dark .md-dialog__body a{color:#4fc1ff}',
+    '.md-dialog.nb-dark .md-dialog__body pre,.md-dialog.nb-dark .md-dialog__body code{background:#2d2d2d;color:#d4d4d4}',
     '.md-dialog.nb-dark .md-dialog__body pre code,.md-dialog.nb-dark .md-dialog__body .nb-editor code{background:none;padding:0}',
-    '.md-dialog.nb-dark .md-dialog__body table,.md-dialog.nb-dark .md-dialog__body th,.md-dialog.nb-dark .md-dialog__body td{border-color:var(--color-border,#3c3c3c)}',
-    '.md-dialog.nb-dark .md-dialog__body th{background:var(--color-surface,#2d2d2d)}',
-    '.md-dialog.nb-dark .md-dialog__body blockquote{background:var(--color-surface,#252526);border-left-color:var(--color-accent,#4fc1ff);color:var(--color-text-muted,#9d9d9d)}',
-    '.md-dialog.nb-dark .md-dialog__body hr{border-top-color:var(--color-border,#3c3c3c)}',
+    '.md-dialog.nb-dark .md-dialog__body table,.md-dialog.nb-dark .md-dialog__body th,.md-dialog.nb-dark .md-dialog__body td{border-color:#3c3c3c}',
+    '.md-dialog.nb-dark .md-dialog__body th{background:#2d2d2d}',
+    '.md-dialog.nb-dark .md-dialog__body blockquote{background:#252526;border-left-color:#4fc1ff;color:#9d9d9d}',
+    '.md-dialog.nb-dark .md-dialog__body hr{border-top-color:#3c3c3c}',
     'body.nb-dark{background:#1e1e1e;color:#d4d4d4}',
     'body.nb-dark .bar{background:#252526;border-bottom-color:#3c3c3c}',
     'body.nb-dark .bar a{color:#4fc1ff}',
@@ -244,11 +241,6 @@
   function savedTheme() {
     try { return root.localStorage && root.localStorage.getItem('nb-theme'); } catch (e) { return null; }
   }
-  function hostThemeDark() {
-    var attr = document.documentElement && document.documentElement.getAttribute('data-theme');
-    if (attr === 'dark' || attr === 'light') return attr === 'dark';
-    return savedTheme() === 'dark';
-  }
   function applyTheme(dark, dialog) {
     var roots = document.querySelectorAll('.nb-root');
     for (var i = 0; i < roots.length; i++) {
@@ -259,33 +251,11 @@
     if (dialog && dialog.classList) dialog.classList.toggle('nb-dark', dark);
     else if (document.body) document.body.classList.toggle('nb-dark', dark);
   }
-  root.syncPreviewTheme = function (dialog) {
-    if (typeof document === 'undefined') return;
-    applyTheme(hostThemeDark(), dialog && dialog.classList ? dialog : (document.querySelector('.md-dialog') || null));
-  };
   function initTheme(dialog) {
     if (typeof document === 'undefined') return;
-    var dialogEl = dialog && dialog.classList ? dialog : null;
-    applyTheme(hostThemeDark(), dialogEl);
+    applyTheme(savedTheme() === 'dark', dialog && dialog.classList ? dialog : null);
     if (document.__nbThemeBound) return;
     document.__nbThemeBound = true;
-    // 教材顶栏切换 data-theme 时同步弹窗主题，保证弹窗内容与外边距随教材主题变化
-    if (typeof MutationObserver !== 'undefined' && document.documentElement) {
-      new MutationObserver(function () {
-        root.syncPreviewTheme(document.querySelector('.md-dialog'));
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      // 弹窗内容动态插入/替换时再同步一次，兼容旧版 preview-init.js（未显式调用 syncPreviewTheme）
-      var bodyEl = (dialogEl && (dialogEl.querySelector('.md-dialog__body') || dialogEl)) || document.body;
-      if (bodyEl) {
-        new MutationObserver(function (records) {
-          var hasNodes = false;
-          for (var i = 0; i < records.length; i++) {
-            if (records[i].addedNodes && records[i].addedNodes.length) { hasNodes = true; break; }
-          }
-          if (hasNodes) root.syncPreviewTheme(dialogEl || document.querySelector('.md-dialog'));
-        }).observe(bodyEl, { childList: true });
-      }
-    }
     document.addEventListener('input', function (e) {
       var input = e.target && e.target.closest && e.target.closest('.srt-search');
       if (!input) return;
@@ -315,21 +285,21 @@
 
   /* 弹窗预览公共样式（所有 HTML 与 preview-init.js 共用） */
   var DIALOG_CSS = [
-    '.md-dialog{position:fixed;inset:0;margin:auto;width:min(960px,94vw);max-height:86vh;border:1px solid var(--color-border,#e6e9f0);border-radius:14px;padding:0;background:var(--color-bg,#fff);color:var(--color-text,#1a2233);box-shadow:0 20px 60px var(--shadow,rgba(0,0,0,.25))}',
-    '.md-dialog::backdrop{background:var(--shadow,rgba(15,23,42,.55))}',
-    '.md-dialog__bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--color-surface,#fff);border-bottom:1px solid var(--color-border,#e6e9f0)}',
-    '.md-dialog__title{font-size:14px;font-weight:600;color:var(--color-text,#1a2233);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.md-dialog{position:fixed;inset:0;margin:auto;width:min(960px,94vw);max-height:86vh;border:none;border-radius:14px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}',
+    '.md-dialog::backdrop{background:rgba(15,23,42,.55)}',
+    '.md-dialog__bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid #e6e9f0}',
+    '.md-dialog__title{font-size:14px;font-weight:600;color:#1a2233;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.md-dialog__actions{display:flex;align-items:center;gap:8px;flex-shrink:0}',
-    '.md-dialog__open,.md-dialog__close{border:1px solid var(--color-border,transparent);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer}',
-    '.md-dialog__open{background:var(--color-surface,#eef3ff);color:var(--color-accent,#3370ff)}',
-    '.md-dialog__close{background:var(--color-surface,#f1f3f7);color:var(--color-text-muted,#5a6472)}',
-    '.md-dialog__body{padding:20px 26px 32px;overflow:auto;max-height:calc(86vh - 52px);background:var(--color-bg,#fff);color:var(--color-text,#1a2233);font-size:15px;line-height:1.75}',
+    '.md-dialog__open,.md-dialog__close{border:0;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer}',
+    '.md-dialog__open{background:#eef3ff;color:#3370ff}',
+    '.md-dialog__close{background:#f1f3f7;color:#5a6472}',
+    '.md-dialog__body{padding:20px 26px 32px;overflow:auto;max-height:calc(86vh - 52px);color:#1a2233;font-size:15px;line-height:1.75}',
     '.md-dialog__body h1,.md-dialog__body h2,.md-dialog__body h3{margin:1.2em 0 .5em;line-height:1.35}',
-    '.md-dialog__body pre{background:var(--code,#f4f6fa);color:var(--color-text,#1a2233);padding:14px;border-radius:8px;overflow:auto}',
-    '.md-dialog__body code{background:var(--code,#f4f6fa);color:var(--color-text,#1a2233);padding:2px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13px}',
+    '.md-dialog__body pre{background:#f4f6fa;padding:14px;border-radius:8px;overflow:auto}',
+    '.md-dialog__body code{background:#f4f6fa;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13px}',
     '.md-dialog__body pre code{background:none;padding:0}',
     '.md-dialog__body table{border-collapse:collapse}',
-    '.md-dialog__body th,.md-dialog__body td{border:1px solid var(--color-border,#e6e9f0);padding:6px 10px}',
+    '.md-dialog__body th,.md-dialog__body td{border:1px solid #e6e9f0;padding:6px 10px}',
     '.md-dialog__body img{max-width:100%}'
   ].join('');
 
