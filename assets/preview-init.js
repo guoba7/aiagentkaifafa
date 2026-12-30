@@ -105,6 +105,7 @@
   }
 
   load('marked.min.js', function () {
-    load('notebook-render.js', initPreview);
+    // 带版本号加载，避免浏览器 HTTP 缓存命中旧版主题联动逻辑
+    load('notebook-render.js?v=20261230', initPreview);
   });
 })();

@@ -93,11 +93,13 @@
     var meta = (nb && nb.metadata) || {};
     var kernel = (meta.kernelspec && meta.kernelspec.display_name)
       || (meta.language_info && meta.language_info.name) || 'Python 3';
-    var out = '<div class="nb-root">'
+    // 渲染时就按宿主主题给根容器定色，避免动态插入弹窗时短暂或持续出现白底
+    var dark = typeof document !== 'undefined' && hostThemeDark();
+    var out = '<div class="nb-root' + (dark ? ' nb-dark' : '') + '">'
       + '<div class="nb-header"><div class="nb-header-info">'
       + '<span class="nb-icon">◈</span> Jupyter Notebook · ' + cells.length + ' 个单元格 · 内核：' + esc(kernel)
       + ' <span class="nb-hint">（静态预览，不执行代码）</span></div>'
-      + '<button class="nb-theme-btn" type="button">VS Code 深色</button></div>';
+      + '<button class="nb-theme-btn" type="button">' + (dark ? '浅色主题' : 'VS Code 深色') + '</button></div>';
 
     cells.forEach(function (c, i) {
       var src = srcText(c && c.source);
@@ -139,11 +141,12 @@
       }
       items.push({ idx: idx, time: time, text: contentLines.join('\n') });
     });
-    var out = '<div class="nb-root srt-root">'
+    var dark = typeof document !== 'undefined' && hostThemeDark();
+    var out = '<div class="nb-root srt-root' + (dark ? ' nb-dark' : '') + '">'
       + '<div class="nb-header"><div class="nb-header-info">'
       + '<span class="nb-icon">◈</span> 字幕预览 · ' + items.length + ' 条'
       + ' <span class="nb-hint">（SRT 静态预览，不播放音视频）</span></div>'
-      + '<button class="nb-theme-btn" type="button">VS Code 深色</button></div>'
+      + '<button class="nb-theme-btn" type="button">' + (dark ? '浅色主题' : 'VS Code 深色') + '</button></div>'
       + '<div class="srt-toolbar"><input class="srt-search" type="search" placeholder="搜索字幕内容或时间轴…">'
       + '<span class="srt-count"></span></div>'
       + '<ol class="srt-list">';
@@ -271,6 +274,17 @@
       new MutationObserver(function () {
         root.syncPreviewTheme(document.querySelector('.md-dialog'));
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      // 弹窗内容动态插入/替换时再同步一次，兼容旧版 preview-init.js（未显式调用 syncPreviewTheme）
+      var bodyEl = (dialogEl && (dialogEl.querySelector('.md-dialog__body') || dialogEl)) || document.body;
+      if (bodyEl) {
+        new MutationObserver(function (records) {
+          var hasNodes = false;
+          for (var i = 0; i < records.length; i++) {
+            if (records[i].addedNodes && records[i].addedNodes.length) { hasNodes = true; break; }
+          }
+          if (hasNodes) root.syncPreviewTheme(dialogEl || document.querySelector('.md-dialog'));
+        }).observe(bodyEl, { childList: true });
+      }
     }
     document.addEventListener('input', function (e) {
       var input = e.target && e.target.closest && e.target.closest('.srt-search');
