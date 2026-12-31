@@ -1,0 +1,113 @@
+{
+  "page": 25,
+  "retrieval": {
+    "bm25": {
+      "recall": 0.9333333333333333,
+      "hits": 28,
+      "total": 30,
+      "faithfulness": 0.7777777777777779,
+      "missed": [
+        "q020",
+        "q021"
+      ]
+    },
+    "vector": {
+      "recall": 0.8666666666666667,
+      "hits": 26,
+      "total": 30,
+      "faithfulness": 0.7166666666666667,
+      "missed": [
+        "q020",
+        "q021",
+        "q022",
+        "q028"
+      ]
+    },
+    "hybrid_rerank": {
+      "recall": 0.9333333333333333,
+      "hits": 28,
+      "total": 30,
+      "faithfulness": 0.788888888888889,
+      "missed": [
+        "q020",
+        "q021"
+      ]
+    }
+  },
+  "citation_example": {
+    "answer": "根据 [doc_bpe#doc_bpe_s1]：BPE 是一种自底向上的子词分词算法,核心是统计相邻符号对的共现频率,反复把最高频的相邻符号对合并成一个新符号。",
+    "citations": [
+      {
+        "doc_id": "doc_bpe",
+        "sections": [
+          "doc_bpe_s1"
+        ],
+        "heading": "原理",
+        "quote": "BPE 是一种自底向上的子词分词算法,核心是统计相邻符号对的共现频率,反复把最高频的相邻符号对合并成一个新符号。"
+      }
+    ],
+    "top_docs": [
+      "doc_bpe",
+      "doc_bpe",
+      "doc_bpe",
+      "doc_unigram",
+      "doc_intro"
+    ]
+  },
+  "acl": {
+    "analyst_docs": [
+      "doc_intro",
+      "doc_unigram",
+      "doc_zh"
+    ],
+    "researcher_docs": [
+      "doc_eval",
+      "doc_intro",
+      "doc_unigram"
+    ],
+    "restricted_doc": "doc_eval",
+    "analyst_answer": "未在知识库中找到依据（不编造）。",
+    "researcher_answer": "根据 [doc_eval#doc_eval_s1]：常见的词表相关指标包括词表大小(vocabulary size)、覆盖率(coverage)和平均子词数(fertility,即每个词被切成多少个子词)。"
+  },
+  "ingest": {
+    "event": {
+      "doc_id": "doc_policy_2027",
+      "chunks_added": 2,
+      "elapsed_ms": 0.11,
+      "model_retrained": false
+    },
+    "before": {
+      "answer": "未在知识库中找到依据（不编造）。",
+      "citations": [],
+      "top_docs": [
+        "doc_unigram",
+        "doc_zh",
+        "doc_zh",
+        "doc_wordpiece",
+        "doc_unigram"
+      ]
+    },
+    "after": {
+      "answer": "根据 [doc_policy_2027#doc_policy_2027_s1]：从 2027 年 1 月起,线上中文检索链路默认使用 jieba 0.42.1 分词,并加载业务自定义词典,分词标准版本号统一为 tok-zh-2027。",
+      "citations": [
+        {
+          "doc_id": "doc_policy_2027",
+          "sections": [
+            "doc_policy_2027_s1"
+          ],
+          "heading": "",
+          "quote": "从 2027 年 1 月起,线上中文检索链路默认使用 jieba 0.42.1 分词,并加载业务自定义词典,分词标准版本号统一为 tok-zh-2027。"
+        }
+      ],
+      "top_docs": [
+        "doc_policy_2027",
+        "doc_unigram",
+        "doc_zh",
+        "doc_zh",
+        "doc_wordpiece"
+      ]
+    },
+    "after_top1": "doc_policy_2027",
+    "retrain_count": 0
+  }
+}

@@ -1,0 +1,16 @@
+# 分词标准配置 —— 锁定后可复现 A/B 结果
+normalization:
+  unicode_nfc: true
+  fullwidth_to_halfwidth: true   # 全角 ASCII -> 半角
+  newline_unify: true            # \r\n -> \n
+  whitespace_collapse: true      # 连续空白折叠
+  strip_control: true            # 去除控制字符(保留 \n)
+
+segmenter:
+  tool: jieba                    # 中文分词器
+  user_dict: null                # 自定义词典路径，留空用默认词典
+  version: null                  # 建议锁定版本，如 0.42.1
+
+token_counter:
+  prefer: tiktoken               # 优先 tiktoken cl100k_base 计 token
+  fallback: char                 # 缺失时回退为字符数近似

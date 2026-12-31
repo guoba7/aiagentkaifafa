@@ -1,0 +1,10 @@
+# 分块策略 A/B 参数（历史基线，文档用途）
+# 实际驱动评测的是 config/eval.yaml（门禁 + 生产策略 + A/B 策略）
+strategies:
+  A:
+    type: fixed                  # 固定字符窗口 + overlap，词边界对齐
+    target_chars: 45
+    overlap_chars: 10
+  B:
+    type: sentence               # 句子边界切分，贪心合并至上限(不切句)
+    max_chars: 45

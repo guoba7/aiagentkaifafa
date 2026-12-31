@@ -1,0 +1,22 @@
+# 评测门禁配置 —— CI 质量闸
+thresholds:
+  recall: 0.80        # 召回 @5 下限
+  faithfulness: 0.75  # 忠实度下限
+
+retrieval:
+  top_k: 5            # 检索取前 k 块
+
+faithfulness:
+  tau: 0.5            # 一句内容词被上下文覆盖 >= tau 才判为「有据」
+
+# 蓝绿(A/B)迁移后锁定的唯一生产策略（CI 只跑这一条，作为回归闸）
+# 忠实度门禁驱动：max_chars 45 -> 80，faithfulness 0.683 -> 0.778（召回 0.933 不变）
+production:
+  strategy:
+    type: sentence
+    max_chars: 80
+
+# 离线研究用 A/B 策略（compare 模式，不参与 CI 门禁）
+strategies:
+  A: { type: fixed, target_chars: 45, overlap_chars: 10 }
+  B: { type: sentence, max_chars: 45 }

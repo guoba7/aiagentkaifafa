@@ -1,0 +1,339 @@
+[
+  {
+    "doc_id": "doc_intro",
+    "start": 0,
+    "end": 57,
+    "text": "大语言模型无法直接处理原始文本,必须先把文本转成模型能计算的数值序列,这个过程叫分词(tokenization)。",
+    "sections": [
+      "doc_intro_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_intro",
+    "start": 57,
+    "end": 128,
+    "text": "分词器的输出是 token 序列,每个 token 会被映射到词表(vocabulary)中的一个整数 ID,再进入 embedding 层。",
+    "sections": [
+      "doc_intro_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_intro",
+    "start": 128,
+    "end": 166,
+    "text": "分词的粒度直接决定词表大小、训练效率和模型对未登录词(OOV)的处理能力。\n",
+    "sections": [
+      "doc_intro_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_intro",
+    "start": 166,
+    "end": 236,
+    "text": "分词粒度从粗到细有三种:词粒度(word-level)、字符粒度(character-level)和子词粒度(subword-level)。",
+    "sections": [
+      "doc_intro_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_intro",
+    "start": 236,
+    "end": 304,
+    "text": "词粒度最直观但词表巨大、无法处理新词;字符粒度词表最小但序列最长、语义信息稀疏;子词粒度是折中方案,现代大语言模型几乎都采用子词分词。\n",
+    "sections": [
+      "doc_intro_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_intro",
+    "start": 304,
+    "end": 393,
+    "text": "子词分词把高频词保留为整体、把低频词拆成可复用的子词单元,在词表大小和序列长度之间取得平衡,并能缓解未登录词问题:任何新词都可以由已有子词组合出来,从而避免直接退化为未知词标记。",
+    "sections": [
+      "doc_intro_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_intro",
+    "start": 393,
+    "end": 460,
+    "text": "\n无论词粒度还是子词粒度都有代价:词粒度词表巨大但序列短,子词粒度词表小但序列长。选型时要在词表大小和序列长度之间权衡,没有绝对最优。",
+    "sections": [
+      "doc_intro_s4"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 0,
+    "end": 56,
+    "text": "BPE 是一种自底向上的子词分词算法,核心是统计相邻符号对的共现频率,反复把最高频的相邻符号对合并成一个新符号。",
+    "sections": [
+      "doc_bpe_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 56,
+    "end": 113,
+    "text": "它最初是数据压缩算法,后来被 Sennrich 等人引入神经机器翻译做子词切分,GPT 系列使用的就是 BPE。\n",
+    "sections": [
+      "doc_bpe_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 113,
+    "end": 220,
+    "text": "BPE 训练流程:第一步把词表初始化为所有字符(或字节)级符号;第二步统计语料中所有相邻符号对的频次;第三步把频次最高的相邻符号对合并成一个新符号并加入词表;第四步重复合并,直到词表达到预设大小或达到合并次数上限。",
+    "sections": [
+      "doc_bpe_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 220,
+    "end": 271,
+    "text": "\nBPE 编码时按学到的合并顺序贪心地把词拆成子词,倾向于把常见组合保留为完整单元,低频的则拆得更碎。",
+    "sections": [
+      "doc_bpe_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 271,
+    "end": 346,
+    "text": "BPE 的一个已知问题是可能产生不符合语言学边界的 token,且对同一字符串在不同上下文可能有不同切分,因此实现时需要缓存和边界处理来保证一致性。\n",
+    "sections": [
+      "doc_bpe_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 346,
+    "end": 403,
+    "text": "WordPiece 同样通过合并相邻符号来构建词表,但合并依据是语言模型似然而非共现频率,很多资料把两者混为一谈。",
+    "sections": [
+      "doc_bpe_s4"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_bpe",
+    "start": 403,
+    "end": 434,
+    "text": "判断一个分词器是哪种,要看它合并符号时算的是频率还是似然增益。",
+    "sections": [
+      "doc_bpe_s4"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_wordpiece",
+    "start": 0,
+    "end": 76,
+    "text": "WordPiece 由 Google 在 BERT 时代提出,与 BPE 类似也是自底向上合并,但合并依据不是最高频,而是最大化训练语料的语言模型似然。",
+    "sections": [
+      "doc_wordpiece_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_wordpiece",
+    "start": 76,
+    "end": 123,
+    "text": "每次合并选择能最大提升似然的那对相邻符号。BERT 使用的分词算法就是 WordPiece。\n",
+    "sections": [
+      "doc_wordpiece_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_wordpiece",
+    "start": 123,
+    "end": 238,
+    "text": "BPE 用频次(co-occurrence frequency),WordPiece 用似然增益(likelihood gain),其等价形式是 freq(a,b) 除以 freq(a) 与 freq(b) 的乘积这一互信息形式。",
+    "sections": [
+      "doc_wordpiece_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_wordpiece",
+    "start": 238,
+    "end": 292,
+    "text": "WordPiece 编码时采用贪心最长匹配,从词首开始尽量匹配词表中最长的子词,匹配不到则退到未知词标记。\n",
+    "sections": [
+      "doc_wordpiece_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_wordpiece",
+    "start": 292,
+    "end": 384,
+    "text": "WordPiece 在词内部的子词前加双井号前缀(例如 token 拆成 token 和 ization,后者记作 ##ization),用于区分词首子词和词内续接子词,方便恢复原词。",
+    "sections": [
+      "doc_wordpiece_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_unigram",
+    "start": 0,
+    "end": 121,
+    "text": "Unigram 语言模型分词由 Kudo 提出,采用与 BPE 和 WordPiece 相反的自顶向下思路:先从一个足够大的初始词表出发,用期望最大化(EM)算法估计每个子词的概率,然后逐步删掉对似然损失贡献最小的子词,直到词表缩到目标大小。",
+    "sections": [
+      "doc_unigram_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_unigram",
+    "start": 121,
+    "end": 122,
+    "text": "\n",
+    "sections": [],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_unigram",
+    "start": 122,
+    "end": 223,
+    "text": "SentencePiece 是 Google 的通用分词框架,把分词处理成与语言无关:直接在原始文本上训练,把空格当作普通字符(用下划线符号表示),因此天然支持中文、日文等无空格语言,并且分词是可逆的。",
+    "sections": [
+      "doc_unigram_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_unigram",
+    "start": 223,
+    "end": 224,
+    "text": "\n",
+    "sections": [],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_unigram",
+    "start": 224,
+    "end": 345,
+    "text": "需要数据驱动、可逆、跨语言时使用 SentencePiece(内含 BPE 或 Unigram);已有明确词表或需要与预训练模型严格对齐时,使用对应模型自带的 tokenizer,例如 HuggingFace 的 AutoTokenizer。",
+    "sections": [
+      "doc_unigram_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_zh",
+    "start": 0,
+    "end": 77,
+    "text": "中文不像英文用空格分词,词边界是隐式的,同一个字符序列可能有多种切分。例如南京市长江大桥可以切为南京市和长江大桥,也可以切为南京市长和江大桥,需要消歧。\n",
+    "sections": [
+      "doc_zh_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_zh",
+    "start": 77,
+    "end": 157,
+    "text": "中文分词面临交集型歧义、组合型歧义,以及人名、地名、网络新词等大量未登录词(OOV)。词表再大也无法覆盖所有新词,这是子词分词在中文场景受欢迎的重要原因之一。\n",
+    "sections": [
+      "doc_zh_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_zh",
+    "start": 157,
+    "end": 231,
+    "text": "中文里词的定义本身没有统一标准,不同词典粒度不同,例如人工智能算一个词还是人工加智能两个词。因此评测系统必须锁定分词器和词典版本,否则结果不可复现。",
+    "sections": [
+      "doc_zh_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 0,
+    "end": 77,
+    "text": "常见的词表相关指标包括词表大小(vocabulary size)、覆盖率(coverage)和平均子词数(fertility,即每个词被切成多少个子词)。",
+    "sections": [
+      "doc_eval_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 77,
+    "end": 102,
+    "text": "fertility 过高说明切分过碎、序列过长。\n",
+    "sections": [
+      "doc_eval_s1"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 102,
+    "end": 181,
+    "text": "效率指标包括压缩率(token 数相对原始字符或字节数的比例)和 token 效率(表达同样信息量需要的 token 越少越好,能节省上下文窗口与推理成本)。",
+    "sections": [
+      "doc_eval_s2"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 181,
+    "end": 247,
+    "text": "token 效率是多语言模型的重要考量。\n分词是否在语义边界断开、是否把词切碎,会直接影响下游 embedding 质量和检索效果。",
+    "sections": [
+      "doc_eval_s2",
+      "doc_eval_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 247,
+    "end": 305,
+    "text": "分块粒度以及是否在词边界切分,会显著改变 recall@k 等检索指标,这正是分块策略 A/B 评测要量化的东西。\n",
+    "sections": [
+      "doc_eval_s3"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 305,
+    "end": 374,
+    "text": "fertility 与压缩率往往相互制约:降低 fertility(切分更粗)会增大词表,提高压缩率(token 更少)又可能牺牲覆盖率。",
+    "sections": [
+      "doc_eval_s4"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  },
+  {
+    "doc_id": "doc_eval",
+    "start": 374,
+    "end": 397,
+    "text": "评估分词器要同时看这些指标,不能只看单一数值。",
+    "sections": [
+      "doc_eval_s4"
+    ],
+    "chunkStrategyVersion": "sentence@v1(max=80)"
+  }
+]

@@ -1,0 +1,9 @@
+# 分块策略 A/B 参数（与 src/main.py 保持一致）
+strategies:
+  A:
+    type: fixed                  # 固定字符窗口 + overlap，词边界对齐
+    target_chars: 45
+    overlap_chars: 10
+  B:
+    type: sentence               # 句子边界切分，贪心合并至上限(不切句)
+    max_chars: 45

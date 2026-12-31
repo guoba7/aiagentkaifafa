@@ -1,0 +1,13 @@
+{
+  "recall": {
+    "value": 0.9333,
+    "threshold": 0.8,
+    "pass": true
+  },
+  "faithfulness": {
+    "value": 0.7778,
+    "threshold": 0.75,
+    "pass": true
+  },
+  "passed": true
+}

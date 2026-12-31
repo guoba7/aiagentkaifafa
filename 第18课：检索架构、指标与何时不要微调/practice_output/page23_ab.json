@@ -1,0 +1,144 @@
+{
+  "page": 23,
+  "questions": 30,
+  "strategy_rows": [
+    {
+      "label": "固定长度 fixed(45,10)",
+      "chunks": 69,
+      "avg_chars": 41.8,
+      "bm25": {
+        "recall": 0.9,
+        "hits": 27,
+        "total": 30,
+        "faithfulness": 0.7389,
+        "missed": [
+          "q020",
+          "q021",
+          "q027"
+        ]
+      },
+      "vector": {
+        "recall": 0.8333,
+        "faithfulness": 0.5833,
+        "missed": [
+          "q005",
+          "q007",
+          "q020",
+          "q027",
+          "q028"
+        ]
+      },
+      "versions": {
+        "fixed@v1(target=45,overlap=10)": 69
+      }
+    },
+    {
+      "label": "按标题/结构 structure(section)",
+      "chunks": 21,
+      "avg_chars": 115.1,
+      "bm25": {
+        "recall": 0.9333,
+        "hits": 28,
+        "total": 30,
+        "faithfulness": 0.9667,
+        "missed": [
+          "q020",
+          "q021"
+        ]
+      },
+      "vector": {
+        "recall": 0.8667,
+        "faithfulness": 0.8833,
+        "missed": [
+          "q005",
+          "q020",
+          "q021",
+          "q028"
+        ]
+      },
+      "versions": {
+        "structure@v1(unit=section,heading=include)": 21
+      }
+    },
+    {
+      "label": "语义切分 semantic(sim=0.20,max=120)",
+      "chunks": 47,
+      "avg_chars": 47.9,
+      "bm25": {
+        "recall": 0.9333,
+        "hits": 28,
+        "total": 30,
+        "faithfulness": 0.7389,
+        "missed": [
+          "q020",
+          "q021"
+        ]
+      },
+      "vector": {
+        "recall": 0.9,
+        "faithfulness": 0.7222,
+        "missed": [
+          "q020",
+          "q022",
+          "q028"
+        ]
+      },
+      "versions": {
+        "semantic@v1(sim=0.20,max=120,metric=bow-cos)": 47
+      }
+    },
+    {
+      "label": "句边界 sentence(45)（ai-17 基线 B）",
+      "chunks": 46,
+      "avg_chars": 48.9,
+      "bm25": {
+        "recall": 0.9333,
+        "hits": 28,
+        "total": 30,
+        "faithfulness": 0.6833,
+        "missed": [
+          "q020",
+          "q021"
+        ]
+      },
+      "vector": {
+        "recall": 0.8667,
+        "faithfulness": 0.6889,
+        "missed": [
+          "q020",
+          "q021",
+          "q022",
+          "q028"
+        ]
+      },
+      "versions": {
+        "sentence@v1(max=45)": 46
+      }
+    }
+  ],
+  "compare": {
+    "strategies": {
+      "A": {
+        "label": "fixed(target=45,overlap=10)",
+        "recall": 0.9,
+        "faithfulness": 0.7388888888888888,
+        "hits": 27,
+        "total": 30
+      },
+      "B": {
+        "label": "sentence(max=45)",
+        "recall": 0.9333333333333333,
+        "faithfulness": 0.6833333333333333,
+        "hits": 28,
+        "total": 30
+      }
+    },
+    "comparison": {
+      "a_wins": 0,
+      "b_wins": 1,
+      "ties": 29,
+      "p": 1.0,
+      "winner_label": "无显著差异"
+    }
+  }
+}

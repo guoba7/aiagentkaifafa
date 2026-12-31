@@ -1,0 +1,48 @@
+{
+  "page": 26,
+  "health_check": {
+    "dim_q": 256,
+    "dim_d": 256,
+    "dim_equal": true,
+    "norm_q": 1.0,
+    "norm_d": 1.0,
+    "status": "PASS"
+  },
+  "baseline": {
+    "recall": 0.8666666666666667,
+    "hits": 26,
+    "faithfulness": 0.7166666666666667,
+    "mean_top1_cosine": 0.3060870495724852
+  },
+  "broken_query_only": {
+    "recall": 0.26666666666666666,
+    "hits": 8,
+    "faithfulness": 0.2888888888888889,
+    "mean_top1_cosine": 0.14260721625174086
+  },
+  "cross_model_same_chunk_cosine": 0.0007,
+  "embedding_contract": {
+    "model": "demo-hash-embed",
+    "version": "v2",
+    "dim": 256,
+    "distance": "cosine",
+    "normalized": true,
+    "query_instruction": "无（查询与文档共用同一分词与哈希函数）",
+    "doc_instruction": "无（查询与文档共用同一分词与哈希函数）",
+    "max_len": 512,
+    "truncation": "不截断（生产块最长 < 512 字）"
+  },
+  "contract_digest": "de10f20b00bd",
+  "rebuilt": {
+    "chunks": 34,
+    "regression_recall": 0.8666666666666667,
+    "threshold": 0.8,
+    "fixed": {
+      "recall": 0.8666666666666667,
+      "hits": 26,
+      "faithfulness": 0.6944444444444445,
+      "mean_top1_cosine": 0.29713086179389187
+    }
+  },
+  "old_index_retained_recall": 0.8666666666666667
+}
